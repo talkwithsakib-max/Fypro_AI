@@ -72,9 +72,9 @@ const week = [
             </div>
             <div class="dark-float surface-dark absolute top-[60px] left-[370px] flex flex-col gap-3 rounded-[20px] p-[18px]">
               <p class="flex items-center gap-1.5"><img src={sparkleDna.src} alt="" class="size-3.5" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-white/75">New script · in your voice</span></p>
-              <div class="flex flex-col gap-[3px]"><p class="text-[10px] leading-normal font-bold text-orange-text">Hook</p><p class="w-[300px] text-[13px] leading-[18px] font-medium text-white">“POV: you found the serum that sold out in 48 hrs…”</p></div>
-              <div class="flex flex-col gap-[3px]"><p class="text-[10px] leading-normal font-bold text-amber">Body</p><p class="w-[300px] text-[13px] leading-[18px] font-medium text-white">Show texture → before/after → price reveal</p></div>
-              <div class="flex flex-col gap-[3px] text-white"><p class="text-[10px] leading-normal font-bold">CTA</p><p class="w-[300px] text-[13px] leading-[18px] font-medium">“Linked in my store, grab it before it’s gone”</p></div>
+              <div class="flex flex-col gap-[3px]"><p class="text-[11px] leading-normal font-bold text-orange-text">Hook</p><p class="w-[300px] text-[13px] leading-[18px] font-medium text-white">“POV: you found the serum that sold out in 48 hrs…”</p></div>
+              <div class="flex flex-col gap-[3px]"><p class="text-[11px] leading-normal font-bold text-amber">Body</p><p class="w-[300px] text-[13px] leading-[18px] font-medium text-white">Show texture → before/after → price reveal</p></div>
+              <div class="flex flex-col gap-[3px] text-white"><p class="text-[11px] leading-normal font-bold">CTA</p><p class="w-[300px] text-[13px] leading-[18px] font-medium">“Linked in my store, grab it before it’s gone”</p></div>
             </div>
           </div>
         </div>
@@ -121,8 +121,8 @@ const week = [
               <!-- each format gets its own visual language, same Glow Serum -->
               <div class="scn-view absolute inset-0" data-scn="0">
                 <Image src={serum} alt="" width={240} class="size-full object-cover object-[50%_22%]" />
-                <span class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[9px] font-bold text-ink">★★★★★</span>
-                <span class="absolute top-8 right-2 rounded-[10px] rounded-br-sm bg-white px-2 py-1 text-[9px] font-semibold text-ink shadow">honest review 💬</span>
+                <span class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[11px] font-bold text-ink">★★★★★</span>
+                <span class="absolute top-8 right-2 rounded-[10px] rounded-br-sm bg-white px-2 py-1 text-[11px] font-semibold text-ink shadow">honest review 💬</span>
               </div>
               <div class="scn-view on absolute inset-0 grid place-items-center bg-[#fbefb6]" data-scn="1">
                 <Image src={pSerum} alt="" width={240} class="scn-spin size-[115%] max-w-none object-cover" />
@@ -131,8 +131,8 @@ const week = [
                 <Image src={serum} alt="" width={240} class="size-full object-cover object-[50%_22%]" />
                 <div class="scn-before absolute inset-0 overflow-hidden"><Image src={serum} alt="" width={240} class="size-full object-cover object-[50%_22%] grayscale brightness-75" /></div>
                 <span class="scn-divider absolute inset-y-0 w-0.5 bg-white"></span>
-                <span class="absolute top-2 left-1.5 rounded bg-black/60 px-1 text-[8px] font-bold text-white">BEFORE</span>
-                <span class="absolute top-2 right-1.5 rounded bg-orange px-1 text-[8px] font-bold text-ink">AFTER</span>
+                <span class="absolute top-2 left-1.5 rounded bg-black/60 px-1 text-[11px] font-bold text-white">BEFORE</span>
+                <span class="absolute top-2 right-1.5 rounded bg-orange px-1 text-[11px] font-bold text-ink">AFTER</span>
               </div>
               <div class="scn-view absolute inset-0" data-scn="3">
                 <Image src={pov} alt="" width={240} class="scn-hand size-full object-cover object-[50%_22%]" />
@@ -141,11 +141,11 @@ const week = [
               <div class="scn-view absolute inset-0" data-scn="4">
                 <video src={`${BASE}/videos/serum-drops.mp4`} muted loop playsinline preload="none" class="size-full object-cover"></video>
                 <span class="absolute top-2 left-2 flex h-4 items-end gap-[2px]">{[6, 11, 8, 14, 7, 12, 9].map((h, i) => <i class="scn-eq w-[2px] rounded-full bg-white" style={`height:${h}px;animation-delay:${i * -120}ms`}></i>)}</span>
-                <span class="absolute top-2 right-2 rounded bg-black/50 px-1 text-[8px] font-bold text-white">🎧 ASMR</span>
+                <span class="absolute top-2 right-2 rounded bg-black/50 px-1 text-[11px] font-bold text-white">🎧 ASMR</span>
               </div>
               <div class="scn-view absolute inset-0" data-scn="5">
                 <Image src={lashes} alt="" width={240} class="size-full object-cover object-[50%_22%] brightness-[0.55]" />
-                <div class="absolute inset-x-2 top-3 rounded-lg bg-white/95 p-1.5 text-[9px] leading-tight text-ink">
+                <div class="absolute inset-x-2 top-3 rounded-lg bg-white/95 p-1.5 text-[11px] leading-tight text-ink">
                   <p class="font-bold">✓ 1,240 sold</p><p class="font-bold text-[#0a8f8b]">★ 4.9 · 312 reviews</p><p class="text-muted">Sold out twice</p>
                 </div>
               </div>
@@ -173,11 +173,11 @@ const week = [
             <div class="video absolute top-12 left-11 h-[220px] w-32 overflow-hidden rounded-[14px]">
               <Image src={roller} alt="" width={256} class="size-full object-cover object-[50%_22%]" />
               <span class="chip-xs absolute top-2 left-2 rounded-full bg-white px-3 py-[7px] text-[12px] leading-normal font-semibold text-ink">Example</span>
-              <span class="vid-label absolute bottom-2 left-2 flex items-center gap-1 rounded-full px-2 py-[3px] text-[10px] leading-normal font-semibold whitespace-nowrap text-white"><svg class="size-2" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8l6.5-4z" fill="currentColor"/></svg>2.1M views</span>
+              <span class="vid-label absolute bottom-2 left-2 flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px] leading-normal font-semibold whitespace-nowrap text-white"><svg class="size-2" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8l6.5-4z" fill="currentColor"/></svg>2.1M views</span>
             </div>
             <div class="video absolute top-12 left-[214px] h-[220px] w-32 overflow-hidden rounded-[14px]">
               <Image src={serum} alt="" width={256} class="size-full object-cover object-[50%_20%]" />
-              <span class="vid-label absolute bottom-2 left-2 flex items-center gap-1 rounded-full px-2 py-[3px] text-[10px] leading-normal font-semibold whitespace-nowrap text-white"><span class="size-1.5 rounded-full bg-amber"></span>Same hook</span>
+              <span class="vid-label absolute bottom-2 left-2 flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px] leading-normal font-semibold whitespace-nowrap text-white"><span class="size-1.5 rounded-full bg-amber"></span>Same hook</span>
               <span class="f-scan pointer-events-none absolute inset-x-0 top-0 h-16"></span>
               <span class="f-shimmer absolute top-2 left-2 flex items-center gap-1.5 overflow-hidden rounded-full bg-orange px-3 py-[7px] text-[12px] leading-normal font-semibold whitespace-nowrap text-ink shadow-[inset_0_1px_0_#ffffff,0_4px_10px_-2px_#12142412,0_1px_2px_#1214240f]"><img src={sparkleWhite.src} alt="" class="size-[13px] brightness-0" />Your remix</span>
             </div>
@@ -239,7 +239,7 @@ const week = [
             <!-- The clip being reviewed -->
             <div class="video absolute top-[34px] left-10 h-[272px] w-[153px] overflow-hidden rounded-[18px]">
               <Image src={optVideo} alt="" width={320} class="size-full object-cover" />
-              <span class="absolute top-2.5 left-2.5 rounded-full bg-black/45 px-2 py-[3px] text-[10px] font-semibold text-white backdrop-blur">0:24</span>
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-black/45 px-2 py-[3px] text-[11px] font-semibold text-white backdrop-blur">0:24</span>
               <span class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent"></span>
               <span class="absolute right-2.5 bottom-3 left-2.5 h-[3px] overflow-hidden rounded-full bg-white/35"><i class="block h-full w-[12%] rounded-full bg-white"></i></span>
             </div>
@@ -260,7 +260,7 @@ const week = [
                 <span class="absolute -top-[9px] left-[17%] h-[88px] w-[2px] -translate-x-1/2 rounded-full bg-ink"></span>
                 <span class="absolute -top-[13px] left-[17%] size-2 -translate-x-1/2 rounded-full bg-ink"></span>
               </div>
-              <div class="mt-1.5 flex justify-between text-[10px] font-medium text-muted tabular-nums"><span>0:00</span><span>0:06</span><span>0:12</span><span>0:18</span><span>0:24</span></div>
+              <div class="mt-1.5 flex justify-between text-[11px] font-medium text-muted tabular-nums"><span>0:00</span><span>0:06</span><span>0:12</span><span>0:18</span><span>0:24</span></div>
               <p class="mt-2 flex items-center gap-1.5 text-[11.5px] font-medium text-ink"><span class="size-1.5 rounded-full bg-orange"></span>41% of viewers leave in the first 3 seconds</p>
               <div class="mt-3 flex items-center gap-3 rounded-[14px] bg-[#f4f4f7] py-2 pr-2 pl-3">
                 <img src={sparkleOpt.src} alt="" class="size-[15px]" />

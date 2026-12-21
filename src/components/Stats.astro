@@ -16,7 +16,7 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
       <!-- Heading -->
       <div data-reveal>
         <p class="eyebrow">The engine behind the engine</p>
-        <h2 id="engine-title" class="h2 mt-[18px] text-ink">Built only for your growth.<br /><span class="text-muted">Tuned by experts.</span></h2>
+        <h2 id="engine-title" class="h2 mt-[18px] text-ink">Built only for your growth.<br /><span class="text-orange-text-lg">Tuned by experts.</span></h2>
         <p class="lead mt-[18px] max-w-[440px]">Trained on millions of videos and sharpened every week by 30,000+ creators and the strategists behind them.</p>
       </div>
 
@@ -32,7 +32,7 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
             <div class="grid grid-cols-[repeat(16,minmax(0,1fr))] gap-[5px]">
               {viralRows.map((row) =>
                 Array.from({ length: 16 }, (_, c) => (
-                  <span class:list={["aspect-square rounded-full", row.includes(c) ? "dot-hot" : "bg-[#e3e4ec]"]}></span>
+                  <span class:list={["aspect-square rounded-full", row.includes(c) ? "dot-hot" : "bg-[#f5d9cb]"]}></span>
                 ))
               )}
             </div>
@@ -47,7 +47,7 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
             <h3 class="stat-label">Active creators</h3>
           </div>
           <div class="mt-auto flex items-center gap-2.5 pt-6">
-            <AvatarStack size={30} count={5} ring="#f4f4f7" />
+            <AvatarStack size={30} count={5} ring="#fff3ec" />
             <span class="flex items-center gap-1.5 text-[12px] font-medium text-muted"><i class="live size-1.5 rounded-full bg-[#0a8f8b]"></i>Active now</span>
           </div>
         </article>
@@ -75,7 +75,7 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
     flex-direction: column;
     min-height: 190px;
     border-radius: 22px;
-    background: #f4f4f7;
+    background: #fff3ec; /* warm stat tiles (Swap-style) */
     padding: 24px;
   }
   .stat-num {

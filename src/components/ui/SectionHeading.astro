@@ -14,7 +14,7 @@ const { eyebrow, title, muted, lead, id, class: cls = "", leadClass = "max-w-[68
   <p class="eyebrow">{eyebrow}</p>
   <h2 id={id} class="h2 mt-[18px]">
     {title}
-    {muted && (<><br class="hidden sm:block" /> <span class="text-subtle">{muted}</span></>)}
+    {muted && (<><br class="hidden sm:block" /> <span class="text-orange-text-lg">{muted}</span></>)}
   </h2>
   {/* Lead never grows wider than the title: w-0 + min-w-full keeps it out of the block's intrinsic width */}
   {lead && <p class={`lead mx-auto mt-[18px] w-0 min-w-full text-balance ${leadClass}`}>{lead}</p>}

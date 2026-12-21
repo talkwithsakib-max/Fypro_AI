@@ -15,7 +15,7 @@ const outlets = ["Yahoo Finance", "Business Insider", "VentureBeat", "CEO Today"
 const press = [
   { outlet: "Practical Ecommerce", mast: 24, size: 32, bg: "#f3efe6", dark: false, img: lashkit, x: -52.9, y: 0.5, r: -22,
     title: "Listed among new e-commerce tools" },
-  { outlet: "CEO Today", mast: 30, size: 32, bg: "var(--color-amber)", dark: false, img: bottle, x: -36.2, y: -5.6, r: -18,
+  { outlet: "CEO Today", mast: 30, size: 32, bg: "var(--color-orange)", dark: false, img: bottle, x: -36.2, y: -5.6, r: -18,
     title: "From Traffic Tenants to Brand Landlords" },
   { outlet: "The AI Journal", mast: 30, size: 27, bg: "var(--color-ink)", dark: true, img: headphones, x: -19.1, y: -10.5, r: -14,
     title: "The AI Startup Stack: How fypro.ai Is Rewriting Entrepreneurship Infrastructure" },
@@ -39,7 +39,7 @@ const n = press.length;
   <div class="container-x">
     <div class="text-center" data-reveal>
       <p class="eyebrow">In the press</p>
-      <h2 id="press-title" class="h2 mt-[18px]">From VidCon to VentureBeat.<br class="hidden sm:block" /> <span class="text-subtle">Making headlines.</span></h2>
+      <h2 id="press-title" class="h2 mt-[18px]">From VidCon to VentureBeat.<br class="hidden sm:block" /> <span class="text-orange-text-lg">Making headlines.</span></h2>
     </div>
 
     <div class="mt-14 flex flex-wrap items-center justify-center gap-x-9 gap-y-3" data-reveal>
@@ -63,12 +63,12 @@ const n = press.length;
               <div class="flex flex-col gap-1.5">
                 <p class="text-center font-serif leading-normal" style={`font-size:${p.mast}px;letter-spacing:-0.01em`}>{p.outlet}</p>
                 <span class="rule"></span>
-                <p class="dateline flex justify-between font-mono text-[10px] leading-normal whitespace-nowrap"><span>Vol. 2026</span><span>Creator economy</span></p>
+                <p class="dateline flex justify-between font-mono text-[11px] leading-normal whitespace-nowrap"><span>Vol. 2026</span><span>Creator economy</span></p>
                 <span class="flex flex-col gap-0.5"><span class="rule"></span><span class="rule"></span></span>
               </div>
               <h3 class="font-serif leading-[1.02]" style={`font-size:${p.size}px;letter-spacing:-0.01em`}>{p.title}</h3>
               <Image src={p.img} alt="" width={560} class="min-h-0 w-full flex-1 rounded-xl object-cover object-[50%_25%]" />
-              <a href="#" class="dateline font-mono text-[10px] leading-normal whitespace-nowrap hover:underline" tabindex="-1">Read on {p.outlet} ↗</a>
+              <a href="#" class="dateline font-mono text-[11px] leading-normal whitespace-nowrap hover:underline" tabindex="-1">Read on {p.outlet} ↗</a>
             </article>
           );
         })}

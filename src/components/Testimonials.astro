@@ -40,7 +40,7 @@ const ring = all.map((it, i) => ({ ...it, i }));
 ---
 
 <section id="testimonials" class="px-2 py-4 sm:p-5" aria-labelledby="love-title">
-  <div class="love relative mx-auto flex max-w-[1400px] flex-col overflow-hidden rounded-[28px] bg-[#0a0a0a] pt-20 pb-12 text-white sm:rounded-[40px] lg:block lg:h-[1072px] lg:p-0" data-love>
+  <div class="love relative mx-auto flex max-w-[1400px] flex-col overflow-hidden rounded-[28px] pt-20 pb-12 text-white sm:rounded-[40px] lg:block lg:h-[1072px] lg:p-0" data-love>
     <!-- Header (Figma: top 110, centred) -->
     <div class="relative z-20 px-4 text-center lg:absolute lg:inset-x-0 lg:top-[110px]" data-reveal>
       <p class="text-[16px] leading-normal font-medium text-white/60">In their own words</p>
@@ -51,7 +51,6 @@ const ring = all.map((it, i) => ({ ...it, i }));
     <!-- Stage: 1400×680 (Figma origin y=292): lighting + rotating 3D drum of video cards -->
     <div class="relative mt-8 lg:absolute lg:inset-x-0 lg:top-[292px] lg:mt-0" data-fit>
       <div class="relative h-[680px] w-[1400px]" data-w="1400">
-        <span class="floor-light pointer-events-none absolute top-[480px] left-[150px] h-[460px] w-[1100px]" aria-hidden="true"></span>
 
         <div class="drum-stage absolute top-[70px] left-1/2 h-[520px] w-[280px] -translate-x-1/2">
           <div class="drum" data-drum>
@@ -59,7 +58,7 @@ const ring = all.map((it, i) => ({ ...it, i }));
               <figure class="tcard" style={`--k:${k}`} data-card={k} data-i={c.i}>
                 <div class="relative h-[230px] overflow-hidden bg-[#1a1a1d]">
                   <video data-src={c.src ?? `${V}${c.video}.mp4`} muted loop playsinline preload="auto" class="size-full object-cover" style={`object-position:${c.pos ?? "50% 22%"}`}></video>
-                  <span class:list={["absolute top-3.5 left-3.5 rounded-md bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-medium", c.kind === "ph" ? "text-[#da552f]" : "text-ink"]}>{c.kind === "ph" ? "Product Hunt" : "TikTok"}</span>
+                  <span class:list={["absolute top-3.5 left-3.5 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-medium", c.kind === "ph" ? "text-[#da552f]" : "text-ink"]}>{c.kind === "ph" ? "Product Hunt" : "TikTok"}</span>
                   <span class="absolute right-3.5 bottom-3.5 grid size-10 place-items-center rounded-full bg-white text-ink shadow-lg">
                     <svg class="size-3.5" viewBox="0 0 12 12"><path d="M3.5 2v8L10 6z" fill="currentColor"/></svg>
                   </span>
@@ -81,31 +80,39 @@ const ring = all.map((it, i) => ({ ...it, i }));
 
     <!-- Controls (Figma: top 958, centred) -->
     <div class="relative z-20 mt-6 flex items-center justify-center gap-2 px-2 sm:gap-3.5 lg:absolute lg:inset-x-0 lg:top-[958px] lg:mt-0">
-      <button class="t-prev grid size-11 shrink-0 place-items-center rounded-full bg-white/[0.06] transition hover:bg-white/15" aria-label="Previous testimonial"><Arrow dir="left" /></button>
-      <div class="selector flex items-center gap-1.5 rounded-full bg-white/[0.06] p-[5px]" role="tablist" aria-label="Choose a creator">
+      <button class="t-arrow t-prev grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition hover:bg-white/90" aria-label="Previous testimonial"><Arrow dir="left" /></button>
+      <div class="selector glass flex items-center gap-1.5 rounded-full p-[5px]" role="tablist" aria-label="Choose a creator">
         {all.map((it, i) => (
           <button class="t-tab flex items-center gap-[9px] rounded-full py-[5px] pr-3 pl-[5px] text-left transition-colors" role="tab" aria-selected={i === 0 ? "true" : "false"} data-i={i}>
             {it.avatar ? <Image src={it.avatar} alt="" width={60} class="t-av size-[30px] rounded-full" /> : <span class="t-av ph-av size-[30px] text-[11px]">{initials(it.name)}</span>}
-            <span class="t-off text-[13px] leading-normal font-semibold whitespace-nowrap text-white/60">{it.short}</span>
+            <span class="t-off text-[13px] leading-normal font-semibold whitespace-nowrap text-white/80">{it.short}</span>
             <span class="t-on hidden flex-col leading-normal whitespace-nowrap">
               <span class="text-[13px] font-bold text-ink">{it.name}</span>
-              <span class="text-[11px] font-semibold text-[#0a8f8b]">{it.result}</span>
+              <span class="text-[11px] font-semibold text-orange-text">{it.result}</span>
             </span>
           </button>
         ))}
       </div>
-      <button class="t-next grid size-11 shrink-0 place-items-center rounded-full bg-white/[0.06] transition hover:bg-white/15" aria-label="Next testimonial"><Arrow /></button>
+      <button class="t-arrow t-next grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition hover:bg-white/90" aria-label="Next testimonial"><Arrow /></button>
     </div>
   </div>
 </section>
 
 <style>
+  /* Figma "Testimonials (inset)" panel: dark top, ember glow rising from below the pager */
   .love {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%),
+      radial-gradient(ellipse 70% 40% at 50% 110%, rgba(255, 122, 50, 0.9) 0%, rgba(232, 72, 15, 0.6) 35%, rgba(122, 36, 8, 0.25) 70%, rgba(42, 12, 3, 0) 100%),
+      linear-gradient(180deg, rgba(11, 7, 6, 0) 0%, rgba(36, 11, 4, 0.9) 55%, #6a1f06 100%),
+      #0b0706;
     box-shadow: inset 0 1px 0 #ffffff29, var(--shadow-dark-chip);
   }
-  /* "Light / floor" (Figma 2439:7966): one warm pool of light under the drum and pager */
-  .floor-light {
-    background: radial-gradient(50% 50% at 50% 50%, #ff5a1f38 0%, #ff5a1f29 22%, #ff5a1f17 48%, #ff5a1f0b 74%, #ff5a1f00 100%);
+  .t-arrow {
+    border: 1px solid rgba(11, 11, 15, 0.1);
+  }
+  .t-av {
+    box-shadow: 0 0 0 1.5px #fff;
   }
   /* 3D drum: 6 cards around a cylinder; the drum turns 60° per step (like the reference recording) */
   .drum-stage {
@@ -128,7 +135,8 @@ const ring = all.map((it, i) => ({ ...it, i }));
     transform: rotateY(calc(var(--k) * 60deg)) translateZ(300px);
     transition: filter 0.8s ease, opacity 0.8s ease;
     box-shadow: 0 40px 80px -20px #000c;
-    -webkit-box-reflect: below 6px linear-gradient(transparent 80%, #ffffff26);
+    /* soft floor reflection: 12% at the card edge, gone 75% of the way down */
+    -webkit-box-reflect: below 6px linear-gradient(to bottom, transparent 25%, rgba(0, 0, 0, 0.12) 100%);
   }
   .tcard.is-side {
     filter: brightness(0.9);
@@ -149,9 +157,6 @@ const ring = all.map((it, i) => ({ ...it, i }));
     font-weight: 700;
     color: var(--color-ink);
   }
-  .selector {
-    box-shadow: inset 0 1px 0 #ffffff1a;
-  }
   .t-tab[aria-selected="true"] {
     background: #fff;
     padding-right: 14px;
@@ -161,9 +166,6 @@ const ring = all.map((it, i) => ({ ...it, i }));
   }
   .t-tab[aria-selected="true"] .t-on {
     display: flex;
-  }
-  .t-tab:not([aria-selected="true"]) .t-av {
-    opacity: 0.7;
   }
   @media (max-width: 480px) {
     .t-tab:not([aria-selected="true"]) .t-off {

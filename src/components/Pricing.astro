@@ -5,17 +5,17 @@ import Arrow from "./ui/Arrow.astro";
 const plans = [
   {
     name: "Free", tagline: "Start with your audience", price: "$0", credits: "50 credits", cta: "Start for free",
-    lead: "Key features",
+    lead: "Key features", best: "testing your niche before you commit.",
     features: ["8 viral ideas for your niche", "Watermarked AI videos", "Starter creator site", "Up to 10 dropshipping products", "1 GB storage"],
   },
   {
     name: "Pro", tagline: "Turn content into income", price: "$29", credits: "600 credits · ≈66 videos", cta: "Subscribe to Pro", featured: true,
-    lead: "Everything in Free, plus",
+    lead: "Everything in Free, plus", best: "creators posting every day.",
     features: ["Advanced TikTok account analysis", "Unlimited viral ideas, breakdowns & scripts", "Seedance 2.0 video generation", "Watermark-free AI videos", "Unlimited dropshipping products", "Accept payments on your creator site", "Card rates from 2.8% + $0.30", "Auto-scheduling to TikTok & Instagram", "300 GB storage"],
   },
   {
     name: "Max", tagline: "For high-volume creators", price: "$200", credits: "7,000 credits · ≈720 videos", cta: "Subscribe to Max",
-    lead: "Everything in Pro, plus",
+    lead: "Everything in Pro, plus", best: "posting several videos a day.",
     features: ["More credits for high-volume creation", "Access to advanced AI models", "Card rates from 2.6% + $0.30", "2 TB storage"],
   },
 ];
@@ -34,8 +34,8 @@ const plans = [
     <div class="mx-auto mt-14 grid max-w-[440px] gap-5 md:max-w-none md:grid-cols-3">
       {plans.map((p, i) => (
         <article
-          class:list={["relative flex flex-col rounded-[28px] p-8 md:min-h-[649px] lg:h-[649px]", p.featured ? "pro surface-dark text-white" : "bg-white"]}
-          style={`--d:${i * 100}ms;box-shadow: var(${p.featured ? "--shadow-dark-card" : "--shadow-card"})`}
+          class:list={["plan relative flex flex-col gap-6 rounded-[28px] p-8 lg:h-[777px]", p.featured ? "pro text-white" : "plan-light bg-white"]}
+          style={`--d:${i * 100}ms`}
           data-reveal
         >
           <div class="flex items-start justify-between">
@@ -44,50 +44,73 @@ const plans = [
               <p class:list={["mt-0.5 text-[14px] leading-[17px]", p.featured ? "text-white/60" : "text-muted"]}>{p.tagline}</p>
             </div>
             {p.featured && (
-              <span class="rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-ink">Most popular</span>
+              <span class="badge grid h-[26px] place-items-center rounded-[13px] px-2.5 text-[12px] leading-[18px] font-semibold text-white">Most popular</span>
             )}
           </div>
 
-          <p class="mt-6 flex items-baseline gap-1.5">
+          <p class="flex items-baseline gap-1.5">
             <span class="font-display text-[56px] leading-[64px] font-semibold tracking-[-0.05em] tabular-nums">{p.price}</span>
-            <span class:list={["text-[15px]", p.featured ? "text-white/60" : "text-muted"]}>/ month</span>
+            <span class:list={["text-[15px] leading-[23px]", p.featured ? "text-white/60" : "text-muted"]}>/ month</span>
           </p>
 
-          <span class:list={["mt-6 inline-flex h-[29px] w-fit items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold", p.featured ? "bg-white/10" : "bg-[#f4f4f6]"]}>
-            {p.credits}
-          </span>
+          <p class="flex h-[29px] items-center text-[14px] leading-[21px] font-semibold">{p.credits}</p>
 
           {p.featured ? (
-            <a href="#cta" class="group relative mt-6 flex h-12 items-center justify-between rounded-full border-2 border-[#e3e4ec] bg-gradient-to-b from-[#26272f] to-[#0f1015] py-1 pr-1 pl-[18px] text-[15px] font-medium transition-transform hover:-translate-y-px" style="box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px #1214244d">
-              {p.cta}<span class="btn-orb"><Arrow /></span>
-            </a>
+            <a href="#cta" class="btn-primary h-12 w-full justify-between !py-1.5">{p.cta}<span class="btn-chip"><Arrow /></span></a>
           ) : (
-            <a href="#cta" class="btn-light mt-6 h-12 w-full !py-0 font-semibold">{p.cta}</a>
+            <a href="#cta" class="btn-secondary h-12 w-full">{p.cta}</a>
           )}
 
-          <p class:list={["mt-6 text-[14px] leading-[17px]", p.featured ? "text-white/60" : "text-muted"]}>{p.lead}</p>
-          <ul class="mt-3 space-y-3 text-[15px] leading-[19px] lg:whitespace-nowrap">
-            {p.features.map((f) => (
-              <li class="flex gap-3">
-                <span class:list={["grid size-[18px] shrink-0 place-items-center rounded-full", p.featured ? "bg-teal/25 text-amber" : "bg-[#f1f1f4] text-ink"]}>
-                  <svg class="size-2.5" viewBox="0 0 12 12" fill="none"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
+          <span class:list={["h-px w-full", p.featured ? "bg-white/12" : "bg-ink/8"]} aria-hidden="true"></span>
+
+          <div class="flex flex-col gap-3.5">
+            <p class:list={["text-[14px] leading-[17px]", p.featured ? "text-white/60" : "text-muted"]}>{p.lead}</p>
+            <ul class="flex flex-col gap-3 text-[15px] leading-[19px]">
+              {p.features.map((f) => (
+                <li class="flex items-start gap-3">
+                  <span class:list={["mt-[0.5px] grid size-[18px] shrink-0 place-items-center rounded-full", p.featured ? "bg-white/12 text-[#ff8a4c]" : "bg-ink/6 text-ink"]}>
+                    <svg class="size-2.5" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Bottom-pinned footer: who the plan is for -->
+          <div class="mt-auto flex flex-col gap-4">
+            <span class:list={["h-px w-full", p.featured ? "bg-white/12" : "bg-ink/8"]} aria-hidden="true"></span>
+            <p class:list={["text-[14px] leading-[20px]", p.featured ? "text-white/72" : "text-muted"]}><span class:list={["font-medium", p.featured ? "text-white" : "text-ink"]}>Best for</span> {p.best}</p>
+          </div>
         </article>
       ))}
     </div>
 
-    <p class="mt-14 text-center leading-[20px]">
+    <p class="mt-12 text-center leading-[20px]">
       <a href="#" class="inline-flex items-center gap-1.5 text-[15px] font-medium hover:underline">Compare all features <Arrow class="size-3.5" /></a>
     </p>
   </div>
 </section>
 
 <style>
+  /* Free / Max: white, hairline, very soft lift */
+  .plan-light {
+    border: 1px solid rgba(11, 11, 15, 0.08);
+    box-shadow: 0 1px 2px #1214240a, 0 12px 32px -16px #12142414;
+  }
+  /* Pro: ink card lit in orange from above (Figma "Plan / Pro") */
   .pro {
-    /* same surface as every other black card (see .surface-dark in global.css) */
+    border: 1px solid #ffffff38;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 30%),
+      radial-gradient(ellipse 85% 42% at 50% -5%, rgba(255, 106, 42, 0.85) 0%, rgba(194, 65, 12, 0.55) 38%, rgba(74, 23, 5, 0.18) 75%, rgba(11, 11, 15, 0) 100%),
+      var(--color-ink);
+    box-shadow: 0 28px 56px -16px #7a240847;
+  }
+  .badge {
+    background: #ffffff24;
+    border: 1px solid #ffffff52;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 </style>
