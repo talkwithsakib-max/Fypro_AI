@@ -1,12 +1,10 @@
 ---
-import { Image } from "astro:assets";
 import Arrow from "./ui/Arrow.astro";
-import mesh3 from "../assets/img/mesh-3.jpg";
 import plus from "../assets/figma/faq/plus.svg";
 import minus from "../assets/figma/faq/minus.svg";
 import paperclip from "../assets/figma/faq/paperclip.svg";
 
-// Copy + open state from the Figma "Note board" (731:18173). Open notes tilt ±2.5° and get a paperclip.
+// Copy + open state from the Figma "Note board" (2424:8909). Open notes lift (no tilt) and get a paperclip.
 const faqs = [
   { q: "What is Fypro?", a: "Your AI creator success manager. It reads your account, tells you what to post, makes and publishes the content, then adjusts to what performs.", open: true, tilt: 2.5 },
   { q: "Will it still sound like me?", a: "Yes. Fypro learns your topics, hooks and tone from your posts (your Creator DNA), so the same topic becomes a different script for you.", tilt: -2.5 },
@@ -17,7 +15,7 @@ const faqs = [
 ];
 ---
 
-<section id="faq" class="pt-24 pb-24 sm:pt-[120px] sm:pb-[138px]" aria-labelledby="faq-title">
+<section id="faq" class="pt-24 pb-24 sm:pt-[120px] sm:pb-[120px]" aria-labelledby="faq-title">
   <div class="container-x">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between" data-reveal>
       <div>
@@ -33,7 +31,7 @@ const faqs = [
 
     <div class="faq-board relative mt-11 rounded-[32px] bg-white p-2.5" data-reveal>
       <div class="relative grid gap-4 overflow-visible rounded-[22px] p-4 sm:grid-cols-2 sm:gap-6 sm:p-8 lg:grid-cols-3 lg:px-[34px] lg:py-[34px]">
-        <Image src={mesh3} alt="" width={1400} class="absolute inset-0 size-full rounded-[22px] object-cover" />
+        <span class="faq-panel absolute inset-0 rounded-[22px]" aria-hidden="true"></span>
         {faqs.map((f, i) => (
           <div class="faq-item relative" data-open={f.open ? "true" : "false"} style={`--tilt:${f.tilt}deg`}>
             <img src={paperclip.src} alt="" class="clip absolute top-[-26px] right-[40px] z-10 h-[82px] w-[35px] max-w-none" aria-hidden="true" />
@@ -63,14 +61,18 @@ const faqs = [
 
 <style>
   .faq-board {
-    box-shadow: inset 0 -1px 0 #12142408, inset 0 1px 0 #fff, 26px 36px 64px #fe2c5524, -26px 36px 64px #25f4ee29,
-      0 14px 28px #12142412, 0 2px 4px #1214240a;
+    box-shadow: inset 0 -1px 0 #12142408, inset 0 1px 0 #fff, 0 14px 28px #12142412, 0 2px 4px #1214240a;
+  }
+  /* Warm "Visual panel": peach ramp with a soft white bloom */
+  .faq-panel {
+    background:
+      radial-gradient(50% 50% at 50% 50%, #ffffffbf 0%, #fff0 100%),
+      linear-gradient(90deg, #fff7f2 0%, #ffeadf 100%);
   }
   .faq-btn {
     position: relative;
     background: linear-gradient(180deg, #f8f8fa 0%, #f2f2f5 100%);
-    box-shadow: inset 0 -1px 0 #12142408, inset 0 1px 0 #fff, 26px 36px 64px #fe2c5524, -26px 36px 64px #25f4ee29,
-      0 14px 28px #12142412, 0 2px 4px #1214240a;
+    box-shadow: inset 0 -1px 0 #12142408, inset 0 1px 0 #fff, 0 14px 28px #12142412, 0 2px 4px #1214240a;
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s, box-shadow 0.4s;
   }
   .faq-btn:hover { background: #fafafb; }
@@ -90,8 +92,7 @@ const faqs = [
   .faq-label::after { content: "See answer"; }
   [data-open="true"] .faq-btn {
     background: #fff;
-    transform: rotate(var(--tilt));
-    box-shadow: 18px 40px 70px #fe2c5524, -18px 40px 70px #25f4ee29, 0 28px 56px #1214242e, 0 6px 12px #12142414;
+    box-shadow: 0 28px 56px #1214242e, 0 6px 12px #12142414;
   }
   [data-open="true"] .faq-a { display: block; animation: fade 0.4s ease both; }
   [data-open="true"] .clip { opacity: 1; translate: 0 0; }

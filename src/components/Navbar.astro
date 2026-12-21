@@ -12,22 +12,20 @@ const links = [
 
 <header class="relative z-40">
   <div class="flex h-9 items-center justify-center px-4 text-[13px] text-muted">
-    <a href="#cta" class="group inline-flex items-center gap-2.5 rounded-full">
-      <span class="new-tag relative inline-flex items-center gap-1.5 rounded-full bg-ink py-0.5 pr-2.5 pl-2 text-[11.5px] font-semibold text-white"><span class="new-dot size-1.5 rounded-full bg-cyan"></span>New</span>
-      <span class="hidden sm:inline">Fypro just launched at VidCon 2026.</span>
-      <span class="sm:hidden">Launched at VidCon 2026.</span>
-      <span class="font-medium text-pink underline underline-offset-2 decoration-pink/40 group-hover:decoration-pink">Try it free →</span>
+    <a href="#press" class="group inline-flex items-center gap-2.5 rounded-full whitespace-nowrap">
+      <span class="new-tag relative inline-flex items-center gap-1.5 rounded-full bg-ink py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white"><span class="new-dot size-1.5 rounded-full bg-amber"></span>Press</span>
+      <span class="hidden sm:inline">Featured in VentureBeat and Yahoo Finance.</span>
+      <span class="font-medium text-orange-text underline underline-offset-2 decoration-orange-text/40 group-hover:decoration-orange-text">Read the story →</span>
     </a>
   </div>
 
-  <nav class="mx-auto mt-3 flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10" aria-label="Main">
+  <nav class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10" aria-label="Main">
     <a href="/" class="shrink-0" aria-label="Fypro home">
       <Logo class="h-9 w-auto" />
     </a>
 
     <ul
-      class="hidden items-center rounded-full bg-white/80 p-[5px] backdrop-blur-xl lg:flex"
-      style="box-shadow: var(--shadow-xs)"
+      class="hidden items-center rounded-full p-[5px] lg:flex"
     >
       {links.map((l, i) => (
         <li>
@@ -35,7 +33,7 @@ const links = [
             href={l.href}
             class:list={[
               "flex h-[38px] items-center gap-1 rounded-full px-[14px] text-[15px] font-medium transition-colors",
-              i === 0 ? "bg-[#f2f2f5] text-ink" : "text-ink/80 hover:bg-[#f5f5f7] hover:text-ink",
+              i === 0 ? "text-ink" : "text-ink/80 hover:bg-[#f5f5f7] hover:text-ink",
             ]}
           >
             {l.label}
@@ -47,11 +45,11 @@ const links = [
       ))}
     </ul>
 
-    <div class="flex items-center gap-2 sm:gap-5">
-      <a href="#" class="hidden text-[15px] font-medium text-ink/85 hover:text-ink sm:inline">Log in</a>
-      <a href="#cta" class="btn-dark !hidden sm:!inline-flex">
+    <div class="flex items-center gap-2">
+      <a href="#" class="hidden mr-1 text-[15px] font-medium text-ink/85 hover:text-ink sm:inline">Log in</a>
+      <a href="#cta" class="btn-outline !hidden sm:!inline-flex">
         Get started free
-        <span class="btn-orb" aria-hidden="true">
+        <span class="btn-chip" aria-hidden="true">
           <svg class="size-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </a>
@@ -96,11 +94,11 @@ const links = [
   }
   #nav-toggle[aria-expanded="true"] .nav-l1 { transform: translateY(3px) rotate(45deg); }
   #nav-toggle[aria-expanded="true"] .nav-l2 { transform: translateY(-3px) rotate(-45deg); }
-  .new-tag { box-shadow: 0 2px 6px #12142426, -4px 4px 12px -4px #25f4ee66, 4px 4px 12px -4px #fe2c5559; }
-  .new-dot { box-shadow: 0 0 0 0 #25f4ee99; animation: new-ping 2.4s ease-out infinite; }
+  .new-tag { box-shadow: 0 2px 6px #12142426; }
+  .new-dot { box-shadow: 0 0 0 0 #ffb02099; animation: new-ping 2.4s ease-out infinite; }
   @keyframes new-ping {
-    0% { box-shadow: 0 0 0 0 #25f4ee99; }
-    70%, 100% { box-shadow: 0 0 0 5px #25f4ee00; }
+    0% { box-shadow: 0 0 0 0 #ffb02099; }
+    70%, 100% { box-shadow: 0 0 0 5px #ffb02000; }
   }
   @media (prefers-reduced-motion: reduce) { .new-dot { animation: none; } }
 </style>

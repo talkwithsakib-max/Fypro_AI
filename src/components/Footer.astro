@@ -34,7 +34,7 @@ const cols = [
           <div>
             <p class="font-mono text-[11.5px] text-white/50">{c.title}</p>
             <ul class="mt-4 space-y-3 text-[15px]">
-              {c.links.map((l) => <li><a href="#" class="text-white/90 transition-colors hover:text-cyan">{l}</a></li>)}
+              {c.links.map((l) => <li><a href="#" class="text-white/90 transition-colors hover:text-amber">{l}</a></li>)}
             </ul>
           </div>
         ))}
@@ -52,7 +52,7 @@ const cols = [
   </div>
 
   <!-- Giant wordmark (Cosmos / Monologue / Reducto style): the letters are a fine halftone of dots,
-       and a single cyan→pink light drifts across them (it follows the pointer on hover). No colour blobs. -->
+       and a single amber→orange light drifts across them (it follows the pointer on hover). No colour blobs. -->
   <div class="wm-wrap pointer-events-none relative mx-auto mt-10 w-full max-w-[1392px] select-none" data-fit aria-hidden="true">
     <div class="wm relative h-[491px] w-[1392px]" data-w="1392" style={`--wm:url(${wordmarkMask.src})`} data-wm>
       <div class="wm-layer wm-fill"></div>
@@ -99,7 +99,7 @@ const cols = [
   }
   /* The light: only the dots under it take colour */
   .wm-light {
-    background: radial-gradient(34% 58% at var(--mx) var(--my), #25f4ee 0%, #8f8fff 38%, #fe2c55 62%, transparent 82%);
+    background: radial-gradient(34% 58% at var(--mx) var(--my), #ffb020 0%, #ff8a1f 38%, #ff5a1f 62%, transparent 82%);
     -webkit-mask:
       var(--wm) 0 0 / 100% 100% no-repeat,
       radial-gradient(circle, #000 1.25px, transparent 1.8px) 0 0 / 8px 8px;

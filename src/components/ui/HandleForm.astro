@@ -10,12 +10,13 @@ const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro
     dark ? "handle-on-dark bg-[#f7f7f9]" : "bg-white",
     cls,
   ]}
-  style={dark ? "box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px #12142414, 0 18px 40px -14px #000000cc, -16px 18px 46px -18px #25f4ee8c, 16px 18px 46px -18px #fe2c5580" : "box-shadow: inset 0 1px 0 #fff, var(--shadow-glow)"}
+  data-dark={dark ? "" : undefined}
+  style={dark ? "box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px #12142414, 0 18px 40px #000000cc" : "box-shadow: inset 0 1px 0 #fff, var(--shadow-glow)"}
   action="#"
   novalidate
 >
   <label for={id} class="sr-only">Your TikTok handle</label>
-  <span class="text-[19px] font-semibold text-pink" aria-hidden="true">@</span>
+  <span class="text-[19px] font-semibold text-orange-text" aria-hidden="true">@</span>
   <input
     id={id}
     name="handle"
@@ -34,7 +35,8 @@ const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro
       "inline-flex shrink-0 items-center gap-3 rounded-full py-1.5 pr-1.5 pl-4 text-[15px] font-medium transition-transform duration-300 hover:-translate-y-px sm:pl-5",
       large && "h-[52px] sm:pl-6",
       glow && "glow-btn",
-      "btn-dark !py-1.5",
+      "btn-dark !py-1 border-2",
+      dark ? "border-[#2a2b33]" : "border-[#e3e4ec]",
     ]}
   >
     <span class="hidden sm:inline">Get my growth plan</span>
@@ -52,7 +54,8 @@ const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro
       const msg = form.querySelector<HTMLElement>(".form-msg")!;
       const v = input.value.trim().replace(/^@/, "");
       msg.textContent = v ? `Building a growth plan for @${v}…` : "Enter your TikTok handle to start.";
-      msg.style.color = v ? "#14a39c" : "#fe2c55";
+      const onDark = form.hasAttribute("data-dark");
+      msg.style.color = v ? (onDark ? "#fff" : "var(--color-ink)") : onDark ? "var(--color-amber)" : "var(--color-orange-text)";
       msg.style.opacity = "1";
       if (!v) input.focus();
     });

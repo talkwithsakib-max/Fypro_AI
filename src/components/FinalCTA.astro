@@ -1,138 +1,57 @@
 ---
-import { Image } from "astro:assets";
 import HandleForm from "./ui/HandleForm.astro";
 import AvatarStack from "./ui/AvatarStack.astro";
-import clip from "../assets/img/poster-p-serum.jpg";
-import serum from "../assets/img/product-serum.png";
-import mesh1 from "../assets/img/mesh-1.jpg";
-import mesh2 from "../assets/img/mesh-2.jpg";
-import mesh3 from "../assets/img/mesh-3.jpg";
-import mesh4 from "../assets/img/mesh-4.jpg";
-const meshes = [mesh2, mesh4, mesh3, mesh1];
-// The cord sags like a real string: a quadratic curve 6px high at the ends, 30px at the middle (viewBox 1200×60).
-// y(t) = 6 + 96·t·(1−t), with x running linearly with t.
-const cord = "M0 6 Q600 54 1200 6";
-const cordY = (t: number) => 6 + 96 * t * (1 - t);
-// Each card hangs a little differently, like prints pinned on a cord
-const tilts = [-1.2, 0.8, -0.8, 1.2];
-// Clip positions: card centres along the cord (4 columns, 20px gaps in 1200px). Each card drops to the cord's height there,
-// and its clip turns to the cord's slope so it grips the line, not the air.
-const hang = [0.119, 0.373, 0.627, 0.881].map((t, i) => ({
-  y: cordY(t).toFixed(1),
-  clip: ((Math.atan((96 * (1 - 2 * t)) / 1200) * 180) / Math.PI - tilts[i]).toFixed(2),
-}));
 
-// The CTA tells the whole product story in four beats, so the last thing a visitor sees is what happens
-// after they type their handle. Layout borrows Giga's "how Scout works" track (one cyan→pink progress line
-// with numbered beats) and Dovetail's "from noise to knowledge" (real UI fragments feeding one result).
-const beats = [
-  { n: "01", kicker: "You", title: "Drop your handle", body: "No forms, no setup. Just your TikTok @." },
-  { n: "02", kicker: "The analysis", title: "Fypro learns you", body: "Your niche, your audience, your best hours." },
-  { n: "03", kicker: "The studio", title: "Videos that fit", body: "Scripts and edits that sound like you." },
-  { n: "04", kicker: "The store", title: "Followers buy", body: "Your store sells while you keep posting." },
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Figma "Video wall" (2435:8018): 12 columns of 96×170 cards, 116px apart, each column offset like a staggered wall.
+// Four "lit" cards stay full colour; the rest sit at 26% so the wall reads as texture behind the form.
+// Stills are frames of the creator and product clips used elsewhere on the page (public/images/cta-wall).
+const W = (n: string) => `${BASE}/images/cta-wall/${n}.jpg`;
+const cols: [number, [number, string, boolean?][]][] = [
+  [24, [[64, "ringlight"], [254, "struggling"], [444, "raquel-bin"]]],
+  [140, [[24, "pov"], [214, "lit-roller", true], [404, "city"]]],
+  [256, [[94, "thislittle"], [284, "freedom"], [474, "headphones-pexels"]]],
+  [372, [[44, "serum"], [234, "camera"], [424, "beforeafter"]]],
+  [488, [[114, "lit-stinkypig", true], [304, "nailsalon"], [494, "buritica"]]],
+  [604, [[34, "bottle"], [224, "raquel-bin"], [414, "lashes-pexels"]]],
+  [720, [[84, "headphones"], [274, "dropper"], [464, "jade"]]],
+  [836, [[54, "raquel"], [244, "lashkit"], [434, "park"]]],
+  [952, [[104, "ringlight"], [294, "lit-makeup", true], [484, "raquel-bin"]]],
+  [1068, [[24, "pov"], [214, "roller"], [404, "city"]]],
+  [1184, [[74, "lit-thislittle", true], [264, "freedom"], [454, "headphones-pexels"]]],
+  [1300, [[44, "serum"], [234, "camera"], [424, "beforeafter"]]],
 ];
 ---
 
 <div id="cta" class="cta-wrap relative z-10 -mb-px">
   <div class="cta-light" aria-hidden="true"></div>
-  <section class="relative px-4 pt-24 pb-24 text-white sm:pt-[130px] sm:pb-[120px]" aria-labelledby="cta-title">
-    <div class="text-center" data-reveal>
+  <section class="relative pt-24 text-white sm:pt-[130px]" aria-labelledby="cta-title">
+    <div class="px-4 text-center" data-reveal>
       <p class="eyebrow !text-white/60">Ready when you are</p>
       <h2 id="cta-title" class="display-xl mx-auto mt-6 max-w-[1040px]">
         Your next viral video<br /> is one @ away.
       </h2>
       <p class="mx-auto mt-[26px] max-w-[620px] text-[16px] text-white/65 sm:text-[18px]">Connect your TikTok in 30 seconds. Your first AI growth plan is on us.</p>
     </div>
-    <div class="mt-[26px]" data-reveal style="--d:120ms">
+    <div class="mt-[26px] px-4" data-reveal style="--d:120ms">
       <HandleForm id="cta-handle" dark glow />
     </div>
-    <div class="mt-[26px] flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13.5px] text-white/65" data-reveal style="--d:200ms">
+    <div class="mt-[26px] flex flex-wrap px-4 items-center justify-center gap-x-3 gap-y-2 text-[14px] text-white/65" data-reveal style="--d:200ms">
       <AvatarStack size={30} count={4} ring="#0b0b0d" />
       <span>Join <b class="font-semibold text-white">30,000+ creators</b> already running Fypro</span>
     </div>
 
-    <!-- Story: what happens after you press the button. Cards share the How it works / Features card language
-         (white card, watercolor visual panel, UI fragment on top, step tag + title + copy) and reveal one by one with scroll. -->
-    <!-- Pin (wide screens): the story holds in place while its four cards play in; the extra bottom padding is the scroll runway -->
-    <div class="story-pin mt-20 sm:mt-24" data-pin>
-    <div class="story mx-auto max-w-[1200px] md:sticky" data-story>
-      <p class="text-center text-[13px] font-medium text-white/50">What happens next</p>
-
-      <!-- Cord (wide screens): a sagging curve that fills with scroll; the dot rides it -->
-      <div class="track relative mt-6 hidden h-[60px] md:block" aria-hidden="true">
-        <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none">
-          <defs>
-            <linearGradient id="cord-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
-              <stop offset="0" stop-color="#25f4ee" /><stop offset="0.55" stop-color="#9a8cff" /><stop offset="1" stop-color="#fe2c55" />
-            </linearGradient>
-          </defs>
-          <path d={cord} stroke="#ffffff24" stroke-width="2" vector-effect="non-scaling-stroke" />
-          <path class="cord-fill" d={cord} pathLength="1" stroke="url(#cord-fill)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        </svg>
-        <span class="track-dot absolute left-0 size-3 rounded-full bg-white"></span>
+    <!-- Video wall: a dimmed field of creator videos the form floats above -->
+    <div class="wall relative mt-7 h-[440px] overflow-hidden" aria-hidden="true">
+      <div class="absolute top-0 left-1/2 h-[440px] w-[1440px] -translate-x-1/2">
+        {cols.map(([x, cards]) =>
+          cards.map(([y, img, lit]) => (
+            <img src={W(img)} alt="" width="96" height="170" loading="lazy" decoding="async" class:list={["absolute h-[170px] w-[96px] rounded-[12px] object-cover", lit ? "lit" : "dim"]} style={`left:${x}px;top:${y}px`} />
+          ))
+        )}
+        <span class="wall-fade-y absolute inset-0"></span>
+        <span class="wall-fade-x absolute inset-0"></span>
       </div>
-
-      <div class="mt-6 grid gap-4 md:-mt-[60px] md:grid-cols-4 md:gap-5">
-        {beats.map((b, i) => (
-          <article class="story-card card relative" data-card={i} style={`--tilt:${tilts[i]}deg;--y:${hang[i].y};--clip:${hang[i].clip}deg`}>
-            <span class="clip hidden md:block" aria-hidden="true"></span>
-            <div class="relative m-2.5 flex h-[196px] items-center justify-center overflow-hidden rounded-[18px] p-5">
-              <Image src={meshes[i]} alt="" width={560} class="absolute inset-0 size-full object-cover" />
-              {i === 0 && (
-                <div class="pill relative flex w-full items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-3">
-                  <span class="text-[15px] font-semibold text-pink">@</span>
-                  <span class="type text-[14px] font-medium text-ink">mama.justinaa</span>
-                  <span class="ml-auto grid size-7 place-items-center rounded-full bg-ink text-white">
-                    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              )}
-              {i === 1 && (
-                <div class="pill relative w-full rounded-[16px] bg-white p-2">
-                  {[["Niche", "Skincare"], ["Best time", "7:00 PM"], ["Hook score", "92"]].map(([k, v], j) => (
-                    <div class="fact flex items-center justify-between rounded-[10px] px-2.5 py-[7px] odd:bg-[#f4f4f7]" style={`--f:${j}`}>
-                      <span class="text-[12px] font-medium text-muted">{k}</span>
-                      <span class="text-[13px] font-semibold text-ink tabular-nums">{v}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {i === 2 && (
-                <>
-                  <div class="video relative h-[160px] w-[96px] overflow-hidden rounded-[14px]">
-                    <Image src={clip} alt="" width={200} class="size-full object-cover" />
-                    <span class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"></span>
-                    <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-[6px] bg-pink px-1.5 py-[3px] text-[10px] font-extrabold whitespace-nowrap text-white">SOLD OUT</span>
-                  </div>
-                  <span class="pill absolute top-1/2 right-3.5 flex -translate-y-1/2 items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10.5px] font-semibold text-ink">
-                    <i class="size-1.5 rounded-full bg-[#0a8f8b]"></i>Made for you
-                  </span>
-                </>
-              )}
-              {i === 3 && (
-                <div class="relative flex w-full flex-col items-center gap-2.5">
-                  <div class="pill flex w-full items-center gap-2.5 rounded-[14px] bg-white px-2.5 py-2 text-ink">
-                    <Image src={serum} alt="" width={64} class="size-8 rounded-[8px] bg-[#fbefb6] object-cover" />
-                    <div class="min-w-0 leading-tight">
-                      <p class="truncate text-[11.5px] font-medium text-muted">New order · Glow Serum</p>
-                      <p class="text-[15px] font-semibold tabular-nums">+$24.00</p>
-                    </div>
-                  </div>
-                  <span class="pill rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-medium text-muted"><b class="font-semibold text-ink tabular-nums">1,284</b> customers you own</span>
-                </div>
-              )}
-            </div>
-            <div class="px-6 pt-3 pb-6">
-              <p class="flex items-center gap-2 text-[13px] font-semibold text-muted"><span class="tag tabular-nums">{b.n}</span>{b.kicker}</p>
-              <h3 class="title-md mt-2 text-ink">{b.title}</h3>
-              <p class="mt-1.5 text-[14.5px] leading-[22px] text-muted">{b.body}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-      <!-- Runway: an in-flow spacer (sticky can't travel into padding) -->
-      <div class="runway hidden h-[120vh] md:block" aria-hidden="true"></div>
     </div>
   </section>
 </div>
@@ -140,154 +59,35 @@ const beats = [
 <style>
   .cta-wrap {
     background: #0b0b0d;
-    border-radius: 36px 36px 0 0;
-    overflow: clip; /* clip, not hidden: hidden would stop the story from sticking */
+    border-radius: 48px 48px 0 0;
+    overflow: clip;
   }
-  .story { top: max(24px, calc(50vh - 250px)); }
-  /* One soft key light from above the headline */
+  /* "Light / horizon" (Figma 2439:7967): a warm orange dawn behind the headline */
   .cta-light {
     position: absolute;
     left: 50%;
-    top: -280px;
-    width: 900px;
-    height: 520px;
+    top: -460px;
+    width: 1500px;
+    height: 760px;
     translate: -50% 0;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, #ffffff17, #ffffff06 55%, transparent);
+    background: radial-gradient(50% 50% at 50% 50%, #ff5a1f5c 0%, #ff5a1f47 22%, #ff5a1f2b 47%, #ff5a1f17 68%, #ff5a1f08 89%, #ff5a1f00 100%);
     pointer-events: none;
   }
-
-  /* Story cards: same surface language as How it works / Features */
-  /* On the dark CTA a soft black drop, not a coloured halo */
-  .story-card { box-shadow: 0 1px 0 #ffffff inset, 0 24px 48px -24px #000000e6, 0 2px 6px #00000066; }
-  .pill { box-shadow: inset 0 1px 0 #fff, var(--shadow-float); }
-  .video { box-shadow: var(--shadow-video); }
-
-  /* Clip: an ink binder clip that grips the card and straddles the line (Kalstore calendar clip, in our ink) */
-  .clip {
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    top: -32px;
-    width: 34px;
-    height: 46px;
-    translate: -50% 0;
-    border-radius: 9px 9px 7px 7px;
-    rotate: var(--clip, 0deg);
-    transform-origin: 50% 13px; /* turn around the point where the cord passes */
-    background: linear-gradient(180deg, #3b3c45, #1a1b21 38%, #0d0e12);
-    box-shadow: inset 0 1px 0 #ffffff30, inset 0 -1px 0 #00000080, 0 8px 14px -6px #000000e6, 0 2px 3px #00000066;
+  .lit {
+    box-shadow: 0 12px 28px #00000080;
   }
-  /* hinge where the line passes through, and a soft grip groove */
-  .clip::before {
-    content: "";
-    position: absolute;
-    inset: 12px 5px auto;
-    height: 3px;
-    border-radius: 9px;
-    background: #00000099;
-    box-shadow: 0 1px 0 #ffffff1a;
+  /* "Card / dim": desaturated, darker still, at 26% */
+  .dim {
+    opacity: 0.26;
+    filter: grayscale(1) brightness(0.72);
   }
-  .clip::after {
-    content: "";
-    position: absolute;
-    inset: auto 11px 7px;
-    height: 2px;
-    border-radius: 9px;
-    background: #ffffff1f;
+  .wall-fade-y {
+    background: linear-gradient(180deg, #0b0b0d 0%, #0b0b0d00 30%, #0b0b0d00 75%, #0b0b0d 100%);
   }
-
-  /* Scroll reveal: each card is clipped on to the line, then settles with a small sway */
-  .story-card {
-    opacity: 0;
-    translate: 0 -18px;
-    transform-origin: 50% -20px; /* pivot at the clip */
-    transition: opacity 0.45s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  .wall-fade-x {
+    background: linear-gradient(90deg, #0b0b0d 0%, #0b0b0d00 10%, #0b0b0d00 90%, #0b0b0d 100%);
   }
-  .story-card.is-on { opacity: 1; translate: 0 0; }
-  @media (min-width: 768px) {
-    /* hang each card from the cord at its own height: clip hinge (13px into the clip, which starts 32px above the card) sits on the cord */
-    .story-card { rotate: var(--tilt); margin-top: calc(var(--y) * 1px + 19px); }
-    .story-card.is-on { animation: sway 1.4s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
-  }
-  @keyframes sway {
-    0% { rotate: calc(var(--tilt) * -1 + 4deg); }
-    35% { rotate: calc(var(--tilt) - 2.5deg); }
-    65% { rotate: calc(var(--tilt) + 1deg); }
-    100% { rotate: var(--tilt); }
-  }
-
-  /* Track: fill + dot follow scroll progress (--p from 0 to 1) */
-  .cord-fill {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: calc(1 - var(--p, 0));
-    filter: drop-shadow(0 0 6px #9a8cff99);
-  }
-  .track-dot {
-    left: calc(var(--p, 0) * 100%);
-    top: calc(6px + 96px * var(--p, 0) * (1 - var(--p, 0))); /* same curve as the cord */
-    translate: -50% -50%;
-    box-shadow: 0 0 0 4px #ffffff1f, 0 0 16px #ffffffaa;
-  }
-
-  /* Little moments inside the cards, played once the card is in */
-  .type { border-right: 1.5px solid transparent; }
-  .story-card.is-on .type { animation: caret 0.9s steps(1) 6; }
-  @keyframes caret { 50% { border-color: var(--color-ink); } }
-  .fact { opacity: 0; translate: 0 6px; transition: opacity 0.4s ease, translate 0.4s ease; transition-delay: calc(300ms + var(--f) * 140ms); }
-  .story-card.is-on .fact { opacity: 1; translate: 0 0; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .runway { display: none; }
-    .story { position: static; }
-    .story-card { opacity: 1; translate: none; transition: none; }
-    .story-card.is-on { animation: none; }
-    .fact { opacity: 1; translate: none; transition: none; }
-    .story-card .type { animation: none; }
+  @media (max-width: 640px) {
+    .wall { height: 320px; }
   }
 </style>
-
-<script>
-  // Scroll-driven story: as the story moves up the screen, the track fills and the cards appear one by one.
-  const story = document.querySelector<HTMLElement>("[data-story]");
-  if (story) {
-    const cards = [...story.querySelectorAll<HTMLElement>("[data-card]")];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wide = matchMedia("(min-width: 768px)");
-    const pin = story.closest<HTMLElement>("[data-pin]")!;
-    const runwayEl = pin.querySelector<HTMLElement>(".runway")!;
-    const update = () => {
-      const vh = window.innerHeight;
-      if (wide.matches) {
-        // Progress through the pinned runway: 0 when the story sticks, 1 when it lets go.
-        // Cards land in the first ~70%, the rest is a short hold so all four are seen before moving on.
-        const stuckAt = parseFloat(getComputedStyle(story).top) || 0;
-        const runway = runwayEl.offsetHeight;
-        const p = runway ? Math.min(1, Math.max(0, (stuckAt - pin.getBoundingClientRect().top) / runway)) : 1;
-        story.style.setProperty("--p", Math.min(1, p / 0.7).toFixed(3));
-        // Cards stay once shown: scrolling back up doesn't replay anything
-        cards.forEach((c, i) => { if (p > i * 0.2 + 0.02) c.classList.add("is-on"); });
-        // Once the story has played and the pin lets go, drop the pin runway so the way back up is a normal scroll.
-        // The page gets shorter above the view, so scroll by the same amount to keep everything where it was.
-        if (p >= 1 && runwayEl.offsetHeight) {
-          // Measure the story before and after, so the correction is exact whatever the browser's scroll anchoring does
-          const before = story.getBoundingClientRect().top;
-          runwayEl.style.display = "none";
-          window.scrollBy({ top: story.getBoundingClientRect().top - before, behavior: "instant" });
-        }
-      } else {
-        // Stacked on phones: each card appears when it reaches 85% of the screen
-        cards.forEach((c) => { if (c.getBoundingClientRect().top < vh * 0.85) c.classList.add("is-on"); });
-      }
-    };
-    if (reduce) {
-      story.style.setProperty("--p", "1");
-      cards.forEach((c) => c.classList.add("is-on"));
-    } else {
-      // Direct call (a few rect reads), so it never stalls when frames are paused
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    }
-  }
-</script>

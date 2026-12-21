@@ -9,10 +9,10 @@
 <feGaussianBlur stdDeviation="70" result="effect1_foregroundBlur_0_14"/>
 </filter>
 <linearGradient id="paint0_linear_0_14" x1="140" y1="270" x2="1040" y2="270" gradientUnits="userSpaceOnUse">
-<stop stop-color="#25F4EE" stop-opacity="0"/>
-<stop offset="0.3" stop-color="#25F4EE" stop-opacity="0.1"/>
-<stop offset="0.7" stop-color="#FE2C55" stop-opacity="0.1"/>
-<stop offset="1" stop-color="#FE2C55" stop-opacity="0"/>
+<stop stop-color="#FFB020" stop-opacity="0"/>
+<stop offset="0.3" stop-color="#FFB020" stop-opacity="0.1"/>
+<stop offset="0.7" stop-color="#FF5A1F" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
 </linearGradient>
 </defs>
 </svg>
