@@ -47,7 +47,7 @@ const cols: [number, [number, string, boolean?][]][] = [
             <img src={W(img)} alt="" width="96" height="170" loading="lazy" decoding="async" class:list={["absolute h-[170px] w-[96px] rounded-[12px] object-cover", lit ? "lit" : "dim"]} style={`left:${x}px;top:${y}px`} />
           ))
         )}
-        <span class="wall-fade-y absolute inset-0"></span>
+        <span class="wall-fade-bottom pointer-events-none absolute inset-0 z-[1]"></span>
       </div>
     </div>
   </section>
@@ -72,8 +72,14 @@ const cols: [number, [number, string, boolean?][]][] = [
     opacity: 0.26;
     filter: grayscale(1) brightness(0.72);
   }
-  .wall-fade-y {
-    background: linear-gradient(180deg, #702507 0%, #70250700 30%, #0b0b0d00 75%, #0b0b0d 100%);
+  /* The wall fades in through a mask (no colour band), so no edge shows whatever the background behind it */
+  .wall {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 32%);
+  }
+  /* Bottom only: the wall melts into the section end */
+  .wall-fade-bottom {
+    background: linear-gradient(to bottom, transparent 72%, #0b0b0d 100%);
   }
   @media (max-width: 640px) {
     .wall { height: 320px; }
