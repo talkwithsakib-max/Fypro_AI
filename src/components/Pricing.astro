@@ -4,24 +4,24 @@ import Arrow from "./ui/Arrow.astro";
 
 const plans = [
   {
-    name: "Free", tagline: "Start with your audience", price: "$0", credits: "100 credits", cta: "Start for free",
+    name: "Free", tagline: "Start with your audience", price: "$0", credits: "50 credits", cta: "Start for free",
     lead: "Key features",
     features: ["8 viral ideas for your niche", "Watermarked AI videos", "Starter creator site", "Up to 10 dropshipping products", "1 GB storage"],
   },
   {
-    name: "Pro", tagline: "Turn content into income", price: "$29", credits: "600 credits / month", cta: "Subscribe to Pro", featured: true,
+    name: "Pro", tagline: "Turn content into income", price: "$29", credits: "600 credits · ≈66 videos", cta: "Subscribe to Pro", featured: true,
     lead: "Everything in Free, plus",
-    features: ["Advanced TikTok account analysis", "Unlimited viral ideas, breakdowns & scripts", "Seedance 2.0 video generation", "Watermark-free AI videos", "Unlimited dropshipping products", "Accept payments on your creator site", "Card rates from 2.8% + $0.30", "300 GB storage"],
+    features: ["Advanced TikTok account analysis", "Unlimited viral ideas, breakdowns & scripts", "Seedance 2.0 video generation", "Watermark-free AI videos", "Unlimited dropshipping products", "Accept payments on your creator site", "Card rates from 2.8% + $0.30", "Auto-scheduling to TikTok & Instagram", "300 GB storage"],
   },
   {
-    name: "Max", tagline: "For high-volume creators", price: "$200", credits: "7,000 credits / month", cta: "Subscribe to Max",
+    name: "Max", tagline: "For high-volume creators", price: "$200", credits: "7,000 credits · ≈720 videos", cta: "Subscribe to Max",
     lead: "Everything in Pro, plus",
     features: ["More credits for high-volume creation", "Access to advanced AI models", "Card rates from 2.6% + $0.30", "2 TB storage"],
   },
 ];
 ---
 
-<section id="pricing" class="pt-24 pb-24 sm:pt-[120px] sm:pb-[132px]" aria-labelledby="pricing-title">
+<section id="pricing" class="pt-24 pb-24 sm:pt-[120px] sm:pb-[120px]" aria-labelledby="pricing-title">
   <div class="container-x">
     <SectionHeading
       id="pricing-title"
@@ -58,7 +58,7 @@ const plans = [
           </span>
 
           {p.featured ? (
-            <a href="#cta" class="glow-btn group relative mt-6 flex h-12 items-center justify-between rounded-full bg-gradient-to-b from-[#26272f] to-[#0f1015] py-1.5 pr-1.5 pl-5 text-[15px] font-medium ring-1 ring-white/10 transition-transform hover:-translate-y-px" style="box-shadow: var(--shadow-dark-float)">
+            <a href="#cta" class="group relative mt-6 flex h-12 items-center justify-between rounded-full border-2 border-[#e3e4ec] bg-gradient-to-b from-[#26272f] to-[#0f1015] py-1 pr-1 pl-[18px] text-[15px] font-medium transition-transform hover:-translate-y-px" style="box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px #1214244d">
               {p.cta}<span class="btn-orb"><Arrow /></span>
             </a>
           ) : (
@@ -69,7 +69,7 @@ const plans = [
           <ul class="mt-3 space-y-3 text-[15px] leading-[19px] lg:whitespace-nowrap">
             {p.features.map((f) => (
               <li class="flex gap-3">
-                <span class:list={["grid size-[18px] shrink-0 place-items-center rounded-full", p.featured ? "bg-teal/25 text-cyan" : "bg-[#f1f1f4] text-ink"]}>
+                <span class:list={["grid size-[18px] shrink-0 place-items-center rounded-full", p.featured ? "bg-teal/25 text-amber" : "bg-[#f1f1f4] text-ink"]}>
                   <svg class="size-2.5" viewBox="0 0 12 12" fill="none"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 {f}

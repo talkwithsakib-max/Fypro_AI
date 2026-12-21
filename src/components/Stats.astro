@@ -44,7 +44,7 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
         <article class="stat" data-reveal style="--d:160ms">
           <div>
             <p class="stat-num">30,000+</p>
-            <h3 class="stat-label">Creators every week</h3>
+            <h3 class="stat-label">Active creators</h3>
           </div>
           <div class="mt-auto flex items-center gap-2.5 pt-6">
             <AvatarStack size={30} count={5} ring="#f4f4f7" />
@@ -97,15 +97,14 @@ const weeks = [25, 31, 36, 42, 49, 56, 64, 73, 84, 95, 109, 140];
     color: var(--color-muted);
   }
   .dot-hot {
-    background: linear-gradient(160deg, var(--color-cyan), var(--color-pink));
-    box-shadow: 0 2px 6px -1px #fe2c5559;
+    background: linear-gradient(160deg, var(--color-amber), var(--color-orange));
   }
   .bar {
-    background: linear-gradient(180deg, var(--color-pink), #fe2c5533);
+    background: linear-gradient(180deg, var(--color-orange), #ff5a1f33);
     opacity: calc(0.35 + var(--i) * 0.06);
     transform-origin: bottom;
   }
-  .bar:last-child { background: linear-gradient(180deg, var(--color-cyan), var(--color-pink)); opacity: 1; }
+  .bar:last-child { background: linear-gradient(180deg, var(--color-amber), var(--color-orange)); opacity: 1; }
   :global(.js) .stat .bar { scale: 1 0; transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(300ms + var(--i) * 45ms); }
   :global(.js) .stat:global(.is-in) .bar { scale: 1 1; }
   .live { animation: live 1.6s ease-in-out infinite; }

@@ -7,37 +7,37 @@
   --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
-  --color-ink: #161823;
+  --color-ink: #0b0b0f;
   --color-ink-2: #1c1e2c;
   --color-muted: #5e5f66;
   --color-subtle: #8a8b93;
   --color-line: #ececf1;
-  --color-cyan: #25f4ee;
-  --color-pink: #fe2c55;
+  /* Rebrand A, Signal orange. Text on orange/amber fills is always ink, never white. */
+  --color-orange: #ff5a1f; /* primary fill */
+  --color-amber: #ffb020; /* secondary fill */
+  --color-orange-text: #c2410c; /* orange text on white, body sizes */
+  --color-orange-head: #e8480f; /* orange text on white, 36px+ headlines */
+  --color-peach: #fff1e8; /* warm tint behind media and panels */
+  /* TikTok brand colours: only for the TikTok glyph itself */
+  --color-tt-cyan: #25f4ee;
+  --color-tt-pink: #fe2c55;
   --color-teal: #2fb5ad;
   --color-night: #0b0b0d;
 
   --shadow-xs: inset 0 1px 0 #fff, 0 0 0 1px #1214240a, 0 1px 2px #1214240f, 0 4px 10px -2px #12142412;
-  --shadow-float: inset 0 1px 0 #fff, 0 0 0 1px #1214240a, 0 2px 6px #1214240f, 0 18px 36px -10px #12142424,
-    -14px 22px 40px -16px #25f4ee2e, 14px 22px 40px -16px #fe2c5529;
+  --shadow-float: inset 0 1px 0 #fff, 0 0 0 1px #1214240a, 0 2px 6px #1214240f, 0 18px 36px -10px #12142424;
   --shadow-card: inset 0 1px 0 #fff, inset 0 -1px 0 #12142408, 0 0 0 1px #12142409, 0 2px 4px #1214240a,
-    0 14px 28px -8px #12142412, -26px 36px 64px -24px #25f4ee29, 26px 36px 64px -24px #fe2c5524;
-  --shadow-hero: 0 0 0 1px #1214240d, 0 6px 12px #12142414, 0 28px 56px -10px #1214242e,
-    -18px 40px 70px -20px #25f4ee29, 18px 40px 70px -20px #fe2c5524;
+    0 14px 28px -8px #12142412;
+  --shadow-hero: 0 0 0 1px #1214240d, 0 6px 12px #12142414, 0 28px 56px -10px #1214242e;
   /* Figma "glow" drop shadow as rendered on floating pills (dock, handle input, phone screen): 0 spread */
   /* Card shadow as Figma renders it on unclipped card frames (spread ignored) */
-  --shadow-card-open: inset 0 1px 0 #fff, inset 0 -1px 0 #12142408, 26px 36px 64px #fe2c5524, -26px 36px 64px #25f4ee29,
-    0 14px 28px #12142412, 0 2px 4px #1214240a;
-  --shadow-dark-open: inset 0 1px 0 #ffffff24, 22px 34px 60px #fe2c5538, -22px 34px 60px #25f4ee38, 0 24px 48px #12142459,
-    0 2px 4px #1214241f;
-  --shadow-video: 18px 40px 70px -20px #fe2c5524, -18px 40px 70px -20px #25f4ee29, 0 28px 56px -10px #1214242e,
-    0 6px 12px #12142414, 0 0 0 1px #1214240d;
-  --shadow-dark-chip: 12px 20px 40px -14px #fe2c5533, -12px 20px 40px -14px #25f4ee33, 0 14px 28px -6px #1214244d;
-  --shadow-glow: 14px 22px 40px #fe2c5529, -14px 22px 40px #25f4ee2e, 0 18px 36px #12142424, 0 2px 6px #1214240f;
-  --shadow-dark-card: inset 0 1px 0 #ffffff24, 0 2px 4px #1214241f, 0 24px 48px -12px #12142459,
-    -22px 34px 60px -20px #25f4ee38, 22px 34px 60px -20px #fe2c5538;
-  --shadow-dark-float: inset 0 1px 0 #ffffff29, 0 14px 28px -6px #1214244d, -12px 20px 40px -14px #25f4ee33,
-    12px 20px 40px -14px #fe2c5533;
+  --shadow-card-open: inset 0 1px 0 #fff, inset 0 -1px 0 #12142408, 0 14px 28px #12142412, 0 2px 4px #1214240a;
+  --shadow-dark-open: inset 0 1px 0 #ffffff24, 0 24px 48px #12142459, 0 2px 4px #1214241f;
+  --shadow-video: 0 28px 56px -10px #1214242e, 0 6px 12px #12142414, 0 0 0 1px #1214240d;
+  --shadow-dark-chip: 0 14px 28px -6px #1214244d;
+  --shadow-glow: 0 18px 36px #12142424, 0 2px 6px #1214240f;
+  --shadow-dark-card: inset 0 1px 0 #ffffff24, 0 2px 4px #1214241f, 0 24px 48px -12px #12142459;
+  --shadow-dark-float: inset 0 1px 0 #ffffff29, 0 14px 28px -6px #1214244d;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -67,10 +67,10 @@
     font-feature-settings: "cv01", "cv05", "cv11", "ss03";
   }
   ::selection {
-    background: #fe2c5533;
+    background: #ff5a1f33;
   }
   :focus-visible {
-    outline: 2px solid var(--color-pink);
+    outline: 2px solid var(--color-orange-text);
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -141,20 +141,32 @@
     @apply relative inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-white transition-transform duration-300;
     background-image: linear-gradient(180deg, #34363f 0%, #1b1c23 50%, #0b0c10 100%);
     font-weight: 600;
-    box-shadow: inset 0 1px 0 #ffffff29, 6px 6px 18px #fe2c5547, 12px 20px 40px #fe2c5533, -12px 20px 40px #25f4ee33,
-      0 14px 28px #1214244d;
+    box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px -6px #1214244d;
   }
   .btn-dark:hover {
     transform: translateY(-1px);
+  }
+  .btn-outline {
+    @apply relative inline-flex items-center gap-2.5 rounded-full border border-[#dddde2] bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-ink transition-transform duration-300;
+    filter: drop-shadow(0 1px 1px #1214240f);
+  }
+  .btn-outline:hover {
+    transform: translateY(-1px);
+  }
+  .btn-chip {
+    @apply grid size-8 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-300;
+  }
+  .btn-outline:hover .btn-chip {
+    transform: translateX(2px);
   }
   .btn-light {
     @apply relative inline-flex items-center justify-center rounded-full bg-[#f4f4f6] px-5 py-3 text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-[#ececf0];
     box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #1214240d, 0 2px 4px #1214240d;
   }
   .btn-orb {
-    @apply grid size-8 shrink-0 place-items-center rounded-full text-white transition-transform duration-300;
+    @apply grid size-8 shrink-0 place-items-center rounded-full text-ink transition-transform duration-300;
     border-radius: 16px;
-    background: linear-gradient(135deg, #25f4ee 0%, #fe2c55 71.4%);
+    background: linear-gradient(135deg, var(--color-amber) 0%, var(--color-orange) 71.4%);
     box-shadow: inset 0 1px 0 #ffffff59;
   }
   .btn-dark:hover .btn-orb,
@@ -165,11 +177,9 @@
   /* Soft pastel mesh behind media */
   .mesh {
     background:
-      radial-gradient(60% 70% at 12% 20%, #f7d9ef 0%, transparent 60%),
-      radial-gradient(55% 65% at 85% 15%, #dfe3fb 0%, transparent 60%),
-      radial-gradient(60% 70% at 85% 90%, #d4f6f3 0%, transparent 60%),
-      radial-gradient(55% 60% at 15% 95%, #fbe1e6 0%, transparent 60%),
-      #f3f1f7;
+      radial-gradient(70% 80% at 85% 15%, #ffe2cf 0%, transparent 65%),
+      radial-gradient(60% 70% at 10% 90%, #fff0e6 0%, transparent 60%),
+      #fff6f0;
   }
   .grain::after {
     content: "";
@@ -250,7 +260,7 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  background: conic-gradient(from var(--ring-angle), transparent 0 55%, #25f4ee 70%, #fe2c55 85%, transparent 100%);
+  background: conic-gradient(from var(--ring-angle), transparent 0 55%, var(--color-amber) 70%, var(--color-orange) 85%, transparent 100%);
   animation: ring-turn 3.5s linear infinite;
 }
 .glow-btn::after {

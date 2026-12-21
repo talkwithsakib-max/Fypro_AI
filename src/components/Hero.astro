@@ -1,311 +1,146 @@
 ---
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
-import { Image, getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Navbar from "./Navbar.astro";
 import HandleForm from "./ui/HandleForm.astro";
 import AvatarStack from "./ui/AvatarStack.astro";
-import lashes from "../assets/img/poster-p-lashes.jpg";
-import pov from "../assets/img/poster-p-pov.jpg";
-import serum from "../assets/img/poster-p-serum.jpg";
-import bottle from "../assets/img/poster-bottle-ice.jpg";
-import makeup from "../assets/img/poster-p-makeup.jpg";
-import headphones from "../assets/img/poster-p-headphones.jpg";
-import park from "../assets/img/poster-p-park.jpg";
-import roller from "../assets/img/poster-p-roller.jpg";
+import Arrow from "./ui/Arrow.astro";
+import video from "../assets/img/poster-p-makeup.jpg";
 import pSerum from "../assets/img/product-serum.png";
-import pTumbler from "../assets/img/product-tumbler.png";
 import pLash from "../assets/img/product-lashkit.png";
-import hand from "../assets/img/hand-phone.png";
+import pTumbler from "../assets/img/product-tumbler.png";
+import pScrunchie from "../assets/img/product-scrunchie.png";
+import siteAvatar from "../assets/figma/how/site-avatar.png";
+import trend from "../assets/figma/how/trend.svg";
+import check from "../assets/figma/how/check.svg";
+import checkOutlined from "../assets/figma/how/check-outlined.svg";
+import dotRed from "../assets/figma/how/dot-red.svg";
+import dotYellow from "../assets/figma/how/dot-yellow.svg";
+import dotGreen from "../assets/figma/how/dot-green.svg";
+import lock from "../assets/figma/how/lock.svg";
 
-// Each tool swaps the phone screen to a preview of what that tool produces, plus the two floating chips.
-const tools = [
-  { id: "ideas", label: "Viral ideas", icon: "spark", tone: "cyan" },
-  { id: "remake", label: "Remake a video", icon: "remix", tone: "dark" },
-  { id: "shop", label: "Shoppable video", icon: "cart", tone: "pink", active: true },
-  { id: "avatar", label: "AI avatar", icon: "user", tone: "light" },
+// Rebrand A hero (Figma 2432:8423): the three things a handle turns into, Plan → Video → Store.
+const tasks = [
+  { t: "Post at 7:00 PM, your peak", done: true },
+  { t: "Hook: “POV: the serum that sold…”", done: true },
+  { t: "Add Glow Serum to your store" },
+  { t: "Reply to 12 buyer comments" },
 ];
-const chips = {
-  ideas: ["Scans your niche", "Proven hooks"],
-  remake: ["Paste any link", "Your version"],
-  shop: ["You post", "They buy"],
-  avatar: ["No repeat filming", "Sounds like you"],
-} as const;
-// Coverflow reel: the active creator plays inside the phone, neighbours fan out to each side.
-// Each poster is a frame of its own video, so a card looks the same before and after the video starts.
-const products = {
-  serum: { name: "Glow Serum", price: "$24.00", img: pSerum },
-  tumbler: { name: "Tumbler", price: "$32.00", img: pTumbler },
-  lash: { name: "Lash Kit", price: "$18.00", img: pLash },
-  headphones: { name: "Headphones", price: "$59.00", img: headphones },
-  perfume: { name: "Eau de Parfum", price: "$42.00", img: park },
-  roller: { name: "Face Roller", price: "$16.00", img: roller },
-  brushes: { name: "Brush Set", price: "$22.00", img: makeup },
-};
-// Videos: Pexels (Pexels License, no attribution required): faceless product/scene clips so no person implies endorsement.
-// lashes #8558301 · pov #7986315 · serum #8131887 · bottle #7815839 (Mikhail Nilov) · makeup #6944152 (George Milton)
-// headphones #8005691 · park #7815884 (Mikhail Nilov) · roller #3756003 (cottonbro studio)
-//
-// `tools` lists the dock tools a clip can front: product clips carry a shop tag / remake, talking clips carry the avatar.
-// Hooks and view counts in `ideas` are illustrative examples, not real data.
-type Tool = "ideas" | "remake" | "shop" | "avatar";
-// Caption looks, modelled on the text styles creators actually use in Reels/TikTok
-type Look = "pill-white" | "pill-pink" | "pill-dark" | "highlight" | "serif" | "neon" | "glitch";
-type Slide = {
-  img: ImageMetadata; video: string; caption: string; look: Look; sub: string; handle: string; tools: Tool[];
-  product?: keyof typeof products; ideas?: { niche: string; hooks: [string, string][] }; line?: string;
-};
-const reel: Slide[] = [
-  { img: lashes, video: BASE + "/videos/p-lashes.mp4", caption: "YOU NEED THIS", look: "pill-white", sub: "restocked today", handle: "@des.lashverse", product: "lash", tools: ["shop", "remake", "ideas"],
-    ideas: { niche: "Beauty", hooks: [["My lash routine in 30 seconds", "1.9M"], ["I tested 5 lash kits for a week", "1.2M"], ["What I’d skip next time", "740K"]] } },
-  { img: pov, video: BASE + "/videos/p-pov.mp4", caption: "POV:", look: "serif", sub: "you found it first", handle: "@raquelgardner", tools: ["avatar"],
-    line: "Three things I wish I knew before posting daily." },
-  { img: serum, video: BASE + "/videos/p-serum.mp4", caption: "SOLD OUT", look: "pill-pink", sub: "in 48 hours", handle: "@mama.justinaa", product: "serum", tools: ["shop", "remake", "ideas"],
-    ideas: { niche: "Skincare", hooks: [["POV: you found it first", "2.4M"], ["3 serums I’d rebuy tomorrow", "1.1M"], ["Get ready with me, 60s", "890K"]] } },
-  { img: bottle, video: BASE + "/videos/bottle-ice.mp4", caption: "LINK IN BIO", look: "neon", sub: "before it’s gone", handle: "@kristencollective", product: "tumbler", tools: ["shop", "remake", "ideas"],
-    ideas: { niche: "Wellness", hooks: [["One bottle, 24 hours of ice", "1.6M"], ["My 6am routine, honestly", "980K"], ["What’s in my gym bag", "610K"]] } },
-  { img: makeup, video: BASE + "/videos/p-makeup.mp4", caption: "MY 5-MIN FACE", look: "serif", sub: "every single day", handle: "@kristencollective", product: "brushes", tools: ["avatar", "shop", "remake", "ideas"],
-    line: "Okay, this brush changed my whole routine.",
-    ideas: { niche: "Makeup", hooks: [["My 5-minute everyday face", "2.0M"], ["Brushes I’d buy again", "1.4M"], ["Drugstore vs luxury, blind test", "930K"]] } },
-  { img: headphones, video: BASE + "/videos/p-headphones.mp4", caption: "WAIT, THESE JUST", look: "pill-dark", sub: "dropped again", handle: "@ugcnikkif", product: "headphones", tools: ["shop", "remake", "ideas"],
-    ideas: { niche: "Tech", hooks: [["$60 vs $300: can you tell?", "2.2M"], ["Unboxing with me, no talking", "1.3M"], ["3 features nobody mentions", "820K"]] } },
-  { img: park, video: BASE + "/videos/p-park.mp4", caption: "OBSESSED", look: "glitch", sub: "2.1M views", handle: "@kristencollective", product: "perfume", tools: ["shop", "remake"] },
-  { img: roller, video: BASE + "/videos/p-roller.mp4", caption: "$2.1K THIS WEEK", look: "highlight", sub: "from one video", handle: "@freedom.lover26", product: "roller", tools: ["shop", "remake"] },
+const products = [pSerum, pLash, pTumbler, pScrunchie];
+const labels = [
+  { n: "01", t: "Plan", s: "what to post" },
+  { n: "02", t: "Video", s: "made for you" },
+  { n: "03", t: "Store", s: "they buy" },
 ];
-const startIndex = 2;
-const reelData = await Promise.all(
-  reel.map(async (r) => {
-    const p = r.product ? products[r.product] : undefined;
-    const thumb = p ? (await getImage({ src: p.img, width: 64, height: 64, fit: "cover" })).src : "";
-    const face = r.line ? (await getImage({ src: r.img, width: 72, height: 72, fit: "cover", position: "top" })).src : "";
-    return { caption: r.caption, look: r.look, sub: r.sub, handle: r.handle, product: p?.name ?? "", price: p?.price ?? "", thumb, tools: r.tools, ideas: r.ideas, line: r.line, face };
-  }),
-);
-const firstIdeas = reel[startIndex].ideas!;
-const firstLine = reel.find((r) => r.line)!.line!.split(" ");
-const first = reelData[startIndex];
 ---
 
-<section class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
-  <div class="hero-bg absolute inset-0 -z-10" aria-hidden="true"></div>
+<section class="hero relative isolate overflow-hidden bg-white pb-20" aria-labelledby="hero-title">
+  <div class="hero-bg absolute inset-x-0 top-0 -z-10 h-[420px]" aria-hidden="true"></div>
   <Navbar />
 
-  <div class="container-x relative pt-12 text-center lg:pt-[46px]">
-    <div class="inline-flex items-center gap-2.5 rounded-full bg-white py-[5px] pr-3.5 pl-1.5 text-[14px] text-muted backdrop-blur" style="box-shadow: var(--shadow-xs); --i:0" data-intro>
+  <div class="container-x relative pt-12 text-center lg:pt-[26px]">
+    <div class="inline-flex items-center gap-2.5 rounded-full bg-white py-[5px] pr-3.5 pl-1.5 text-[14px] text-muted" style="box-shadow: var(--shadow-xs); --i:0" data-intro>
       <AvatarStack size={24} count={4} />
       <span class="font-medium">Loved by <b class="font-bold text-ink">30,000+ creators</b></span>
     </div>
 
-    <h1 id="hero-title" class="display mx-auto mt-[22px] max-w-[760px] text-ink">
+    <h1 id="hero-title" class="display mx-auto mt-[22px] max-w-[1000px] text-ink">
       <span class="inline-block" data-intro style="--i:1">Drop your <span class="tt-wrap"><span class="tt-icon" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.75 -0.75)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.75 0.75)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000"/></svg></span></span> handle.</span>
       <br class="hidden sm:block" />
-      <span class="inline-block" data-intro style="--i:2">We’ll handle the rest.</span>
+      <span class="inline-block" data-intro style="--i:2">Get a plan, videos and a store.</span>
     </h1>
 
-    <p class="lead-lg mx-auto mt-[22px] max-w-[720px]" data-intro style="--i:3">
-      Fypro is <b class="font-semibold text-ink">your AI creator success manager</b>. It learns your TikTok, creates videos your audience watches, and runs the storefront where they buy.
-    </p>
-
-    <div class="mt-[22px]" data-intro style="--i:4">
+    <div class="mt-[22px]" data-intro style="--i:3">
       <HandleForm id="hero-handle" glow />
     </div>
+    <p class="mt-[22px] text-[14px] leading-[17px] text-muted" data-intro style="--i:4">Free first plan · Official TikTok API · You approve every post</p>
   </div>
 
-  <!-- Creator coverflow: slot geometry from the Figma "Hero visual" frame (origin 212,496) -->
-  <div class="stage-wrap relative mx-auto mt-10 flex justify-center lg:-mt-3">
-    <div class="stage relative h-[717px] w-[1016px] shrink-0" data-reel data-start={startIndex} data-reel-info={JSON.stringify(reelData)} data-chips={JSON.stringify(chips)} data-tool="shop">
-      {reel.map((r, i) => (
-        <figure class="reel-slide absolute overflow-hidden" data-slide={i} aria-hidden="true">
-          <Image src={r.img} alt="" widths={[300, 560]} sizes="260px" class="size-full object-cover" loading={Math.abs(i - startIndex) <= 2 ? "eager" : "lazy"} />
-          {"video" in r && r.video && (
-            <video class="slide-video absolute inset-0 size-full object-cover" src={r.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          )}
-          <span class="slide-caption overlay-text absolute inset-x-2 top-[14%] text-center">{r.caption}</span>
-        </figure>
-      ))}
-
-      <!-- Screen UI pinned to the phone; its text swaps with each creator -->
-      <div class="screen-ui pointer-events-none absolute left-[378px] top-[105px] z-[40] h-[564px] w-[260px] overflow-hidden rounded-[32px]" data-screen aria-hidden="true">
-        <span class="absolute inset-x-0 top-[324px] h-[240px] bg-gradient-to-b from-transparent to-black/60"></span>
-        <span class="absolute left-[88px] top-3 h-6 w-[84px] rounded-xl bg-black"></span>
-
-        <!-- Viral ideas: hooks trending in the creator's niche -->
-        <div class="panel absolute inset-0" data-panel="ideas">
-          <span class="screen-pill absolute left-1/2 top-[48px] -translate-x-1/2"><span class="size-1.5 rounded-full bg-cyan"></span>Trending in <span data-f="niche">{firstIdeas.niche}</span></span>
-          <div class="screen-card absolute inset-x-2.5 top-[318px] p-2.5">
-            <div class="mb-1.5 flex items-center justify-between px-0.5">
-              <p class="text-[11.5px] font-semibold text-ink">Proven hooks in your niche</p>
-              <span class="rounded-full bg-pink/10 px-1.5 py-px text-[10px] font-bold text-pink">3 new</span>
-            </div>
-            {firstIdeas.hooks.map(([hook, views], i) => (
-              <div class="idea-row flex items-center gap-2 rounded-[10px] px-1.5 py-[7px]" style={`--d:${i * 90 + 120}ms`}>
-                <span class="grid size-[22px] shrink-0 place-items-center rounded-full bg-cyan text-[11px] font-bold text-ink">{i + 1}</span>
-                <p class="min-w-0 flex-1 truncate text-left text-[11.5px] font-semibold text-ink" data-f={`hook${i}`}>{hook}</p>
-                <span class="flex shrink-0 items-center gap-0.5 text-[10.5px] font-medium text-muted">
-                  <svg class="size-2.5" viewBox="0 0 12 12"><path d="M3.5 2v8l6.5-4z" fill="currentColor"/></svg><span data-f={`views${i}`}>{views}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Remake a video: a viral clip rebuilt in the creator's voice -->
-        <div class="panel absolute inset-0" data-panel="remake">
-          <span class="screen-pill absolute left-1/2 top-[48px] -translate-x-1/2">
-            <svg class="size-3" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2v3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Remaking a viral video
-          </span>
-          <div class="screen-card absolute inset-x-2.5 top-[340px] p-3">
-            {["Hook decoded", "Pacing mapped"].map((s, i) => (
-              <div class="idea-row flex items-center gap-2 py-[5px]" style={`--d:${i * 120 + 120}ms`}>
-                <span class="grid size-[18px] place-items-center rounded-full bg-ink text-white">
-                  <svg class="size-2.5" viewBox="0 0 12 12" fill="none"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <p class="text-[11.5px] font-semibold text-ink">{s}</p>
-              </div>
-            ))}
-            <div class="idea-row mt-1.5" style="--d:360ms">
-              <div class="flex items-center justify-between text-[11px]">
-                <p class="truncate font-semibold text-ink">Rebuilding with <span data-f="rproduct">{first.product}</span></p>
-                <p class="font-bold text-pink" data-progress-label>0%</p>
-              </div>
-              <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10">
-                <span class="progress-bar block h-full rounded-full"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Shoppable video: product tag on the post; text swaps with each creator -->
-        <div class="panel screen-swap absolute inset-0" data-panel="shop" data-swap data-look={first.look}>
-          <!-- Scrim: a soft, edgeless dark wash behind plain-text captions (pill styles carry their own background) -->
-          <span class="caption-scrim" aria-hidden="true"></span>
-          <p class="absolute inset-x-2 top-[226px] text-center"><span class="cap" data-f="caption">{first.caption}</span></p>
-          <p class="absolute inset-x-2 top-[266px] text-center"><span class="cap-sub" data-f="sub">{first.sub}</span></p>
-          <p class="absolute left-3 top-[308px] text-[13px] font-bold text-white" data-f="handle">{first.handle}</p>
-          <div class="absolute left-3 top-[330px] flex items-center gap-2 rounded-[10px] bg-white/95 py-1.5 pr-2 pl-1.5">
-            <img src={first.thumb} alt="" width="30" height="30" class="size-[30px] rounded-md object-cover" data-f="thumb" />
-            <div class="text-left text-[11px] leading-[1.25]">
-              <p class="font-semibold text-ink" data-f="product">{first.product}</p>
-              <p class="font-bold text-pink" data-f="price">{first.price}</p>
-            </div>
-            <span class="rounded-md bg-pink px-[9px] py-[5px] text-[11px] font-bold text-white">Buy</span>
-          </div>
-        </div>
-
-        <!-- AI avatar: a talking avatar with live captions, no camera -->
-        <div class="panel absolute inset-0" data-panel="avatar">
-          <span class="screen-pill absolute left-1/2 top-[48px] -translate-x-1/2"><span class="rec-dot size-1.5 rounded-full bg-pink"></span>AI avatar · your voice</span>
-          <p class="screen-text absolute inset-x-4 top-[226px] text-center text-[19px] leading-[1.25] font-extrabold" data-captions>
-            {firstLine.map((w, i) => <span class="cap-word" style={`--w:${i}`}>{w} </span>)}
+  <!-- Steps: Plan → Video → Store (Figma "Steps", 1068 wide, 14px gaps) -->
+  <ol class="steps relative mx-auto mt-14 flex w-fit max-w-full flex-col items-center gap-[14px] px-4 lg:flex-row lg:items-start lg:px-0" aria-label="What you get">
+    {labels.map((l, i) => (
+      <>
+        {i > 0 && (
+          <li class="step-arrow grid size-7 shrink-0 place-items-center text-[#9a9ba6] lg:mt-[144px]" aria-hidden="true" data-intro style={`--i:${4 + i * 2}`}>
+            <Arrow class="size-[18px] rotate-90 lg:rotate-0" />
+          </li>
+        )}
+        <li class="relative flex max-w-full flex-col items-center gap-[19px]" data-intro style={`--i:${5 + i * 2}`}>
+          <p class="flex items-center gap-2 text-[17px] leading-[21px] whitespace-nowrap">
+            <span class="rounded-full bg-ink px-2 py-[3px] text-[12px] leading-[15px] font-semibold text-white">{l.n}</span>
+            <span class="font-semibold text-ink">{l.t}</span>
+            <span class="text-muted">· {l.s}</span>
           </p>
-          <div class="screen-card absolute inset-x-2.5 top-[440px] flex items-center gap-2.5 p-2.5">
-            <img src={reelData.find((r) => r.face)!.face} alt="" width="34" height="34" class="size-[34px] rounded-full object-cover object-top" data-f="face" />
-            <div class="min-w-0 flex-1 text-left leading-[1.25]">
-              <p class="text-[11.5px] font-semibold text-ink">Your avatar</p>
-              <p class="text-[10.5px] font-medium text-muted">From 1 photo + a voice clip</p>
+
+          {i === 0 && (
+            <div class="lift flex h-[228px] w-[296px] max-w-full flex-col gap-3 rounded-[20px] bg-white p-[18px] text-left">
+              <div class="flex h-[38px] items-center gap-2">
+                <span class="grid size-7 place-items-center rounded-lg bg-ink"><img src={trend.src} alt="" class="size-4" /></span>
+                <div class="leading-normal whitespace-nowrap"><p class="text-[14px] leading-[21px] font-bold text-ink">Today’s plan</p><p class="text-[11px] leading-[17px] font-medium text-muted">Updated 2 min ago</p></div>
+              </div>
+              {tasks.map((t) => (
+                <div class="flex h-5 items-center gap-2.5">
+                  {t.done
+                    ? <span class="grid size-[18px] shrink-0 place-items-center rounded-[9px] bg-ink"><img src={check.src} alt="" class="size-3" /></span>
+                    : <img src={checkOutlined.src} alt="" class="size-[18px] shrink-0" />}
+                  <span class:list={["text-[13px] leading-5 whitespace-nowrap", t.done ? "font-medium text-muted" : "font-semibold text-ink"]}>{t.t}</span>
+                </div>
+              ))}
+              <div class="flex items-center gap-2.5">
+                <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-[95px] rounded-[2.5px] bg-ink"></span></span>
+                <span class="text-[11px] leading-[17px] font-semibold text-muted">2 / 4</span>
+              </div>
             </div>
-            <span class="wave flex h-5 items-center gap-[3px]">
-              {[0, 1, 2, 3, 4].map((b) => <span class="wave-bar w-[3px] rounded-full bg-pink" style={`--b:${b}`}></span>)}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="hand-wrap pointer-events-none absolute left-[165px] top-0 z-[45]" data-intro="hand" aria-hidden="true">
-        <Image src={hand} alt="" width={1024} class="h-[1035px] w-[690px] max-w-none" loading="eager" />
-      </div>
+          )}
 
-      <!-- Floating chips -->
-      <span class="chip-intro absolute right-[622px] top-[225px] z-50" data-intro="pop" style="--i:10" aria-hidden="true">
-        <span class="float-chip [--r:-6deg]">
-          <span class="grid size-6 place-items-center rounded-full bg-cyan text-ink">
-            <svg class="size-3" viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg>
-          </span>
-          <span class="chip-label" data-chip="0">{chips.shop[0]}</span>
-        </span>
-      </span>
-      <span class="chip-intro chip-b absolute left-[616px] top-[429px] z-50" data-intro="pop" style="--i:11" aria-hidden="true">
-        <span class="float-chip [--r:6deg] [animation-delay:-3s]">
-          <span class="grid size-6 place-items-center rounded-full bg-pink text-white">
-            <svg class="size-3.5" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4 6.6 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="chip-label" data-chip="1">{chips.shop[1]}</span>
-        </span>
-      </span>
+          {i === 1 && (
+            <div class="relative h-[420px] w-[300px] max-w-full overflow-hidden rounded-[20px]" style="box-shadow: var(--shadow-video)">
+              <Image src={video} alt="A creator filming a product video at her desk" widths={[300, 600]} sizes="300px" class="size-full object-cover" loading="eager" />
+              <span class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI, in your voice</span>
+            </div>
+          )}
 
-      <!-- Tool dock (Figma 733:18320) -->
-      <div class="toolbar absolute left-1/2 top-[607px] z-[60] w-max -translate-x-1/2">
-        <div data-intro style="--i:9" class="dock relative flex h-[54px] items-center gap-1 whitespace-nowrap rounded-full py-1.5 pr-1.5 pl-[18px]">
-          <div class="pr-2.5 text-left leading-normal">
-            <p class="text-[13px] font-semibold text-ink">Try a tool</p>
-            <p class="text-[11px] font-medium text-muted">No account needed</p>
-          </div>
-          <span class="h-7 w-px bg-ink/10"></span>
-          <div class="flex items-center gap-1" role="group" aria-label="Preview a tool">
-          {tools.map((t) => (
-            <button type="button" data-tool-btn={t.id} aria-pressed={t.active ? "true" : "false"} class="tool relative flex cursor-pointer items-center gap-2 rounded-full py-1.5 pr-3.5 pl-1.5 text-[14px] font-semibold text-ink">
-              <span class:list={[
-                "grid size-[30px] place-items-center rounded-[15px]",
-                t.tone === "cyan" && "bg-cyan text-ink",
-                t.tone === "dark" && "bg-ink text-white",
-                t.tone === "pink" && "bg-pink text-white",
-                t.tone === "light" && "tool-icon-light bg-white text-ink",
-              ]}>
-                {t.icon === "spark" && <svg class="size-[15px]" viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8l4.9-1.6z" fill="currentColor"/></svg>}
-                {t.icon === "remix" && <svg class="size-[15px]" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2v3h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}
-                {t.icon === "cart" && <svg class="size-[15px]" viewBox="0 0 16 16"><path d="M1.5 2.2h1.8l.4 1.6h10.1l-1.4 5.6H5.1l-1.7-6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 3.8h9.8L12.4 9.4H5.1z" fill="currentColor"/><circle cx="6" cy="12.6" r="1.3" fill="currentColor"/><circle cx="11.4" cy="12.6" r="1.3" fill="currentColor"/></svg>}
-                {t.icon === "user" && <svg class="size-[15px]" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6" fill="currentColor"/><path d="M3 13.5c.6-2.6 2.6-4 5-4s4.4 1.4 5 4z" fill="currentColor"/></svg>}
-              </span>
-              {t.label}
-              <svg class="tool-arrow size-[13px]" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+          {i === 2 && (
+            <div class="relative w-[360px] max-w-full pb-[34px] lg:pb-0">
+              <div class="store relative h-[208px] w-[360px] overflow-hidden rounded-[11.869px] bg-white text-left">
+                <div class="flex h-7 items-center gap-[4.154px] bg-[#f4f4f7] pl-[9.693px]">
+                  <img src={dotRed.src} alt="" class="size-[7px]" /><img src={dotYellow.src} alt="" class="size-[7px]" /><img src={dotGreen.src} alt="" class="size-[7px]" />
+                  <span class="flex h-[18px] w-[81px] items-center gap-[3.462px] rounded-[8.865px] bg-white px-[8.308px]"><img src={lock.src} alt="" class="size-2" /><span class="text-[8px] leading-3 font-medium text-ink">maya.store</span></span>
+                </div>
+                <div class="absolute top-[39px] left-[14px] flex h-[27px] items-center gap-[6.923px]">
+                  <Image src={siteAvatar} alt="" width={42} class="size-[21px]" />
+                  <p class="text-[10px] leading-4 font-bold whitespace-nowrap text-ink">Maya’s picks</p>
+                </div>
+                {products.map((p, k) => (
+                  <Image src={p} alt="" width={150} class="absolute top-[72px] size-[75px] rounded-[8.902px] object-cover" style={`left:${[14, 98, 183, 267][k]}px`} />
+                ))}
+              </div>
+              <div class="lift absolute top-[190px] left-[196px] flex h-[52px] w-[180px] items-center gap-[9.333px] rounded-[14px] bg-white py-[9.333px] pr-[14.933px] pl-[11.2px] text-left max-lg:left-auto max-lg:right-0">
+                <span class="grid size-[30px] shrink-0 place-items-center rounded-[10px] bg-orange text-ink">
+                  <svg class="size-[15px]" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.2h1.8l.4 1.6h10.1l-1.4 5.6H5.1l-1.7-6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 3.8h9.8L12.4 9.4H5.1z" fill="currentColor"/><circle cx="6" cy="12.6" r="1.3" fill="currentColor"/><circle cx="11.4" cy="12.6" r="1.3" fill="currentColor"/></svg>
+                </span>
+                <span class="leading-normal whitespace-nowrap"><span class="block text-[10px] leading-[15px] font-medium text-muted">New order · Glow Serum</span><b class="block text-[15px] leading-[23px] font-bold text-ink">+$48.00</b></span>
+              </div>
+            </div>
+          )}
+        </li>
+      </>
+    ))}
+  </ol>
 </section>
 
 <style>
+  /* "Light / top" (Figma 2439:7965): one warm ellipse falling from above the fold, fading to white by ~380px */
   .hero-bg {
-    background:
-      radial-gradient(42% 55% at 0% 22%, #b6f7f4 0%, #d9fbf9 35%, transparent 70%),
-      radial-gradient(42% 55% at 100% 20%, #ffd2dc 0%, #ffe6ec 40%, transparent 72%),
-      radial-gradient(40% 40% at 50% 0%, #f1ecfb 0%, transparent 70%),
-      linear-gradient(180deg, #fbfdfd 0%, #fff 70%);
+    background: radial-gradient(900px 500px at 50% -120px, #ffd6bf 0%, #ffe2d2 25%, #ffeadd 40%, #fff4ed 64%, #fffcf9 88%, #fff0 100%);
   }
-  .hero-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(35% 40% at 6% 80%, #c8f8f5aa 0%, transparent 70%),
-      radial-gradient(35% 40% at 96% 85%, #ffe2e0aa 0%, transparent 70%);
+  .lift {
+    box-shadow: inset 0 1px 0 #fff, var(--shadow-glow);
   }
-  .reel-slide {
-    margin: 0;
-    border-radius: 22px;
-    box-shadow: var(--shadow-hero);
-    transition-property: left, top, width, height, opacity, border-radius, font-size;
-    transition-duration: 0.7s;
-    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
-    will-change: left, top, width, height;
+  .store {
+    box-shadow: 0 13.353px 26.705px -7.418px #12142424, 0 1.484px 4.451px #1214240f, 0 0 0 0.742px #1214240a, inset 0 0.742px 0 #fff;
   }
-  .reel-slide.is-center .slide-caption { opacity: 0; }
-  /* Video fades in over its poster image once it is actually playing */
-  .slide-video { opacity: 0; transition: opacity 0.5s ease; }
-  .slide-video.is-playing { opacity: 1; }
-  .slide-caption { transition: opacity 0.3s; line-height: 1.1; }
-  .screen-swap { transition: opacity 0.25s ease; }
-  .screen-swap.is-swapping { opacity: 0; }
-  .overlay-text {
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #fff;
-    text-shadow: 0 1px 0 #0003, 0 2px 12px #0006;
-    -webkit-text-stroke: 0.5px #0003;
-  }
+  /* The first headline line holds the TikTok badge */
+  h1 .inline-block:first-child { white-space: nowrap; }
   /* Inline TikTok icon as a light round badge (white, hairline border, dark glyph) — round like our buttons and badges,
      dark glyph. Sized from the heading's line and centred on the capital-letter height of the text beside it. */
   .tt-wrap {
@@ -336,232 +171,7 @@ const first = reelData[startIndex];
     translate: 0.01em 0;
   }
   h1:hover .tt-icon { translate: 0 -0.04em; }
-  .float-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    border-radius: 999px;
-    background: #fff;
-    padding: 6px 16px 6px 6px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--color-ink);
-    box-shadow: var(--shadow-float);
-    animation: var(--animate-float);
-    transform: rotate(var(--r));
-  }
-  .dock {
-    background: rgb(255 255 255 / 0.78);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: inset 0 1px 0 #fff, var(--shadow-glow);
-  }
-  .tool {
-    transition: background-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, padding 0.3s ease;
-  }
-  .tool:hover { background: rgb(255 255 255 / 0.55); }
-  .tool:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
-  .tool[aria-pressed="true"],
-  .tool-icon-light {
-    background: #fff;
-    box-shadow: inset 0 1px 0 #fff;
-    filter: drop-shadow(0 4px 5px #12142412) drop-shadow(0 1px 1px #1214240f);
-  }
-  .tool-arrow {
-    max-width: 0;
-    margin-left: -8px;
-    opacity: 0;
-    transition: max-width 0.3s ease, margin 0.3s ease, opacity 0.2s ease;
-  }
-  .tool[aria-pressed="true"] .tool-arrow { max-width: 13px; margin-left: 0; opacity: 1; }
-
-  /* Tool previews inside the phone */
-  .panel {
-    opacity: 0;
-    visibility: hidden;
-    translate: 0 10px;
-    filter: blur(6px);
-    transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-      filter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
-  }
-  .panel.is-on {
-    opacity: 1;
-    visibility: visible;
-    translate: 0 0;
-    filter: none;
-    transition-delay: 0.08s, 0.08s, 0.08s, 0s;
-  }
-  .screen-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #fff;
-    background: rgb(22 24 35 / 0.45);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    box-shadow: inset 0 1px 0 #ffffff26, 0 6px 16px -6px #00000059;
-  }
-  .screen-card {
-    border-radius: 16px;
-    background: rgb(255 255 255 / 0.94);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: inset 0 1px 0 #fff, 0 10px 24px -8px #00000066, -8px 10px 24px -14px #25f4ee66, 8px 10px 24px -14px #fe2c5559;
-  }
-  .idea-row {
-    opacity: 0;
-    translate: 0 6px;
-    transition: opacity 0.4s ease, translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .panel.is-on .idea-row { opacity: 1; translate: 0 0; transition-delay: var(--d); }
-  [data-panel="ideas"] .idea-row:nth-child(2) { background: #25f4ee1f; }
-  .panel.is-on.is-swapping { opacity: 0; transition-delay: 0s; transition-duration: 0.25s; }
-  .progress-bar {
-    width: 0;
-    background: linear-gradient(90deg, #25f4ee, #fe2c55);
-  }
-  .panel.is-on .progress-bar { animation: render 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s infinite; }
-  @keyframes render {
-    0% { width: 0; }
-    80%, 100% { width: 100%; }
-  }
-  .cap-word { opacity: 0.35; transition: opacity 0.2s, color 0.2s; }
-  .panel.is-on .cap-word { animation: speak 4s steps(1) infinite; animation-delay: calc(var(--w) * 0.32s); }
-  @keyframes speak {
-    0% { opacity: 1; color: var(--color-cyan); }
-    8% { opacity: 1; color: #fff; }
-    85% { opacity: 1; color: #fff; }
-    100% { opacity: 0.35; }
-  }
-  .wave-bar { height: 6px; }
-  .panel.is-on .wave-bar { animation: wave 0.9s ease-in-out infinite; animation-delay: calc(var(--b) * -0.18s); }
-  @keyframes wave {
-    0%, 100% { height: 5px; }
-    50% { height: 18px; }
-  }
-  .rec-dot { animation: blink 1.4s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: 0.25; } }
-  .chip-b { transition: top 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .stage:not([data-tool="shop"]) .chip-b { top: 300px; }
-  .chip-label { transition: opacity 0.2s ease, filter 0.2s ease; }
-  .chip-label.is-swapping { opacity: 0; filter: blur(4px); }
-  @media (prefers-reduced-motion: reduce) {
-    .panel, .idea-row { transition: none; filter: none; translate: none; }
-    .progress-bar, .cap-word, .wave-bar, .rec-dot, .panel.is-on .progress-bar, .panel.is-on .cap-word, .panel.is-on .wave-bar { animation: none; }
-    .panel.is-on .progress-bar { width: 72%; }
-    .cap-word { opacity: 1; }
-  }
-  .screen-ui {
-    box-shadow: var(--shadow-glow);
-  }
-  /* Edgeless scrim: one radial falloff that reaches zero well inside its box, so no band edge shows */
-  .caption-scrim {
-    position: absolute;
-    left: -40px;
-    right: -40px;
-    top: 150px;
-    height: 260px;
-    background: radial-gradient(closest-side, #00000066 0%, #0000003d 40%, #00000014 75%, transparent 100%);
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  [data-look^="pill"] .caption-scrim,
-  [data-look="highlight"] .caption-scrim { opacity: 0.35; }
-
-  /* ---- Caption looks ---- */
-  .cap,
-  .cap-sub {
-    display: inline-block;
-    white-space: nowrap;
-    color: #fff;
-  }
-  .cap {
-    font-family: var(--font-sans);
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-  .cap-sub {
-    margin-top: 2px;
-    font-size: 17px;
-    line-height: 1.2;
-    font-weight: 700;
-  }
-  /* Classic TikTok background text: tight rounded box per line */
-  [data-look^="pill"] .cap,
-  [data-look="highlight"] .cap {
-    padding: 3px 10px 4px;
-    border-radius: 8px;
-    font-size: 21px;
-  }
-  [data-look^="pill"] .cap-sub,
-  [data-look="highlight"] .cap-sub {
-    margin-top: 6px;
-    padding: 2px 9px 3px;
-    border-radius: 7px;
-    font-size: 14px;
-  }
-  [data-look="pill-white"] .cap { background: #fff; color: var(--color-ink); }
-  [data-look="pill-white"] .cap-sub { background: var(--color-pink); }
-  [data-look="pill-pink"] .cap { background: var(--color-pink); }
-  [data-look="pill-pink"] .cap-sub { background: #fff; color: var(--color-ink); }
-  [data-look="pill-dark"] .cap {
-    background: #000000a6;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-  [data-look="pill-dark"] .cap-sub { background: #000000a6; color: var(--color-cyan); }
-  [data-look="highlight"] .cap { background: var(--color-cyan); color: var(--color-ink); }
-  [data-look="highlight"] .cap-sub { padding: 0; background: none; font-size: 16px; text-shadow: 0 1px 2px #000000b3, 0 2px 10px #00000080; }
-  /* Editorial serif, the "aesthetic vlog" look */
-  [data-look="serif"] .cap {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 36px;
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    text-transform: lowercase;
-    text-shadow: 0 1px 2px #00000080, 0 4px 18px #00000066;
-  }
-  [data-look="serif"] .cap-sub {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #ffffffe6;
-    text-shadow: 0 1px 2px #000000b3;
-  }
-  /* Neon: soft cyan light around white letters */
-  [data-look="neon"] .cap {
-    font-size: 25px;
-    text-shadow: 0 0 2px #fff, 0 0 8px #25f4ee, 0 0 18px #25f4eecc, 0 0 32px #25f4ee80;
-  }
-  [data-look="neon"] .cap-sub {
-    color: #ffd1dc;
-    text-shadow: 0 0 6px #fe2c55, 0 0 14px #fe2c55b3;
-  }
-  /* TikTok's own split-colour offset */
-  [data-look="glitch"] .cap {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-shadow: -2px -1px 0 #25f4ee, 2px 1px 0 #fe2c55, 0 4px 16px #00000066;
-  }
-  [data-look="glitch"] .cap-sub {
-    color: #fff;
-    text-shadow: 0 1px 2px #000000b3, 0 2px 10px #00000080;
-  }
-  .screen-text {
-    color: #fff;
-    text-shadow: 0 1px 2px #000000d9, 0 3px 12px #00000080;
-  }
-  /* Load intro: staggered blur-up for copy, then the reel spreads, the hand rises and chips pop */
+  /* Load intro: staggered blur-up for copy and the three steps */
   :global(.js) .hero [data-intro] {
     opacity: 0;
     translate: 0 18px;
@@ -572,240 +182,24 @@ const first = reelData[startIndex];
       filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--i, 0) * 110ms + 120ms);
   }
-  :global(.js) .hero [data-intro="hand"] {
-    translate: 0 160px;
-    filter: none;
-    transition-duration: 1.2s;
-    transition-delay: 0.75s;
-  }
-  :global(.js) .hero [data-intro="pop"] {
-    scale: 0.6;
-    translate: 0 10px;
-    filter: none;
-    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-property: opacity, scale, translate;
-    transition-duration: 0.6s;
-    transition-delay: calc(var(--i) * 110ms + 300ms);
-  }
   :global(.js) .hero.is-ready [data-intro] {
     opacity: 1;
     translate: 0 0;
-    scale: 1;
     filter: none;
   }
-  @media (min-width: 1024px) {
-    .hero { height: 1213px; }
-  }
-  /* Scale the fixed-size stage on smaller screens */
-  @media (max-width: 1080px) {
-    .stage { zoom: 0.84; }
-  }
-  @media (max-width: 860px) {
-    .stage { zoom: 0.7; }
-  }
-  @media (max-width: 640px) {
-    .stage { zoom: 0.52; }
-  }
-  @media (max-width: 420px) {
-    .stage { zoom: 0.46; }
+  @media (max-width: 400px) {
+    h1 .inline-block:first-child { white-space: normal; }
   }
 </style>
 
 <script>
-  type Info = {
-    caption: string; look: string; sub: string; handle: string; product: string; price: string; thumb: string;
-    tools: string[]; ideas?: { niche: string; hooks: [string, string][] }; line?: string; face?: string;
-  };
   const hero = document.querySelector<HTMLElement>(".hero");
-  const stage = document.querySelector<HTMLElement>("[data-reel]");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (hero && stage) {
-    const slides = [...stage.querySelectorAll<HTMLElement>(".reel-slide")];
-    const info: Info[] = JSON.parse(stage.dataset.reelInfo || "[]");
-        const n = slides.length;
-    let active = Number(stage.dataset.start || 0);
-
-    // Slot geometry (stage px) taken from the Figma hero frame; ±3 is an off-stage fade slot.
-    const C = 508;
-    const slot = (d: number) => {
-      const a = Math.abs(d), side = Math.sign(d);
-      if (a === 0) return { w: 260, h: 564, top: 105, cx: C, r: 32, o: 1, z: 30 };
-      if (a === 1) return { w: 230, h: 380, top: 141, cx: C + side * 237, r: 22, o: 1, z: 20 };
-      if (a === 2) return { w: 180, h: 300, top: 191, cx: C + side * 418, r: 20, o: 1, z: 10 };
-      return { w: 140, h: 233, top: 225, cx: C + side * 560, r: 18, o: 0, z: 5 };
-    };
-    const offset = (i: number) => {
-      let d = (i - active) % n;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2 + 0.5) d += n;
-      return d;
-    };
-    const prevD = new Map<HTMLElement, number>();
-
-    // Slide videos: play only on the phone or right beside it, while the hero is on screen.
-    let heroVisible = true;
-    const syncVideos = () => {
-      slides.forEach((el, i) => {
-        const v = el.querySelector<HTMLVideoElement>(".slide-video");
-        if (!v) return;
-        const near = Math.abs(offset(i)) <= 1;
-        if (!reduce && near && heroVisible && !document.hidden) {
-          if (v.preload === "none") v.preload = "auto";
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      });
-    };
-    slides.forEach((el) => {
-      const v = el.querySelector<HTMLVideoElement>(".slide-video");
-      v?.addEventListener("playing", () => v.classList.add("is-playing"));
-    });
-
-    const layout = (opts: { instant?: boolean; stagger?: boolean } = {}) => {
-      slides.forEach((el, i) => {
-        const d = offset(i);
-        const s = slot(Math.max(-3, Math.min(3, d)));
-        const before = prevD.get(el);
-        // A slide wrapping from one side to the other travels hidden: skip its transition.
-        const wraps = before !== undefined && Math.sign(before) !== Math.sign(d) && Math.abs(before) >= 3;
-        el.style.transition = opts.instant || wraps ? "none" : "";
-        el.style.transitionDelay = opts.stagger ? `${Math.abs(d) * 90}ms` : "";
-        el.style.left = `${s.cx - s.w / 2}px`;
-        el.style.top = `${s.top}px`;
-        el.style.width = `${s.w}px`;
-        el.style.height = `${s.h}px`;
-        el.style.borderRadius = `${s.r}px`;
-        el.style.fontSize = `${Math.round(s.w * 0.085)}px`;
-        el.style.opacity = String(Math.abs(d) >= 3 ? 0 : s.o);
-        el.style.zIndex = String(s.z);
-        el.classList.toggle("is-center", d === 0);
-        prevD.set(el, d);
-      });
-      syncVideos();
-    };
-
-    // Write the active clip's details into every tool preview, so the text always matches the video.
-    const fill = (k: Info) => {
-      const set = (f: string, v: string) => {
-        stage.querySelectorAll<HTMLElement>(`[data-f="${f}"]`).forEach((node) => {
-          if (node instanceof HTMLImageElement) node.src = v;
-          else node.textContent = v;
-        });
-      };
-      set("caption", k.caption); set("sub", k.sub); set("handle", k.handle);
-      stage.querySelector<HTMLElement>('[data-panel="shop"]')!.dataset.look = k.look;
-      if (k.product) { set("product", k.product); set("price", k.price); set("thumb", k.thumb); set("rproduct", k.product); }
-      if (k.ideas) {
-        set("niche", k.ideas.niche);
-        k.ideas.hooks.forEach(([hook, views], i) => { set(`hook${i}`, hook); set(`views${i}`, views); });
-      }
-      if (k.face) set("face", k.face);
-      const caps = stage.querySelector<HTMLElement>("[data-captions]");
-      if (k.line && caps) {
-        caps.replaceChildren(...k.line.split(" ").map((w, i) => {
-          const span = document.createElement("span");
-          span.className = "cap-word";
-          span.style.setProperty("--w", String(i));
-          span.textContent = `${w} `;
-          return span;
-        }));
-      }
-    };
-
-    // Each tool only fronts the clips that suit it (see `tools` in the reel data).
-    const fits = (i: number) => info[i].tools.includes(stage.dataset.tool || "shop");
-    const nextFit = (from: number) => {
-      for (let step = 1; step <= n; step++) if (fits((from + step) % n)) return (from + step) % n;
-      return from;
-    };
-    const show = (i: number) => {
-      active = i;
-      const panel = stage.querySelector<HTMLElement>(".panel.is-on");
-      panel?.classList.add("is-swapping");
-      layout();
-      setTimeout(() => { fill(info[active]); panel?.classList.remove("is-swapping"); }, 380);
-    };
-    const advance = () => { const next = nextFit(active); if (next !== active) show(next); };
-
-    let timer: number | undefined;
-    let visible = true;
-    const run = () => {
-      clearInterval(timer);
-      // Shoppable clips flip quickly; the other previews hold longer so their content can be read.
-      const delay = stage.dataset.tool === "shop" ? 2000 : 3800;
-      if (!reduce && visible && !document.hidden) timer = window.setInterval(advance, delay);
-    };
-
-    // Intro: slides start collapsed into the phone, then fan out once the copy has landed.
-    if (reduce) {
-      layout({ instant: true });
-      hero.classList.add("is-ready");
-    } else {
-      slides.forEach((el) => prevD.set(el, 0));
-      const s0 = slot(0);
-      slides.forEach((el, i) => {
-        el.style.transition = "none";
-        const isActive = i === active;
-        Object.assign(el.style, {
-          left: `${s0.cx - s0.w / 2}px`, top: `${s0.top}px`, width: `${s0.w}px`, height: `${s0.h}px`,
-          borderRadius: "32px", opacity: isActive ? "1" : "0", zIndex: isActive ? "30" : "1",
-        });
-        el.classList.toggle("is-center", isActive);
-      });
-      const ready = () => hero.classList.add("is-ready");
+  if (hero) {
+    const ready = () => hero.classList.add("is-ready");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ready();
+    else {
       requestAnimationFrame(() => requestAnimationFrame(ready));
       setTimeout(ready, 60); // fallback: rAF is paused in background tabs
-      setTimeout(() => layout({ stagger: true }), 900);
     }
-
-    // Tool dock: each button switches the phone screen to that tool's preview and retitles the chips.
-    const chipText: Record<string, readonly [string, string]> = JSON.parse(stage.dataset.chips || "{}");
-    const buttons = [...stage.querySelectorAll<HTMLButtonElement>("[data-tool-btn]")];
-    const panels = [...stage.querySelectorAll<HTMLElement>("[data-panel]")];
-    const chipLabels = [...stage.querySelectorAll<HTMLElement>("[data-chip]")];
-    const progressLabel = stage.querySelector<HTMLElement>("[data-progress-label]");
-    const progressBar = stage.querySelector<HTMLElement>(".progress-bar");
-    let progressTimer: number | undefined;
-    const setTool = (id: string, animate = true) => {
-      stage.dataset.tool = id;
-      if (animate) {
-        if (!fits(active)) { active = nextFit(active); layout(); }
-        fill(info[active]);
-        run();
-      }
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.toolBtn === id)));
-      panels.forEach((p) => {
-        const on = p.dataset.panel === id;
-        if (on && animate) { p.classList.remove("is-on"); void p.offsetWidth; } // restart entrance + loops
-        p.classList.toggle("is-on", on);
-      });
-      const labels = chipText[id];
-      if (labels) {
-        chipLabels.forEach((el, i) => {
-          if (!animate || reduce) { el.textContent = labels[i]; return; }
-          el.classList.add("is-swapping");
-          setTimeout(() => { el.textContent = labels[i]; el.classList.remove("is-swapping"); }, 200);
-        });
-      }
-      clearInterval(progressTimer);
-      if (id === "remake" && progressLabel && progressBar) {
-        const track = progressBar.parentElement!;
-        progressTimer = window.setInterval(() => {
-          progressLabel.textContent = `${Math.round((progressBar.offsetWidth / track.offsetWidth) * 100)}%`;
-        }, 80);
-      }
-    };
-    buttons.forEach((b) => b.addEventListener("click", (e) => {
-      if (b.dataset.toolBtn && b.dataset.toolBtn !== stage.dataset.tool) setTool(b.dataset.toolBtn);
-      if (e.detail > 0) b.blur(); // pointer click: don't leave a focus ring behind (keyboard keeps it)
-    }));
-    setTool(stage.dataset.tool || "shop", false);
-
-    // Autoplay only while the hero is on screen and the tab is visible.
-    new IntersectionObserver(([e]) => { visible = heroVisible = e.isIntersecting; run(); syncVideos(); }).observe(stage);
-    document.addEventListener("visibilitychange", () => { run(); syncVideos(); });
-    setTimeout(run, reduce ? 0 : 2200);
   }
 </script>
