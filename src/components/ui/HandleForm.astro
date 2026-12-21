@@ -1,7 +1,8 @@
 ---
 import Arrow from "./Arrow.astro";
-interface Props { dark?: boolean; large?: boolean; glow?: boolean; id: string; class?: string }
-const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro.props;
+// onDark: the form sits on a dark section (white status message) while keeping the white field
+interface Props { dark?: boolean; onDark?: boolean; large?: boolean; glow?: boolean; id: string; class?: string }
+const { dark = false, onDark = false, large = false, glow = false, id, class: cls = "" } = Astro.props;
 ---
 <form
   class:list={[
@@ -10,7 +11,7 @@ const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro
     dark ? "handle-on-dark bg-[#f7f7f9]" : "bg-white",
     cls,
   ]}
-  data-dark={dark ? "" : undefined}
+  data-dark={dark || onDark ? "" : undefined}
   style={dark ? "box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px #12142414, 0 18px 40px #000000cc" : "box-shadow: inset 0 1px 0 #fff, var(--shadow-glow)"}
   action="#"
   novalidate
@@ -26,22 +27,20 @@ const { dark = false, large = false, glow = false, id, class: cls = "" } = Astro
     placeholder="yourtiktokhandle"
     class:list={[
       "min-w-0 flex-1 bg-transparent text-[16px] outline-none sm:text-[17px]",
-      "text-ink placeholder:text-[#9a9ba6]",
+      "text-ink placeholder:text-gray-text",
     ]}
   />
   <button
     type="submit"
     class:list={[
-      "inline-flex shrink-0 items-center gap-3 rounded-full py-1.5 pr-1.5 pl-4 text-[15px] font-medium transition-transform duration-300 hover:-translate-y-px sm:pl-5",
+      "btn-primary shrink-0 !py-[5px] pl-4 sm:pl-5",
       large && "h-[52px] sm:pl-6",
       glow && "glow-btn",
-      "btn-dark !py-1 border-2",
-      dark ? "border-[#2a2b33]" : "border-[#e3e4ec]",
     ]}
   >
     <span class="hidden sm:inline">Get my growth plan</span>
     <span class="sm:hidden">Get plan</span>
-    <span class:list={["btn-orb", large && "!size-10"]}><Arrow /></span>
+    <span class:list={["btn-chip", large && "!size-10"]}><Arrow /></span>
   </button>
   <p class="form-msg pointer-events-none absolute -bottom-8 left-0 right-0 text-center text-[13px] opacity-0 transition-opacity" aria-live="polite"></p>
 </form>

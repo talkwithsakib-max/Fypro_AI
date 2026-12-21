@@ -1,5 +1,5 @@
 ---
-import HandleForm from "./ui/HandleForm.astro";
+import Arrow from "./ui/Arrow.astro";
 import AvatarStack from "./ui/AvatarStack.astro";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -24,19 +24,17 @@ const cols: [number, [number, string, boolean?][]][] = [
 ---
 
 <div id="cta" class="cta-wrap relative z-10 -mb-px">
-  <div class="cta-light" aria-hidden="true"></div>
-  <section class="relative pt-24 text-white sm:pt-[130px]" aria-labelledby="cta-title">
+  <section class="relative pt-24 text-white sm:pt-[174px]" aria-labelledby="cta-title">
     <div class="px-4 text-center" data-reveal>
-      <p class="eyebrow !text-white/60">Ready when you are</p>
-      <h2 id="cta-title" class="display-xl mx-auto mt-6 max-w-[1040px]">
+      <h2 id="cta-title" class="display-xl mx-auto max-w-[1040px]">
         Your next viral video<br /> is one @ away.
       </h2>
-      <p class="mx-auto mt-[26px] max-w-[620px] text-[16px] text-white/65 sm:text-[18px]">Connect your TikTok in 30 seconds. Your first AI growth plan is on us.</p>
+      <p class="mx-auto mt-[25px] max-w-[620px] text-[16px] leading-[1.5] text-white/85 sm:text-[18px]">Connect your TikTok in 30 seconds. Your first AI growth plan is on us.</p>
     </div>
-    <div class="mt-[26px] px-4" data-reveal style="--d:120ms">
-      <HandleForm id="cta-handle" dark glow />
+    <div class="mt-[34px] flex justify-center px-4" data-reveal style="--d:120ms">
+      <a href="#" class="btn-primary h-11 !gap-3 !py-[5px] !pr-[9px]">Get Started Free <span class="btn-chip"><Arrow /></span></a>
     </div>
-    <div class="mt-[26px] flex flex-wrap px-4 items-center justify-center gap-x-3 gap-y-2 text-[14px] text-white/65" data-reveal style="--d:200ms">
+    <div class="mt-[34px] flex flex-wrap px-4 items-center justify-center gap-x-3 gap-y-2 text-[14px] text-white/85" data-reveal style="--d:200ms">
       <AvatarStack size={30} count={4} ring="#0b0b0d" />
       <span>Join <b class="font-semibold text-white">30,000+ creators</b> already running Fypro</span>
     </div>
@@ -50,28 +48,21 @@ const cols: [number, [number, string, boolean?][]][] = [
           ))
         )}
         <span class="wall-fade-y absolute inset-0"></span>
-        <span class="wall-fade-x absolute inset-0"></span>
       </div>
     </div>
   </section>
 </div>
 
 <style>
+  /* Figma "Final CTA" (Swap-style): orange sunrise at the top, sinking to ink behind the video wall */
   .cta-wrap {
-    background: #0b0b0d;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, 0.22) 100%),
+      radial-gradient(ellipse 85% 40% at 50% 0%, rgba(255, 176, 122, 0.3), rgba(255, 176, 122, 0)),
+      radial-gradient(ellipse 32% 20% at 50% 45%, rgba(255, 138, 61, 0.28), rgba(255, 138, 61, 0)),
+      linear-gradient(180deg, #e8601a 0%, #c74a0c 30%, #9a3509 45%, #5a1d06 62%, #2a0c03 80%, #0b0b0d 100%);
     border-radius: 48px 48px 0 0;
     overflow: clip;
-  }
-  /* "Light / horizon" (Figma 2439:7967): a warm orange dawn behind the headline */
-  .cta-light {
-    position: absolute;
-    left: 50%;
-    top: -460px;
-    width: 1500px;
-    height: 760px;
-    translate: -50% 0;
-    background: radial-gradient(50% 50% at 50% 50%, #ff5a1f5c 0%, #ff5a1f47 22%, #ff5a1f2b 47%, #ff5a1f17 68%, #ff5a1f08 89%, #ff5a1f00 100%);
-    pointer-events: none;
   }
   .lit {
     box-shadow: 0 12px 28px #00000080;
@@ -82,10 +73,7 @@ const cols: [number, [number, string, boolean?][]][] = [
     filter: grayscale(1) brightness(0.72);
   }
   .wall-fade-y {
-    background: linear-gradient(180deg, #0b0b0d 0%, #0b0b0d00 30%, #0b0b0d00 75%, #0b0b0d 100%);
-  }
-  .wall-fade-x {
-    background: linear-gradient(90deg, #0b0b0d 0%, #0b0b0d00 10%, #0b0b0d00 90%, #0b0b0d 100%);
+    background: linear-gradient(180deg, #702507 0%, #70250700 30%, #0b0b0d00 75%, #0b0b0d 100%);
   }
   @media (max-width: 640px) {
     .wall { height: 320px; }

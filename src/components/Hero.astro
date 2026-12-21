@@ -33,26 +33,25 @@ const labels = [
 ];
 ---
 
-<section class="hero relative isolate overflow-hidden bg-white pb-20" aria-labelledby="hero-title">
-  <div class="hero-bg absolute inset-x-0 top-0 -z-10 h-[420px]" aria-hidden="true"></div>
+<section class="hero relative isolate flex flex-col overflow-hidden pb-20 text-white lg:h-[1024px] lg:pb-0" aria-labelledby="hero-title">
   <Navbar />
 
-  <div class="container-x relative pt-12 text-center lg:pt-[26px]">
-    <div class="inline-flex items-center gap-2.5 rounded-full bg-white py-[5px] pr-3.5 pl-1.5 text-[14px] text-muted" style="box-shadow: var(--shadow-xs); --i:0" data-intro>
-      <AvatarStack size={24} count={4} />
-      <span class="font-medium">Loved by <b class="font-bold text-ink">30,000+ creators</b></span>
-    </div>
-
-    <h1 id="hero-title" class="display mx-auto mt-[22px] max-w-[1000px] text-ink">
+  <!-- Content block sits centred in the space under the nav (Figma "Content", flex 1, justify centre) -->
+  <div class="flex flex-1 flex-col justify-center">
+  <div class="container-x relative pt-12 text-center lg:pt-0">
+    <h1 id="hero-title" class="display mx-auto max-w-[1000px] text-white">
       <span class="inline-block" data-intro style="--i:1">Drop your <span class="tt-wrap"><span class="tt-icon" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.75 -0.75)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.75 0.75)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000"/></svg></span></span> handle.</span>
       <br class="hidden sm:block" />
-      <span class="inline-block" data-intro style="--i:2">Get a plan, videos and a store.</span>
+      <span class="hero-line2 inline-block" data-intro style="--i:2">Get a plan, videos<br class="hidden sm:block" /> and a store.</span>
     </h1>
 
     <div class="mt-[22px]" data-intro style="--i:3">
-      <HandleForm id="hero-handle" glow />
+      <HandleForm id="hero-handle" onDark />
     </div>
-    <p class="mt-[22px] text-[14px] leading-[17px] text-muted" data-intro style="--i:4">Free first plan · Official TikTok API · You approve every post</p>
+    <div class="mt-[22px] inline-flex items-center gap-2.5 text-[14px] leading-[21px] text-white/72" data-intro style="--i:4">
+      <AvatarStack size={24} count={4} />
+      <span>Loved by <b class="font-semibold">30,000+</b> creators</span>
+    </div>
   </div>
 
   <!-- Steps: Plan → Video → Store (Figma "Steps", 1068 wide, 14px gaps) -->
@@ -60,15 +59,15 @@ const labels = [
     {labels.map((l, i) => (
       <>
         {i > 0 && (
-          <li class="step-arrow grid size-7 shrink-0 place-items-center text-[#9a9ba6] lg:mt-[144px]" aria-hidden="true" data-intro style={`--i:${4 + i * 2}`}>
+          <li class="step-arrow grid size-7 shrink-0 place-items-center text-white lg:mt-[144px]" aria-hidden="true" data-intro style={`--i:${4 + i * 2}`}>
             <Arrow class="size-[18px] rotate-90 lg:rotate-0" />
           </li>
         )}
         <li class="relative flex max-w-full flex-col items-center gap-[19px]" data-intro style={`--i:${5 + i * 2}`}>
           <p class="flex items-center gap-2 text-[17px] leading-[21px] whitespace-nowrap">
-            <span class="rounded-full bg-ink px-2 py-[3px] text-[12px] leading-[15px] font-semibold text-white">{l.n}</span>
-            <span class="font-semibold text-ink">{l.t}</span>
-            <span class="text-muted">· {l.s}</span>
+            <span class="rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] font-semibold text-ink">{l.n}</span>
+            <span class="font-semibold text-white">{l.t}</span>
+            <span class="text-white/72">· {l.s}</span>
           </p>
 
           {i === 0 && (
@@ -104,11 +103,11 @@ const labels = [
               <div class="store relative h-[208px] w-[360px] overflow-hidden rounded-[11.869px] bg-white text-left">
                 <div class="flex h-7 items-center gap-[4.154px] bg-[#f4f4f7] pl-[9.693px]">
                   <img src={dotRed.src} alt="" class="size-[7px]" /><img src={dotYellow.src} alt="" class="size-[7px]" /><img src={dotGreen.src} alt="" class="size-[7px]" />
-                  <span class="flex h-[18px] w-[81px] items-center gap-[3.462px] rounded-[8.865px] bg-white px-[8.308px]"><img src={lock.src} alt="" class="size-2" /><span class="text-[8px] leading-3 font-medium text-ink">maya.store</span></span>
+                  <span class="flex h-[18px] w-fit items-center gap-[3.462px] rounded-[8.865px] bg-white px-[8.308px]"><img src={lock.src} alt="" class="size-2" /><span class="text-[11px] leading-[15px] font-medium text-ink">maya.store</span></span>
                 </div>
                 <div class="absolute top-[39px] left-[14px] flex h-[27px] items-center gap-[6.923px]">
                   <Image src={siteAvatar} alt="" width={42} class="size-[21px]" />
-                  <p class="text-[10px] leading-4 font-bold whitespace-nowrap text-ink">Maya’s picks</p>
+                  <p class="text-[11px] leading-4 font-bold whitespace-nowrap text-ink">Maya’s picks</p>
                 </div>
                 {products.map((p, k) => (
                   <Image src={p} alt="" width={150} class="absolute top-[72px] size-[75px] rounded-[8.902px] object-cover" style={`left:${[14, 98, 183, 267][k]}px`} />
@@ -118,7 +117,7 @@ const labels = [
                 <span class="grid size-[30px] shrink-0 place-items-center rounded-[10px] bg-orange text-ink">
                   <svg class="size-[15px]" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.2h1.8l.4 1.6h10.1l-1.4 5.6H5.1l-1.7-6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 3.8h9.8L12.4 9.4H5.1z" fill="currentColor"/><circle cx="6" cy="12.6" r="1.3" fill="currentColor"/><circle cx="11.4" cy="12.6" r="1.3" fill="currentColor"/></svg>
                 </span>
-                <span class="leading-normal whitespace-nowrap"><span class="block text-[10px] leading-[15px] font-medium text-muted">New order · Glow Serum</span><b class="block text-[15px] leading-[23px] font-bold text-ink">+$48.00</b></span>
+                <span class="leading-normal whitespace-nowrap"><span class="block text-[11px] leading-[15px] font-medium text-muted">New order · Glow Serum</span><b class="block text-[15px] leading-[23px] font-bold text-ink">+$48.00</b></span>
               </div>
             </div>
           )}
@@ -126,13 +125,20 @@ const labels = [
       </>
     ))}
   </ol>
+  </div>
 </section>
 
 <style>
-  /* "Light / top" (Figma 2439:7965): one warm ellipse falling from above the fold, fading to white by ~380px */
-  .hero-bg {
-    background: radial-gradient(900px 500px at 50% -120px, #ffd6bf 0%, #ffe2d2 25%, #ffeadd 40%, #fff4ed 64%, #fffcf9 88%, #fff0 100%);
+  /* Figma "Fypro — Hero" (Swap-style): dark top, molten orange rising from the bottom edge */
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 25%),
+      radial-gradient(ellipse 34% 20% at 50% 98%, rgba(255, 210, 176, 0.5) 0%, rgba(255, 138, 61, 0) 100%),
+      radial-gradient(ellipse 95% 62% at 50% 100%, #ff8a3d 0%, rgba(242, 97, 31, 0.85) 28%, rgba(178, 58, 12, 0.45) 58%, rgba(58, 18, 5, 0) 100%),
+      linear-gradient(180deg, rgba(11, 7, 6, 0) 0%, rgba(28, 9, 4, 0.9) 35%, #5a1c06 70%, #b23a0c 100%),
+      #0b0706;
   }
+  .hero-line2 { color: #ffb08aa3; }
   .lift {
     box-shadow: inset 0 1px 0 #fff, var(--shadow-glow);
   }

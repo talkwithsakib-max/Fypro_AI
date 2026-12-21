@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import maya from "../assets/img/poster-p-serum.jpg";
 import dnaAvatar from "../assets/figma/feat/dna-avatar.png";
-import check from "../assets/figma/how/check.svg";
 import aiIcon from "../assets/figma/how/ai.svg";
 import sparkle from "../assets/figma/how/sparkle-pink.svg";
 import users from "../assets/figma/how/users.svg";
@@ -14,19 +13,16 @@ const rows = [
     n: "01", tag: "Plan", q: "“Isn’t this the same advice everyone gets?”",
     a: "No. Fypro reads your own posts and your niche, then tells you what to post, when, and what to sell. The plan keeps updating as your account moves.",
     points: ["Built from your past posts", "Updates as your account changes", "Connects via TikTok’s official API"],
-    bg: "#fff7f2, #ffeee4",
   },
   {
     n: "02", tag: "Video", q: "“Will AI videos sound like me?”",
     a: "Fypro builds a Creator DNA from your existing posts, so scripts and videos follow your tone and hook style. Nothing goes live until you approve it.",
     points: ["Creator DNA from your own posts", "You approve every script", "No-filming formats if you’d rather not be on camera"],
-    bg: "#fff4ec, #ffe4d4",
   },
   {
     n: "03", tag: "Store", q: "“I don’t have a product. Who ships it?”",
     a: "Fypro picks products that fit your niche and partners ship them. Your store builds itself from your handle, and every customer is yours to keep.",
     points: ["Products matched to your niche", "Partners handle shipping", "Export your customer list anytime"],
-    bg: "#fff0e6, #ffd9c4",
   },
 ];
 const stats = [
@@ -41,31 +37,31 @@ const traits = [
 ];
 ---
 
-<section id="how-it-works" class="py-24 sm:py-[120px]" aria-labelledby="how-title">
+<section id="how-it-works" class="how-band py-24 sm:py-[120px]" aria-labelledby="how-title">
   <div class="container-x flex flex-col items-center gap-14 lg:gap-[72px]">
     <div class="flex flex-col items-center gap-4 text-center" data-reveal>
-      <p class="text-[14px] leading-[17px] font-medium text-muted">How it works</p>
-      <h2 id="how-title" class="how-title">Built from your account. Approved by you.</h2>
-      <p class="text-[17px] leading-[1.5] text-muted sm:text-[18px]">The three questions creators ask before they drop their handle.</p>
+      <p class="text-[14px] leading-[17px] font-medium text-ink">How it works</p>
+      <h2 id="how-title" class="how-title">Built from your account.<br /> Approved by you.</h2>
+      <p class="text-[17px] leading-[1.5] text-ink sm:text-[18px]">The three questions creators ask before they drop their handle.</p>
     </div>
 
     {rows.map((r, i) => (
       <div class:list={["flex w-full max-w-[1182px] flex-col items-center gap-8 lg:gap-[72px]", i % 2 ? "lg:flex-row-reverse" : "lg:flex-row"]}>
         <div class="flex w-full max-w-[470px] shrink-0 flex-col items-start gap-5" data-reveal>
-          <p class="flex items-center gap-2 text-[15px] leading-[18px] font-semibold text-ink"><span class="rounded-full bg-ink px-2 py-[3px] text-[12px] leading-[15px] text-white">{r.n}</span>{r.tag}</p>
+          <p class="flex items-center gap-2 text-[15px] leading-[18px] font-semibold text-ink"><span class="rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] text-ink">{r.n}</span>{r.tag}</p>
           <h3 class="q">{r.q}</h3>
-          <p class="text-[17px] leading-[1.55] text-muted">{r.a}</p>
+          <p class="text-[17px] leading-[1.55] text-ink">{r.a}</p>
           <ul class="flex flex-col gap-3">
             {r.points.map((p) => (
               <li class="flex items-center gap-2.5 text-[15px] leading-[18px] font-medium text-ink">
-                <span class="grid size-[18px] shrink-0 place-items-center rounded-full bg-ink"><img src={check.src} alt="" class="size-3" /></span>{p}
+                <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white text-ink"><svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{p}
               </li>
             ))}
           </ul>
         </div>
 
         <div class="w-full max-w-[640px] shrink-0" data-fit data-reveal style="--d:120ms">
-          <div class="visual relative h-[400px] w-[640px] overflow-hidden rounded-[28px]" data-w="640" style={`--bg:${r.bg}`} aria-hidden="true">
+          <div class="visual glass relative h-[400px] w-[640px] overflow-hidden rounded-[28px]" data-w="640" aria-hidden="true">
             {i === 0 && (
               <div class="lift absolute top-[75px] left-[82px] h-[251px] w-[475px] rounded-[27px] bg-white">
                 <div class="absolute top-6 left-6 flex h-[59px] w-[427px] items-center">
@@ -104,9 +100,9 @@ const traits = [
                 </div>
                 <div class="dark absolute top-[157px] left-[317px] flex h-[199px] w-[309px] flex-col gap-[11.04px] rounded-[18.4px] p-[16.56px] text-white">
                   <p class="flex h-[17px] items-center gap-[5.52px] text-[11px] leading-[17px] font-semibold text-white/75"><img src={sparkle.src} alt="" class="size-[13px]" />New script · in your voice</p>
-                  <div class="flex flex-col gap-[2.76px]"><p class="text-[9px] leading-[14px] font-bold text-orange-text">Hook</p><p class="w-[246px] text-[12px] leading-[17px] font-medium">“POV: you found the serum that sold out in 48 hrs…”</p></div>
-                  <div class="flex flex-col gap-[2.76px] whitespace-nowrap"><p class="text-[9px] leading-[14px] font-bold text-amber">Body</p><p class="text-[12px] leading-[17px] font-medium">Show texture → before/after → price reveal</p></div>
-                  <div class="flex flex-col gap-[2.76px] whitespace-nowrap"><p class="text-[9px] leading-[14px] font-bold">CTA</p><p class="text-[12px] leading-[17px] font-medium">“Linked in my store, grab it before it’s gone”</p></div>
+                  <div class="flex flex-col gap-[2.76px]"><p class="text-[11px] leading-[14px] font-bold">Hook</p><p class="w-[246px] text-[12px] leading-[17px] font-medium">“POV: you found the serum that sold out in 48 hrs…”</p></div>
+                  <div class="flex flex-col gap-[2.76px] whitespace-nowrap"><p class="text-[11px] leading-[14px] font-bold">Body</p><p class="text-[12px] leading-[17px] font-medium">Show texture → before/after → price reveal</p></div>
+                  <div class="flex flex-col gap-[2.76px] whitespace-nowrap"><p class="text-[11px] leading-[14px] font-bold">CTA</p><p class="text-[12px] leading-[17px] font-medium">“Linked in my store, grab it before it’s gone”</p></div>
                 </div>
               </>
             )}
@@ -143,7 +139,7 @@ const traits = [
     line-height: 1.1;
     font-weight: 600;
     letter-spacing: -0.02em;
-    color: var(--color-ink);
+    color: #fff;
     text-wrap: balance;
   }
   .q {
@@ -152,7 +148,7 @@ const traits = [
     line-height: 1.18;
     font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--color-ink);
+    color: #fff;
   }
   @media (min-width: 640px) {
     .how-title { font-size: 48px; }
@@ -162,11 +158,13 @@ const traits = [
   @media (min-width: 1024px) {
     .q { margin-right: -12px; }
   }
-  /* Warm backdrop: horizontal peach ramp with a soft white bloom in the middle (Figma "Backdrop") */
-  .visual {
+  /* Orange band (Figma "How it works", Swap-style): darker rim top and bottom, a lit corner, a deep corner */
+  .how-band {
     background:
-      radial-gradient(50% 50% at 50% 50%, #ffffffbf 0%, #fff0 100%),
-      linear-gradient(90deg, var(--bg));
+      linear-gradient(180deg, rgba(122, 36, 8, 0.18) 0%, rgba(122, 36, 8, 0) 12%, rgba(122, 36, 8, 0) 88%, rgba(122, 36, 8, 0.15) 100%),
+      radial-gradient(ellipse 75% 55% at 92% 100%, rgba(168, 52, 10, 0.35), rgba(168, 52, 10, 0)),
+      radial-gradient(ellipse 70% 45% at 18% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)),
+      linear-gradient(180deg, #e9531a 0%, #f2611f 50%, #ff7128 100%);
   }
   .lift {
     box-shadow: inset 0 1px 0 #fff, var(--shadow-glow);
