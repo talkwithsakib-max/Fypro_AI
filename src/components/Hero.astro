@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Navbar from "./Navbar.astro";
 import HandleForm from "./ui/HandleForm.astro";
 import AvatarStack from "./ui/AvatarStack.astro";
@@ -26,6 +26,10 @@ const tasks = [
   { t: "Reply to 12 buyer comments" },
 ];
 const products = [pSerum, pLash, pTumbler, pScrunchie];
+// Poster for the lazy step-02 clip (same frame as the still above it)
+const poster = (await getImage({ src: video, width: 600 })).src;
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const clip = `${BASE}/videos/p-makeup.mp4`;
 const labels = [
   { n: "01", t: "Plan", s: "what to post" },
   { n: "02", t: "Video", s: "made for you" },
@@ -54,52 +58,62 @@ const labels = [
     </div>
   </div>
 
+  <!-- Mobile rail: which step the single card slot is showing (swipe the card to move) -->
+  <div class="m-rail mx-auto mt-10 flex w-fit items-center gap-1.5 md:hidden" role="group" aria-label="Steps">
+    {labels.map((l, i) => (
+      <button type="button" class="rail-btn m-rail-btn flex items-center gap-1.5 rounded-full px-1.5 py-1 text-[13px] leading-[17px] font-semibold text-white" data-step={i} aria-label={`Show step ${i + 1}: ${l.t}`}>
+        <span class="rail-chip rounded-full bg-white px-1.5 py-[2px] text-[11px] leading-[14px] text-ink" data-chip={i}>{l.n}</span>{l.t}
+      </button>
+    ))}
+  </div>
   <!-- Steps: Plan → Video → Store (Figma "Steps", 1068 wide, 14px gaps) -->
-  <ol class="steps relative mx-auto mt-14 flex w-fit max-w-full flex-col items-center gap-[14px] px-4 lg:flex-row lg:items-start lg:px-0" aria-label="What you get">
+  <ol class="steps relative mx-auto mt-6 md:mt-14 flex w-fit max-w-full flex-col items-center gap-[14px] px-4 lg:flex-row lg:items-start lg:px-0" aria-label="What you get">
     {labels.map((l, i) => (
       <>
         {i > 0 && (
-          <li class="step-arrow grid size-7 shrink-0 place-items-center text-white lg:mt-[144px]" aria-hidden="true" data-intro style={`--i:${4 + i * 2}`}>
-            <Arrow class="size-[18px] rotate-90 lg:rotate-0" />
+          <li class="step-arrow relative grid size-7 shrink-0 place-items-center text-white lg:mt-[144px]" aria-hidden="true" data-arrow={i}>
+            <span class="rail-streak" aria-hidden="true"><span></span></span>
+            <span class="rail-arrow"><Arrow class="size-[18px] rotate-90 lg:rotate-0" /></span>
           </li>
         )}
-        <li class="relative flex max-w-full flex-col items-center gap-[19px]" data-intro style={`--i:${5 + i * 2}`}>
-          <p class="flex items-center gap-2 text-[17px] leading-[21px] whitespace-nowrap">
-            <span class="rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] font-semibold text-ink">{l.n}</span>
+        <li class="step relative flex max-w-full flex-col items-center gap-[19px]">
+          <button type="button" class="rail-btn flex items-center gap-2 rounded-full text-[17px] leading-[21px] whitespace-nowrap" data-step={i} aria-label={`Show step ${i + 1}: ${l.t}`}>
+            <span class="rail-chip rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] font-semibold text-ink" data-chip={i}>{l.n}</span>
             <span class="font-semibold text-white">{l.t}</span>
             <span class="text-white/72">· {l.s}</span>
-          </p>
+          </button>
 
           {i === 0 && (
-            <div class="lift flex h-[228px] w-[296px] max-w-full flex-col gap-3 rounded-[20px] bg-white p-[18px] text-left">
+            <div class="lift flex h-[228px] w-[296px] max-w-full flex-col gap-3 rounded-[20px] bg-white p-[18px] text-left" data-card="0">
               <div class="flex h-[38px] items-center gap-2">
                 <span class="grid size-7 place-items-center rounded-lg bg-ink"><img src={trend.src} alt="" class="size-4" /></span>
                 <div class="leading-normal whitespace-nowrap"><p class="text-[14px] leading-[21px] font-bold text-ink">Today’s plan</p><p class="text-[11px] leading-[17px] font-medium text-muted">Updated 2 min ago</p></div>
               </div>
               {tasks.map((t) => (
-                <div class="flex h-5 items-center gap-2.5">
+                <div class="flex h-5 items-center gap-2.5" data-task={t.done ? "done" : "todo"}>
                   {t.done
-                    ? <span class="grid size-[18px] shrink-0 place-items-center rounded-[9px] bg-ink"><img src={check.src} alt="" class="size-3" /></span>
+                    ? <span class="relative size-[18px] shrink-0"><img src={checkOutlined.src} alt="" class="tick-ring absolute inset-0 size-[18px]" /><span class="tick absolute inset-0 grid place-items-center rounded-[9px] bg-ink"><img src={check.src} alt="" class="size-3" /></span></span>
                     : <img src={checkOutlined.src} alt="" class="size-[18px] shrink-0" />}
-                  <span class:list={["text-[13px] leading-5 whitespace-nowrap", t.done ? "font-medium text-muted" : "font-semibold text-ink"]}>{t.t}</span>
+                  <span class:list={["task-text text-[13px] leading-5 whitespace-nowrap", t.done ? "font-medium text-muted" : "font-semibold text-ink"]}>{t.t}</span>
                 </div>
               ))}
               <div class="flex items-center gap-2.5">
                 <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-[95px] rounded-[2.5px] bg-ink"></span></span>
-                <span class="text-[11px] leading-[17px] font-semibold text-muted">2 / 4</span>
+                <span class="text-[11px] leading-[17px] font-semibold text-muted tabular-nums"><span data-done>2</span> / 4</span>
               </div>
             </div>
           )}
 
           {i === 1 && (
-            <div class="relative h-[420px] w-[300px] max-w-full overflow-hidden rounded-[20px]" style="box-shadow: var(--shadow-video)">
+            <div class="relative h-[420px] w-[300px] max-w-full overflow-hidden rounded-[20px]" style="box-shadow: var(--shadow-video)" data-card="1">
               <Image src={video} alt="A creator filming a product video at her desk" widths={[300, 600]} sizes="300px" class="size-full object-cover" loading="eager" />
-              <span class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI, in your voice</span>
+              <video class="step-video absolute inset-0 size-full object-cover" data-src={clip} poster={poster} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+              <span data-pill class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI, in your voice</span>
             </div>
           )}
 
           {i === 2 && (
-            <div class="relative w-[360px] max-w-full pb-[34px] lg:pb-0">
+            <div class="relative w-[360px] max-w-full pb-[34px] lg:pb-0" data-card="2">
               <div class="store relative h-[208px] w-[360px] overflow-hidden rounded-[11.869px] bg-white text-left">
                 <div class="flex h-7 items-center gap-[4.154px] bg-[#f4f4f7] pl-[9.693px]">
                   <img src={dotRed.src} alt="" class="size-[7px]" /><img src={dotYellow.src} alt="" class="size-[7px]" /><img src={dotGreen.src} alt="" class="size-[7px]" />
@@ -110,14 +124,14 @@ const labels = [
                   <p class="text-[11px] leading-4 font-bold whitespace-nowrap text-ink">Maya’s picks</p>
                 </div>
                 {products.map((p, k) => (
-                  <Image src={p} alt="" width={150} class="absolute top-[72px] size-[75px] rounded-[8.902px] object-cover" style={`left:${[14, 98, 183, 267][k]}px`} />
+                  <Image src={p} alt="" width={150} class="absolute top-[72px] size-[75px] rounded-[8.902px] object-cover" style={`left:${[14, 98, 183, 267][k]}px`} data-product />
                 ))}
               </div>
-              <div class="lift absolute top-[190px] left-[196px] flex h-[52px] w-[180px] items-center gap-[9.333px] rounded-[14px] bg-white py-[9.333px] pr-[14.933px] pl-[11.2px] text-left max-lg:left-auto max-lg:right-0">
+              <div data-toast class="lift absolute top-[190px] left-[196px] flex h-[52px] w-[180px] items-center gap-[9.333px] rounded-[14px] bg-white py-[9.333px] pr-[14.933px] pl-[11.2px] text-left max-lg:left-auto max-lg:right-0">
                 <span class="grid size-[30px] shrink-0 place-items-center rounded-[10px] bg-orange text-ink">
                   <svg class="size-[15px]" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.2h1.8l.4 1.6h10.1l-1.4 5.6H5.1l-1.7-6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 3.8h9.8L12.4 9.4H5.1z" fill="currentColor"/><circle cx="6" cy="12.6" r="1.3" fill="currentColor"/><circle cx="11.4" cy="12.6" r="1.3" fill="currentColor"/></svg>
                 </span>
-                <span class="leading-normal whitespace-nowrap"><span class="block text-[11px] leading-[15px] font-medium text-muted">New order · Glow Serum</span><b class="block text-[15px] leading-[23px] font-bold text-ink">+$48.00</b></span>
+                <span class="leading-normal whitespace-nowrap"><span class="block text-[11px] leading-[15px] font-medium text-muted">New order · <span data-order>Glow Serum</span></span><b class="block text-[15px] leading-[23px] font-bold text-ink"><span data-amount>+$48.00</span></b></span>
               </div>
             </div>
           )}
@@ -177,21 +191,79 @@ const labels = [
     translate: 0.01em 0;
   }
   h1:hover .tt-icon { translate: 0 -0.04em; }
-  /* Load intro: staggered blur-up for copy and the three steps */
+  /* Load intro: headline lines, input and social proof fade up 16px, 500ms, 80ms apart */
   :global(.js) .hero [data-intro] {
     opacity: 0;
-    translate: 0 18px;
-    filter: blur(10px);
+    translate: 0 16px;
     transition:
-      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-      filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 110ms + 120ms);
+      opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
   }
   :global(.js) .hero.is-ready [data-intro] {
     opacity: 1;
     translate: 0 0;
-    filter: none;
+  }
+
+  /* ---------- Hero visual story (Plan → Video → Store), driven by one GSAP timeline ---------- */
+  .rail-btn {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+  }
+  .rail-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+  [data-card] { will-change: transform, opacity; }
+  .step-video { opacity: 0; transition: opacity 0.4s ease; }
+  .step-video.is-playing { opacity: 1; }
+  /* Light that travels along the rail between two steps */
+  .rail-streak {
+    position: absolute;
+    top: 50%;
+    left: -14px;
+    width: 56px;
+    height: 2px;
+    margin-top: -1px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .rail-streak > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 24px;
+    opacity: 0;
+    background: linear-gradient(90deg, #fff0, #fff, #fff0);
+    box-shadow: 0 0 8px #ffb08a;
+  }
+  @media (max-width: 1023px) {
+    .rail-streak { display: none; }
+  }
+  /* Before the story plays: cards hidden, rail dim (only when it will animate) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero [data-card] { opacity: 0; }
+    :global(.js) .hero .rail-arrow { opacity: 0.35; }
+  }
+  /* Mobile: one card slot, the rail above it shows the active step */
+  @media (max-width: 767px) {
+    .steps {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+    }
+    .steps > .step { grid-area: 1 / 1; }
+    .steps > .step-arrow,
+    .steps > .step > .rail-btn { display: none; }
+    .steps { touch-action: pan-y; }
+    .m-rail-btn { opacity: 0.6; transition: opacity 0.25s ease; }
+    .m-rail-btn.is-active { opacity: 1; }
+    /* Without the timeline (reduced motion / no JS) the slot shows the last step */
+    .steps [data-card="0"],
+    .steps [data-card="1"] { opacity: 0; }
   }
   @media (max-width: 400px) {
     h1 .inline-block:first-child { white-space: normal; }
@@ -199,13 +271,219 @@ const labels = [
 </style>
 
 <script>
+  import { gsap } from "gsap";
+
   const hero = document.querySelector<HTMLElement>(".hero");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (hero) {
     const ready = () => hero.classList.add("is-ready");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ready();
+    if (reduce) ready();
     else {
       requestAnimationFrame(() => requestAnimationFrame(ready));
       setTimeout(ready, 60); // fallback: rAF is paused in background tabs
+    }
+  }
+
+  // ---------- Hero visual story: drop your handle → plan → video → sale ----------
+  const steps = hero?.querySelector<HTMLElement>(".steps");
+  if (hero && steps) {
+    const $ = <T extends Element = HTMLElement>(sel: string) => [...hero.querySelectorAll<T>(sel)];
+    const card = (n: number) => hero.querySelector<HTMLElement>(`[data-card="${n}"]`)!;
+    const chips = (n: number) => $(`[data-chip="${n}"]`);
+    const mRail = $(".m-rail-btn");
+    const doneRows = $('[data-task="done"]');
+    const doneCount = hero.querySelector<HTMLElement>("[data-done]")!;
+    const fill = hero.querySelector<HTMLElement>(".plan-fill")!;
+    const videoEl = hero.querySelector<HTMLVideoElement>(".step-video")!;
+    const pill = hero.querySelector<HTMLElement>("[data-pill]")!;
+    const products = $("[data-product]");
+    const toast = hero.querySelector<HTMLElement>("[data-toast]")!;
+    const amountEl = hero.querySelector<HTMLElement>("[data-amount]")!;
+    const orderEl = hero.querySelector<HTMLElement>("[data-order]")!;
+    const input = hero.querySelector<HTMLInputElement>("#hero-handle")!;
+    const button = hero.querySelector<HTMLElement>(".handle-form button")!;
+    const mobileQ = matchMedia("(max-width: 767px)");
+    const EASE = "cubic-bezier(0.2,0.8,0.2,1)";
+    const money = (v: number) => `+$${v.toFixed(2)}`;
+
+    // Mobile rail: highlight the step the slot is showing
+    const setActive = (n: number) => mRail.forEach((b, k) => b.classList.toggle("is-active", k === n));
+    setActive(2);
+
+    const playVideo = () => {
+      if (reduce) return;
+      if (!videoEl.src) videoEl.src = videoEl.dataset.src!;
+      videoEl.play().then(() => videoEl.classList.add("is-playing")).catch(() => {});
+    };
+    const pauseVideo = () => videoEl.pause();
+
+    // Reduced motion: no animation. The static markup already is the end state; rail buttons just switch
+    // the mobile slot instantly.
+    if (reduce) {
+      $<HTMLButtonElement>(".rail-btn").forEach((b) =>
+        b.addEventListener("click", () => {
+          if (!mobileQ.matches) return;
+          const n = Number(b.dataset.step);
+          [0, 1, 2].forEach((k) => (card(k).style.opacity = k === n ? "1" : "0"));
+          setActive(n);
+        }),
+      );
+    } else {
+      const mobile = mobileQ.matches;
+      const typed = "glow.with.maya";
+      const original = input.placeholder;
+      const amount = { v: 0 };
+
+      // Starting state for the story
+      gsap.set([card(0), card(1), card(2)], { opacity: 0, y: 16 });
+      gsap.set($(".tick"), { scale: 0.6, opacity: 0 });
+      gsap.set($(".task-text").slice(0, 2), { color: "#0b0b0f" });
+      gsap.set(fill, { scaleX: 0, transformOrigin: "0 50%" });
+      doneCount.textContent = "0";
+      gsap.set(pill, { y: 12, opacity: 0 });
+      gsap.set(products, { y: -8, opacity: 0 });
+      gsap.set(toast, { y: 12, opacity: 0 });
+      amountEl.textContent = money(0);
+      setActive(0);
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+
+      // 0.0–0.8  type the handle into the placeholder, then press the button
+      const caret = { n: 0 };
+      tl.to(caret, {
+        n: typed.length, duration: typed.length * 0.045, ease: "none",
+        onUpdate: () => {
+          if (document.activeElement === input || input.value) return; // never fight the visitor
+          input.placeholder = typed.slice(0, Math.round(caret.n)) + "|";
+        },
+        onComplete: () => { if (!input.value) input.placeholder = typed; },
+      }, 0);
+      tl.fromTo(button, { scale: 0.97 }, {
+        scale: 1, duration: 0.16, ease: "power2.out",
+        onStart: () => { button.style.transition = "none"; },
+        onComplete: () => { button.style.transition = ""; gsap.set(button, { clearProps: "transform" }); },
+      }, 0.66);
+
+      // 0.8–2.2  step 01: plan card, ticks one by one, progress to 2/4
+      tl.addLabel("s1", 0.8);
+      tl.to(chips(0), { backgroundColor: "#ff5a1f", duration: 0.25 }, "s1");
+      tl.call(() => setActive(0), [], "s1");
+      tl.to(card(0), { opacity: 1, y: 0, duration: 0.5 }, "s1");
+      doneRows.forEach((row, k) => {
+        const at = 1.35 + k * 0.22;
+        tl.to(row.querySelector(".tick"), { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.2)" }, at);
+        tl.to(row.querySelector(".tick-ring"), { opacity: 0, duration: 0.16 }, at);
+        tl.to(row.querySelector(".task-text"), { color: "#5f6068", duration: 0.25 }, at);
+        tl.call(() => (doneCount.textContent = String(k + 1)), [], at);
+        tl.call(() => (doneCount.textContent = String(k)), [], at - 0.001); // keeps the count right when seeking back
+      });
+      tl.to(fill, { scaleX: 1, duration: 0.5 }, 1.35);
+      tl.addLabel("s1End", 2.2);
+
+      // 2.2–3.8  light runs 01→02, step 02: video card, clip plays, pill rises
+      tl.fromTo('[data-arrow="1"] .rail-streak > span', { x: 0, opacity: 1 }, { x: 32, opacity: 0, duration: 0.6, ease: "power1.inOut" }, "s1End");
+      tl.to('[data-arrow="1"] .rail-arrow', { opacity: 1, duration: 0.3 }, 2.5);
+      if (mobile) tl.to(card(0), { opacity: 0, y: -8, duration: 0.4 }, 2.6);
+      tl.to(chips(1), { backgroundColor: "#ff5a1f", duration: 0.25 }, 2.8);
+      tl.call(() => setActive(1), [], 2.8);
+      tl.to(card(1), { opacity: 1, y: 0, duration: 0.5 }, 2.8);
+      tl.call(playVideo, [], 3.0);
+      tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.25);
+      tl.addLabel("s2End", 3.8);
+
+      // 3.8–5.7  light runs 02→03, step 03: store, products drop in, the order lands and counts up
+      tl.fromTo('[data-arrow="2"] .rail-streak > span', { x: 0, opacity: 1 }, { x: 32, opacity: 0, duration: 0.6, ease: "power1.inOut" }, "s2End");
+      tl.to('[data-arrow="2"] .rail-arrow', { opacity: 1, duration: 0.3 }, 4.1);
+      if (mobile) tl.to(card(1), { opacity: 0, y: -8, duration: 0.4 }, 4.2);
+      tl.to(chips(2), { backgroundColor: "#ff5a1f", duration: 0.25 }, 4.4);
+      tl.call(() => setActive(2), [], 4.4);
+      tl.to(card(2), { opacity: 1, y: 0, duration: 0.5 }, 4.4);
+      tl.to(products, { y: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 4.6);
+      tl.to(toast, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 5.1);
+      tl.fromTo(amount, { v: 0 }, { v: 48, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v)) }, 5.1);
+      tl.addLabel("s3End", 5.8);
+      tl.to({}, { duration: 1.2 }); // hold to ~7s
+
+      // After the story: keep the cards, swap the toast to a new order every 2.5s
+      const orders: [string, number][] = [["Tumbler", 32], ["Lash Kit", 56], ["Silk Scrunchie", 24], ["Glow Serum", 48]];
+      let o = 0;
+      let next = 48;
+      const swap = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: EASE } });
+      swap.to(toast, { y: -8, opacity: 0, duration: 0.2 }, 2.3);
+      swap.call(() => {
+        const [name, value] = orders[o++ % orders.length];
+        orderEl.textContent = name;
+        next = value;
+        amountEl.textContent = money(0);
+      });
+      swap.fromTo(toast, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" });
+      swap.fromTo(amount, { v: 0 }, { v: 1, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v * next)) }, "<");
+      tl.eventCallback("onComplete", () => { if (running()) swap.play(0); });
+
+      // Play only while the visual is on screen; a rail interaction pauses it
+      let onScreen = false;
+      let held = false;
+      let resumeTimer: number | undefined;
+      const running = () => onScreen && !held;
+      const sync = () => {
+        if (running()) {
+          if (tl.progress() < 1) tl.play();
+          else swap.play();
+          if (tl.time() >= 3.0) playVideo();
+        } else {
+          tl.pause();
+          swap.pause();
+          pauseVideo();
+        }
+      };
+      // Start 400ms after the load intro has finished (~4 items × 80ms + 500ms)
+      setTimeout(() => {
+        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(steps);
+      }, 1220);
+
+      // Rail steps: hover / focus / click jumps to that step's end state and holds; resume 3s after leaving
+      const labels = ["s1End", "s2End", "s3End"];
+      const jump = (n: number) => {
+        held = true;
+        clearTimeout(resumeTimer);
+        swap.pause();
+        orderEl.textContent = "Glow Serum";
+        tl.pause();
+        tl.seek(labels[n], false); // run callbacks on the way so counters and the rail stay in sync
+        setActive(n);
+        if (n === 0) { pauseVideo(); videoEl.classList.remove("is-playing"); }
+        else playVideo();
+        if (!input.value) input.placeholder = typed;
+      };
+      const release = () => {
+        clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(() => { held = false; sync(); }, 3000);
+      };
+      $<HTMLButtonElement>(".rail-btn").forEach((b) => {
+        const n = Number(b.dataset.step);
+        b.addEventListener("pointerenter", () => jump(n));
+        b.addEventListener("focus", () => jump(n));
+        b.addEventListener("click", () => jump(n));
+        b.addEventListener("pointerleave", release);
+        b.addEventListener("blur", release);
+      });
+
+      // Mobile: swipe the card slot left / right to move between steps
+      let x0: number | null = null;
+      let current = () => (tl.time() < 2.6 ? 0 : tl.time() < 4.2 ? 1 : 2);
+      steps.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      steps.addEventListener("touchend", (e) => {
+        if (x0 === null || !mobileQ.matches) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) < 40) return;
+        const n = Math.min(2, Math.max(0, current() + (dx < 0 ? 1 : -1)));
+        jump(n);
+        release();
+      });
+
+      // If the visitor starts typing, give the field its real placeholder back
+      input.addEventListener("focus", () => { if (input.placeholder.endsWith("|")) input.placeholder = original; });
     }
   }
 </script>
