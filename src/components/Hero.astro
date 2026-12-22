@@ -369,10 +369,10 @@ const labels = [
           const ax = a.x + a.w / 2, bx = b.x + b.w / 2, y = a.y + a.h / 2;
           return [ax, y, (ax + bx) / 2, y - 26, bx, y];
         }
-        // Step 01 sends from the end of the finished progress bar; step 02 from the video's edge, level with its pill
-        const from = n === 1 ? box(fill) : box(pill);
+        // Step 01 sends the hook (it becomes the video's script); step 02 sends the finished video, from its pill
+        const from = n === 1 ? box(hookRow) : box(pill);
         const to = box(card(n));
-        const x0 = n === 1 ? from.x + from.w : box(card(1)).x + box(card(1)).w - 6, y0 = from.y + from.h / 2;
+        const x0 = n === 1 ? box(card(0)).x + box(card(0)).w - 10 : from.x + from.w, y0 = from.y + from.h / 2;
         const x1 = n === 1 ? to.x + to.w * 0.42 : to.x + 52, y1 = n === 1 ? to.y + to.h * 0.4 : to.y + 110;
         return to.x > x0 // side by side: arc over the gap; stacked: swing out to the side
           ? [x0, y0, (x0 + x1) / 2, Math.min(y0, y1) - 70, x1, y1]
@@ -394,6 +394,9 @@ const labels = [
         }
       };
       const flow = { p: 0, on: false };
+      const hookRow = doneRows[1]; // "Hook: POV: the serum that sold…"
+      const hookText = hookRow.querySelector<HTMLElement>(".task-text")!;
+      gsap.set(hookRow, { borderRadius: 6, backgroundColor: "rgba(255,90,31,0)", boxShadow: "0 0 0 4px rgba(255,90,31,0)" });
       let prev: number[] | null = null;
       let ticking = false;
       const draw = (_t: number, dtMs: number) => {
@@ -484,10 +487,14 @@ const labels = [
         tl.call(() => (doneCount.textContent = String(k)), [], at - 0.001); // keeps the count right when seeking back
       });
       tl.to(fill, { scaleX: 1, duration: 0.5 }, 1.5);
-      tl.addLabel("s1End", 2.35);
+      tl.addLabel("s1End", 2.05);
 
-      // 2.35–4.0  the plan flows into step 02: arrow, label, video card lands where the stream ends, clip plays
-      flowTo(1, 2.35);
+      // 2.1–4.0  the hook lights up and flows into step 02: arrow, label, video card lands where the stream ends
+      tl.to(hookRow, { backgroundColor: "rgba(255,90,31,0.12)", boxShadow: "0 0 0 4px rgba(255,90,31,0.12)", duration: 0.2 }, 2.1);
+      tl.to(hookText, { color: "#c2410c", duration: 0.2 }, 2.1);
+      flowTo(1, 2.3);
+      tl.to(hookRow, { backgroundColor: "rgba(255,90,31,0)", boxShadow: "0 0 0 4px rgba(255,90,31,0)", duration: 0.35 }, 2.7);
+      tl.to(hookText, { color: "#5f6068", duration: 0.35 }, 2.7);
       railTweens.push(tl.to(arrows[0], { autoAlpha: 1, x: 0, duration: 0.35 }, 2.5));
       if (mobile) tl.to(card(0), { opacity: 0, y: -8, duration: 0.4 }, 2.7);
       showRail(1, 2.8);
@@ -496,10 +503,12 @@ const labels = [
       tl.fromTo(card(1), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 2.98);
       tl.call(playVideo, [], 3.15);
       tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.4);
-      tl.addLabel("s2End", 4.0);
+      tl.addLabel("s2End", 3.85);
 
-      // 4.0–6.0  the video flows into step 03: arrow, label, store lands, products drop in, the order counts up
+      // 3.9–6.0  the finished video's pill lights up and flows into step 03: arrow, label, store lands, the order counts up
+      tl.to(pill, { boxShadow: "0 0 0 3px rgba(255,90,31,0.55), 0 0 22px 4px rgba(255,90,31,0.5)", duration: 0.2 }, 3.9);
       flowTo(2, 4.0);
+      tl.to(pill, { boxShadow: "0 0 0 3px rgba(255,90,31,0), 0 0 22px 4px rgba(255,90,31,0)", duration: 0.4 }, 4.5);
       railTweens.push(tl.to(arrows[1], { autoAlpha: 1, x: 0, duration: 0.35 }, 4.15));
       if (mobile) tl.to(card(1), { opacity: 0, y: -8, duration: 0.4 }, 4.35);
       showRail(2, 4.45);
