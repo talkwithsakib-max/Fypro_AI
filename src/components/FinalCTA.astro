@@ -7,15 +7,29 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Four "lit" cards stay full colour; the rest sit at 26% so the wall reads as texture behind the form.
 // Stills are frames of the creator and product clips used elsewhere on the page (public/images/cta-wall).
 const W = (n: string) => `${BASE}/images/cta-wall/${n}.jpg`;
+// Cards with a clip take turns "going viral" (see the script): order = the turn, chip = a view count that climbs.
+// Only stock clips carry a count: the others are real creators' TikToks, and a made-up number on them would be a false claim.
+const clips: Record<string, { order: number; chip?: number; at?: "top" }> = {
+  "lit-makeup": { order: 0, chip: 2_400_000, at: "top" },
+  "lit-stinkypig": { order: 1 },
+  "dropper": { order: 2, chip: 1_100_000 },
+  "lit-thislittle": { order: 3 },
+  "roller-clip": { order: 4, chip: 860_000 },
+  "raquel-bin@604": { order: 5 },
+  "camera@372": { order: 6, chip: 3_700_000 },
+  "raquel": { order: 7 },
+  "nailsalon": { order: 8 },
+};
+const clipFile = (n: string) => `${BASE}/videos/cta/${n.replace(/^lit-|-clip$/g, "")}.mp4`;
 const cols: [number, [number, string, boolean?][]][] = [
   [24, [[64, "ringlight"], [254, "struggling"], [444, "raquel-bin"]]],
-  [140, [[24, "pov"], [214, "lit-roller", true], [404, "city"]]],
+  [140, [[24, "pov"], [214, "roller-clip", true], [404, "city"]]],
   [256, [[94, "thislittle"], [284, "freedom"], [474, "headphones-pexels"]]],
   [372, [[44, "serum"], [234, "camera"], [424, "beforeafter"]]],
   [488, [[114, "lit-stinkypig", true], [304, "nailsalon"], [494, "buritica"]]],
   [604, [[34, "bottle"], [224, "raquel-bin"], [414, "lashes-pexels"]]],
-  [720, [[84, "headphones"], [274, "dropper"], [464, "jade"]]],
-  [836, [[54, "raquel"], [244, "lashkit"], [434, "park"]]],
+  [720, [[84, "dropper"], [274, "headphones"], [464, "jade"]]],
+  [836, [[54, "lashkit"], [244, "raquel"], [434, "park"]]],
   [952, [[104, "ringlight"], [294, "lit-makeup", true], [484, "raquel-bin"]]],
   [1068, [[24, "pov"], [214, "roller"], [404, "city"]]],
   [1184, [[74, "lit-thislittle", true], [264, "freedom"], [454, "headphones-pexels"]]],
@@ -43,9 +57,22 @@ const cols: [number, [number, string, boolean?][]][] = [
     <div class="wall relative mt-7 h-[440px] overflow-hidden" aria-hidden="true">
       <div class="absolute top-0 left-1/2 h-[440px] w-[1440px] -translate-x-1/2">
         {cols.map(([x, cards]) =>
-          cards.map(([y, img, lit]) => (
-            <img src={W(img)} alt="" width="96" height="170" loading="lazy" decoding="async" class:list={["absolute h-[170px] w-[96px] rounded-[12px] object-cover", lit ? "lit" : "dim"]} style={`left:${x}px;top:${y}px`} />
-          ))
+          cards.map(([y, img, lit]) => {
+            const clip = clips[`${img}@${x}`] ?? clips[img];
+            return clip ? (
+              <div class:list={["wcard absolute h-[170px] w-[96px]", lit && "is-lit"]} style={`left:${x}px;top:${y}px`} data-turn={clip.order}>
+                <div class="face relative size-full overflow-hidden rounded-[12px]">
+                  <img src={W(img)} alt="" width="96" height="170" loading="lazy" decoding="async" class="size-full object-cover" />
+                  <video data-src={clipFile(img)} muted loop playsinline preload="none" tabindex="-1" class="absolute inset-0 size-full object-cover"></video>
+                </div>
+                {clip.chip && (
+                  <span class:list={["vchip", clip.at === "top" ? "-top-3" : "-bottom-3"]} data-views={clip.chip}><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.3v7.4L8.6 5z" fill="currentColor"/></svg><b>0</b></span>
+                )}
+              </div>
+            ) : (
+              <img src={W(img)} alt="" width="96" height="170" loading="lazy" decoding="async" class="dim absolute h-[170px] w-[96px] rounded-[12px] object-cover" style={`left:${x}px;top:${y}px`} />
+            );
+          })
         )}
         <span class="wall-fade-bottom pointer-events-none absolute inset-0 z-[1]"></span>
       </div>
@@ -64,14 +91,46 @@ const cols: [number, [number, string, boolean?][]][] = [
     border-radius: 48px 48px 0 0;
     overflow: clip;
   }
-  .lit {
-    box-shadow: 0 12px 28px #00000080;
-  }
   /* "Card / dim": desaturated, darker still, at 26% */
   .dim {
     opacity: 0.26;
     filter: grayscale(1) brightness(0.72);
   }
+  /* A card with a clip: dim like its neighbours until its turn, then full colour, a little larger, playing */
+  .wcard { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .face {
+    opacity: 0.26;
+    filter: grayscale(1) brightness(0.72);
+    transition: opacity 0.7s ease, filter 0.7s ease, box-shadow 0.7s ease;
+  }
+  .wcard.is-lit { z-index: 2; }
+  .wcard.is-lit .face { opacity: 1; filter: none; box-shadow: 0 12px 28px #00000080; }
+  .wcard.is-awake { transform: scale(1.1); }
+  .face video { opacity: 0; transition: opacity 0.35s ease; }
+  .face video.is-playing { opacity: 1; }
+  .vchip {
+    position: absolute;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 9px 0 7px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .vchip b { font-weight: 600; }
+  .vchip svg { width: 9px; height: 9px; color: var(--color-orange); }
+  .is-awake .vchip { opacity: 1; transform: translateX(-50%) scale(1); transition-delay: 0.35s; }
   /* The wall fades in through a mask (no colour band), so no edge shows whatever the background behind it */
   .wall {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%);
@@ -85,3 +144,76 @@ const cols: [number, [number, string, boolean?][]][] = [
     .wall { height: 320px; }
   }
 </style>
+
+<script>
+  // The wall: one card after another wakes up (colour, a little larger, its clip plays, views climb), then sinks back.
+  // At most two are awake at once. Runs only while the wall is on screen; clips load one turn ahead.
+  // Reduced motion / no JS: the four lit stills stay as they are.
+  const wall = document.querySelector<HTMLElement>("#cta .wall");
+  if (wall && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const STEP = 2400; // a new card every 2.4s
+    const AWAKE = 4400; // each stays up 4.4s
+    const cards = [...wall.querySelectorAll<HTMLElement>("[data-turn]")].sort((a, b) => Number(a.dataset.turn) - Number(b.dataset.turn));
+    const fmt = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(Math.round(n)));
+    // Narrow screens crop the wall to its middle columns: only cards that are (almost) fully visible take a turn
+    const inView = () => cards.filter((c) => { const r = c.getBoundingClientRect(); return r.left >= -24 && r.right <= innerWidth + 24; });
+    const sleepTimers = new Map<HTMLElement, number>();
+    let step: number | undefined;
+    let last: HTMLElement | undefined;
+
+    const load = (c: HTMLElement) => {
+      const v = c.querySelector("video")!;
+      if (!v.src) { v.src = v.dataset.src!; v.preload = "auto"; }
+      return v;
+    };
+    const count = (c: HTMLElement) => {
+      const chip = c.querySelector<HTMLElement>("[data-views]");
+      if (!chip) return;
+      const out = chip.querySelector("b")!, to = Number(chip.dataset.views), t0 = performance.now() + 350;
+      out.textContent = "0";
+      const tick = (now: number) => {
+        if (!c.classList.contains("is-awake")) return;
+        const p = Math.min(1, Math.max(0, (now - t0) / 2400));
+        out.textContent = fmt(to * p * p * (3 - 2 * p)); // slow, then it takes off, then it settles
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const sleep = (c: HTMLElement) => {
+      clearTimeout(sleepTimers.get(c));
+      sleepTimers.delete(c);
+      c.classList.remove("is-awake", "is-lit");
+      const v = c.querySelector("video")!;
+      setTimeout(() => { if (!c.classList.contains("is-awake")) { v.pause(); v.classList.remove("is-playing"); } }, 700);
+    };
+    const wake = (c: HTMLElement) => {
+      const v = load(c);
+      c.classList.add("is-lit", "is-awake");
+      try { v.currentTime = 0; } catch {}
+      v.play().then(() => v.classList.add("is-playing")).catch(() => {}); // autoplay refused: the still wakes up instead
+      count(c);
+      sleepTimers.set(c, window.setTimeout(() => sleep(c), AWAKE));
+    };
+    const next = () => {
+      const list = inView().filter((c) => !c.classList.contains("is-awake"));
+      if (!list.length) return;
+      const after = last ? Number(last.dataset.turn) : -1;
+      const c = list.find((x) => Number(x.dataset.turn) > after) ?? list[0];
+      last = c;
+      wake(c);
+      const upcoming = list.find((x) => Number(x.dataset.turn) > Number(c.dataset.turn)) ?? list[0];
+      if (upcoming !== c) load(upcoming);
+    };
+
+    new IntersectionObserver(([e]) => {
+      clearInterval(step);
+      if (e.isIntersecting) {
+        cards.forEach((c) => { if (!c.classList.contains("is-awake")) c.classList.remove("is-lit"); });
+        next();
+        step = window.setInterval(next, STEP);
+      } else {
+        cards.forEach(sleep);
+      }
+    }, { threshold: 0.25 }).observe(wall);
+  }
+</script>
