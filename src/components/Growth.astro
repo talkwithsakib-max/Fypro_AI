@@ -39,9 +39,9 @@ const posts = [
   { img: pRoller, v: "9K" },
 ];
 const insights = [
-  { id: "seller", k: "Best seller", v: "Glow Serum" },
-  { id: "hook", k: "Hook score", v: "92", tag: "POV" },
-  { id: "peak", k: "Peak time", v: "7 PM" },
+  { id: "seller", k: "Best seller", v: "Glow Serum", img: pSerum },
+  { id: "hook", k: "Hook score", v: "92", n: 92, tag: "POV", img: pPov },
+  { id: "peak", k: "Peak time", v: "7 PM", img: pLashes },
 ];
 const traits = [
   { k: "Tone", v: "Warm & funny", w: 189 },
@@ -79,7 +79,7 @@ const traits = [
               <div class="plan-stage absolute inset-0" data-plan>
                 <span class="stage-light" aria-hidden="true"></span>
                 <!-- Hero object: her own posts, scanned -->
-                <div class="lift absolute top-[38px] left-[30px] w-[300px] rounded-[22px] bg-white p-4">
+                <div class="posts-card lift absolute top-[38px] left-[30px] w-[300px] rounded-[22px] bg-white p-4" data-depth="0.5">
                   <div class="flex h-[18px] items-center justify-between whitespace-nowrap">
                     <p class="text-[13px] leading-[18px] font-bold text-ink">@glow.with.maya <span class="font-medium text-muted">· last 30 posts</span></p>
                     <span class="status rounded-full bg-[#fff1ea] px-2 py-[2px] text-[11px] leading-[14px] font-semibold text-orange-text" data-status>Analyzed</span>
@@ -89,21 +89,25 @@ const traits = [
                       <div class:list={["post relative h-[112px] overflow-hidden rounded-[10px]", p.top && "is-top"]} data-post={p.top}>
                         <Image src={p.img} alt="" width={168} class="size-full object-cover" />
                         {p.time && <span class="absolute top-1.5 left-1.5 rounded-full bg-black/55 px-1.5 py-px text-[11px] leading-[14px] font-semibold text-white">{p.time}</span>}
+                        <span class="thumb-scrim" aria-hidden="true"></span>
                         <span class="views absolute bottom-1.5 left-1.5 text-[11px] leading-[14px] font-bold text-white">▶ {p.v}</span>
                       </div>
                     ))}
-                    <span class="scan" data-scan aria-hidden="true"></span>
+                    <span class="scan" data-scan aria-hidden="true"><i></i></span>
                   </div>
-                  <p class="mt-3 text-[12px] leading-[16px] font-medium text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text">82%</b> of your views</p>
+                  <p class="mt-3 text-[12px] leading-[16px] font-medium text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text tabular-nums"><span data-pct>82</span>%</b> of your views</p>
                 </div>
                 <!-- What everyone gets, crossed out once her own data is in -->
-                <span class="ghost absolute top-[42px] left-[372px] rounded-full px-3 py-1.5 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost>Generic tip: “Post daily”<i aria-hidden="true"></i></span>
+                <span class="ghost absolute top-[42px] left-[372px] rounded-full px-3 py-1.5 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost data-depth="1.4">Generic tip: “Post daily”<i aria-hidden="true"></i></span>
                 <!-- Satellites: one insight per top post -->
                 {insights.map((n, k) => (
-                  <div class="insight lift absolute left-[372px] flex h-[64px] w-[236px] flex-col justify-center rounded-[16px] bg-white px-4" style={`top:${98 + k * 84}px`} data-insight={n.id}>
+                  <div class="insight lift absolute left-[372px] flex h-[64px] w-[236px] items-center gap-3 rounded-[16px] bg-white pr-4 pl-3" style={`top:${98 + k * 84}px`} data-insight={n.id} data-depth="1">
                     <span class="node" aria-hidden="true"></span>
-                    <p class="text-[12px] leading-[16px] font-medium text-muted">{n.k}</p>
-                    <p class="mt-0.5 flex items-center gap-2 text-[18px] leading-[24px] font-semibold text-ink">{n.v}{n.tag && <span class="rounded-full bg-[#fff1ea] px-2 py-px text-[11px] leading-[15px] font-semibold text-orange-text">{n.tag}</span>}</p>
+                    <Image src={n.img} alt="" width={72} class="h-10 w-[30px] shrink-0 rounded-[7px] object-cover" />
+                    <div class="min-w-0">
+                      <p class="text-[12px] leading-[16px] font-medium text-muted">{n.k}</p>
+                      <p class="mt-0.5 flex items-center gap-2 text-[18px] leading-[24px] font-semibold whitespace-nowrap text-ink"><span class="tabular-nums" data-num={n.n}>{n.v}</span>{n.tag && <span class="rounded-full bg-[#fff1ea] px-2 py-px text-[11px] leading-[15px] font-semibold text-orange-text">{n.tag}</span>}</p>
+                    </div>
                   </div>
                 ))}
                 <canvas class="plan-fx pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
@@ -210,12 +214,16 @@ const traits = [
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(40% 56% at 28% 50%, rgba(255, 214, 150, 0.85), rgba(255, 160, 70, 0.22) 55%, transparent 74%),
+      radial-gradient(52% 70% at 28% 52%, rgba(255, 220, 160, 0.9), rgba(255, 170, 80, 0.3) 50%, transparent 76%),
+      radial-gradient(30% 50% at 80% 55%, rgba(255, 200, 140, 0.35), transparent 70%),
       radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.3px) 0 0 / 14px 14px;
     -webkit-mask-image: radial-gradient(80% 90% at 40% 50%, #000 40%, transparent 85%);
     mask-image: radial-gradient(80% 90% at 40% 50%, #000 40%, transparent 85%);
   }
+  /* The lit card glows warm at its rim, as if the spotlight is behind it */
+  .posts-card { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 24px 60px -18px rgba(90, 20, 0, 0.55), 0 0 70px -10px rgba(255, 190, 110, 0.75); }
   .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); transition: none; }
+  .thumb-scrim { position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; }
   .post.is-top { box-shadow: 0 0 0 2.5px #ff5a1f, 0 6px 18px -4px rgba(255, 90, 31, 0.55); }
   .views { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
   .scan {
@@ -229,6 +237,15 @@ const traits = [
     box-shadow: 0 0 12px 2px rgba(255, 140, 50, 0.7);
     opacity: 0;
     pointer-events: none;
+  }
+  /* Read area just above the line: a soft wash that trails the scan */
+  .scan i {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 2px;
+    height: 46px;
+    background: linear-gradient(to top, rgba(255, 140, 50, 0.32), transparent);
   }
   .ghost {
     background: rgba(255, 255, 255, 0.16);
@@ -255,6 +272,22 @@ const traits = [
     background: #ff5a1f;
     box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(255, 90, 31, 0.6);
   }
+  /* Ring that leaves a node when a stream lands on it */
+  .insight .node::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid #ff5a1f;
+    opacity: 0;
+  }
+  .insight.is-hit .node::after { animation: node-hit 0.7s ease-out; }
+  @keyframes node-hit {
+    from { opacity: 0.9; transform: scale(1); }
+    to { opacity: 0; transform: scale(3.2); }
+  }
+  /* Pointer depth uses the translate property, so it never fights the entrance tweens on transform */
+  [data-depth] { translate: calc(var(--px, 0) * 1px) calc(var(--py, 0) * 1px); }
   .export {
     box-shadow: inset 0 1.6px 0 #fff, 0 6.4px 16px #00000066;
   }
@@ -275,6 +308,8 @@ const traits = [
     const ghost = stage.querySelector<HTMLElement>("[data-ghost]")!;
     const strike = ghost.querySelector("i")!;
     const foot = stage.querySelector<HTMLElement>("[data-foot]")!;
+    const pct = stage.querySelector<HTMLElement>("[data-pct]")!;
+    const hookNum = stage.querySelector<HTMLElement>("[data-num]")!;
     const posts = q("[data-post]");
     const rows = [posts.slice(0, 3), posts.slice(3)];
     const tops = ["seller", "hook", "peak"].map((id) => stage.querySelector<HTMLElement>(`[data-post="${id}"]`)!);
@@ -311,15 +346,41 @@ const traits = [
       tl.fromTo(f, { p: 0 }, {
         p: 1, duration: 0.6, ease: "power2.inOut",
         onStart: () => { if (!tl.paused()) fx.start(f); },
-        onComplete: () => fx.land(f),
+        onComplete: () => {
+          fx.land(f);
+          cards[k].classList.remove("is-hit");
+          void cards[k].offsetWidth; // restart the ring
+          cards[k].classList.add("is-hit");
+        },
       }, at);
       tl.to(cards[k], { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, at + 0.52);
     });
+    // The score counts up as its card lands
+    const score = { v: 0 };
+    tl.fromTo(score, { v: 0 }, { v: 92, duration: 0.7, ease: "power2.out", onUpdate: () => (hookNum.textContent = String(Math.round(score.v))) }, 2.8);
 
     // 3.1–3.6  the generic tip is crossed out and fades back; the takeaway appears
     tl.to(strike, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 3.1);
     tl.to(ghost, { opacity: 0.35, filter: "blur(1.5px)", scale: 0.97, duration: 0.5 }, 3.35);
     tl.to(foot, { opacity: 1, y: 0, duration: 0.4 }, 3.3);
+    const share = { v: 0 };
+    tl.fromTo(share, { v: 0 }, { v: 82, duration: 0.8, ease: "power2.out", onUpdate: () => (pct.textContent = String(Math.round(share.v))) }, 3.3);
+
+    // Depth: layers drift a few px with the pointer (near layers more), like a lit set seen through a lens
+    const layers = q("[data-depth]");
+    const movers = layers.map((el) => ({
+      x: gsap.quickTo(el, "--px", { duration: 0.8, ease: "power3.out" }),
+      y: gsap.quickTo(el, "--py", { duration: 0.8, ease: "power3.out" }),
+      d: Number(el.dataset.depth),
+    }));
+    const panel = stage.parentElement!;
+    panel.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = panel.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      movers.forEach((m) => { m.x(nx * 8 * m.d); m.y(ny * 6 * m.d); });
+    });
+    panel.addEventListener("pointerleave", () => movers.forEach((m) => { m.x(0); m.y(0); }));
 
     tl.progress(1, true).progress(0, true); // show the start state right away, not the end state first
 
