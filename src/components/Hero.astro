@@ -4,7 +4,7 @@ import Navbar from "./Navbar.astro";
 import HandleForm from "./ui/HandleForm.astro";
 import AvatarStack from "./ui/AvatarStack.astro";
 import Arrow from "./ui/Arrow.astro";
-import video from "../assets/img/poster-p-makeup.jpg";
+import video from "../assets/img/poster-p-serum.jpg";
 import pSerum from "../assets/img/product-serum.png";
 import pLash from "../assets/img/product-lashkit.png";
 import pTumbler from "../assets/img/product-tumbler.png";
@@ -29,7 +29,7 @@ const products = [pSerum, pLash, pTumbler, pScrunchie];
 // Poster for the lazy step-02 clip (same frame as the still above it)
 const poster = (await getImage({ src: video, width: 600 })).src;
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
-const clip = `${BASE}/videos/p-makeup.mp4`;
+const clip = `${BASE}/videos/p-serum.mp4`;
 const labels = [
   { n: "01", t: "Plan", s: "what to post" },
   { n: "02", t: "Video", s: "made for you" },
@@ -105,7 +105,7 @@ const labels = [
 
           {i === 1 && (
             <div class="relative h-[420px] w-[300px] max-w-full overflow-hidden rounded-[20px]" style="box-shadow: var(--shadow-video)" data-card="1">
-              <Image src={video} alt="A creator filming a product video at her desk" widths={[300, 600]} sizes="300px" class="size-full object-cover" loading="eager" />
+              <Image src={video} alt="A product video of the Glow Serum dropper bottle" widths={[300, 600]} sizes="300px" class="size-full object-cover" loading="eager" />
               <video class="step-video absolute inset-0 size-full object-cover" data-src={clip} poster={poster} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
               <span data-pill class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI, in your voice</span>
             </div>
