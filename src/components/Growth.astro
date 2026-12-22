@@ -79,7 +79,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
       <span class="port" style="left:calc((100% - 60px) / 3 * 2 + 45px)" data-port="1" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 
       {rows.map((r, i) => (
-        <article class="hcard glass relative flex w-full max-w-[380px] min-w-0 flex-col overflow-hidden rounded-[28px] p-0 sm:overflow-visible sm:p-3.5" data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
+        <article class="hcard relative flex w-full max-w-[380px] min-w-0 flex-col overflow-hidden rounded-[28px] p-0 sm:overflow-visible sm:p-3.5" data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
           <div data-fit>
             <div class="stage relative h-[330px] w-[350px] overflow-hidden rounded-none sm:rounded-[20px]" data-w="350" style={`--lx:${["36%", "50%", "50%"][i]};--ly:${["46%", "60%", "52%"][i]}`} aria-hidden="true" data-stage={i}>
               <span class="stage-light"></span>
@@ -187,10 +187,10 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
 
           <div class="flex flex-1 flex-col gap-3 px-5 pt-6 pb-6 sm:px-2 sm:pb-3">
             <h3 class="q">{r.q}</h3>
-            <p class="text-[15px] leading-[1.55] text-ink">{r.a}</p>
+            <p class="text-[15px] leading-[1.55] text-white/90">{r.a}</p>
             <ul class="mt-1 flex flex-col gap-2.5">
               {r.points.map((p) => (
-                <li class="flex items-center gap-2.5 text-[14px] leading-[18px] font-medium text-ink">
+                <li class="flex items-center gap-2.5 text-[14px] leading-[18px] font-medium text-white">
                   <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white text-ink" set:html={check}></span>{p}
                 </li>
               ))}
@@ -241,7 +241,15 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   }
 
   /* ---------- The pipeline ---------- */
-  .hcard { z-index: 1; }
+  /* Smoky glass: a shade darker than the band (not lighter), so white type reads on it */
+  .hcard {
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(80, 16, 0, 0.2), rgba(80, 16, 0, 0.3));
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 60px -30px rgba(60, 10, 0, 0.6);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
   /* Hand-off node in each gap, level with the middle of the stages */
   .port { display: none; }
   @media (min-width: 1280px) {
