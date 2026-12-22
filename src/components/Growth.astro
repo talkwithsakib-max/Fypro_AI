@@ -1,7 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import dnaAvatar from "../assets/figma/feat/dna-avatar.png";
-import sparkle from "../assets/figma/how/sparkle-pink.svg";
 import pdSerum from "../assets/img/product-serum.png";
 import pdLash from "../assets/img/product-lashkit.png";
 import pdScrunchie from "../assets/img/product-scrunchie.png";
@@ -11,57 +9,61 @@ import pHeadphones from "../assets/img/creator-headphones.png";
 import pSerum from "../assets/img/creator-serum.png";
 import pLashes from "../assets/img/creator-lashes.png";
 import pRoller from "../assets/img/creator-roller.png";
+import sparkle from "../assets/figma/how/sparkle-pink.svg";
 
-// "How it works (objections)" (Figma 2434:22698): the three questions creators ask before they drop their handle,
-// answered in zig-zag rows (text 470 · gap 72 · visual 640). @glow.with.maya / maya.store is a fictional creator.
+// "How it works": the three questions creators ask before they drop their handle, answered as one pipeline.
+// Three cards side by side (380 · 30 · 380 · 30 · 380), each with a 352 × 330 stage that plays a short story;
+// a lit channel runs behind all three and a spark carries each card's result into the next.
+// @glow.with.maya / maya.store is a fictional creator.
 const rows = [
   {
     n: "01", tag: "Plan", q: "“Isn’t this the same advice everyone gets?”",
-    a: "No. Fypro reads your own posts and your niche, then tells you what to post, when, and what to sell. The plan keeps updating as your account moves.",
+    a: "No. Fypro reads your own posts and your niche, then tells you what to post, when, and what to sell.",
     points: ["Built from your past posts", "Updates as your account changes", "Connects via TikTok’s official API"],
   },
   {
     n: "02", tag: "Video", q: "“Will AI videos sound like me?”",
-    a: "Fypro builds a Creator DNA from your existing posts, so scripts and videos follow your tone and hook style. Nothing goes live until you approve it.",
-    points: ["Creator DNA from your own posts", "You approve every script", "No-filming formats if you’d rather not be on camera"],
+    a: "Your Creator DNA comes from your own posts, so scripts follow your tone and hooks. Nothing goes live until you approve it.",
+    points: ["Creator DNA from your own posts", "You approve every script", "No-filming formats if you’d rather"],
   },
   {
     n: "03", tag: "Store", q: "“I don’t have a product. Who ships it?”",
-    a: "Fypro picks products that fit your niche and partners ship them. Your store builds itself from your handle, and every customer is yours to keep.",
+    a: "Fypro picks products that fit your niche and partners ship them. Every customer is yours to keep.",
     points: ["Products matched to your niche", "Partners handle shipping", "Export your customer list anytime"],
   },
 ];
-// Row 01: Maya's last posts. The three top posts each feed one insight (top = which stat it lights up).
+// 01: her last posts; the three top ones each prove one insight
 const posts = [
   { img: pPark, v: "18K" },
   { img: pPov, v: "2.4M", top: "hook" },
   { img: pHeadphones, v: "31K" },
   { img: pSerum, v: "880K", top: "seller" },
-  { img: pLashes, v: "1.1M", top: "peak", time: "7:04 PM" },
+  { img: pLashes, v: "1.1M", top: "peak" },
   { img: pRoller, v: "9K" },
 ];
 const insights = [
-  { id: "seller", k: "Best seller", v: "Glow Serum", img: pSerum },
-  { id: "hook", k: "Hook score", v: "92", n: 92, tag: "POV", img: pPov },
-  { id: "peak", k: "Peak time", v: "7 PM", img: pLashes },
+  { id: "seller", k: "Best seller", v: "Glow Serum" },
+  { id: "hook", k: "Hook score", v: "92", tag: "POV" },
+  { id: "peak", k: "Peak time", v: "7 PM" },
 ];
-// Row 02: each Creator DNA trait rewrites one block of a generic script into Maya's voice.
+// 02: each Creator DNA trait rewrites one block of a generic script
+const traits = [
+  { id: "hook", v: "POV hooks" },
+  { id: "body", v: "Skincare" },
+  { id: "cta", v: "Warm & funny" },
+];
 const blocks = [
-  { id: "hook", k: "Hook", trait: "POV", from: "Check out this amazing serum!", to: "“POV: you found the serum that sold out in 48 hrs…”", h: 36 },
-  { id: "body", k: "Body", trait: "Skincare", from: "Here’s why you need it.", to: "Show texture → before/after → price reveal", h: 18 },
-  { id: "cta", k: "CTA", trait: "Warm & funny", from: "Link in bio!", to: "“Linked in my store, grab it before it’s gone”", h: 18 },
+  { id: "hook", k: "Hook", from: "Check out this amazing serum!", to: "“POV: you found the serum that sold out in 48 hrs…”", h: 34 },
+  { id: "body", k: "Body", from: "Here’s why you need it.", to: "Show texture → before/after → price reveal", h: 17 },
+  { id: "cta", k: "CTA", from: "Link in bio!", to: "“Linked in my store, grab it before it’s gone”", h: 17 },
 ];
-// Row 03: products matched to her niche (prices match the hero and Features)
+// 03: products matched to her niche (prices match the hero and Features)
 const picks = [
   { img: pdSerum, name: "Glow Serum", price: "$48", bg: "#fff4d6" },
   { img: pdLash, name: "Lash Kit", price: "$56", bg: "#efe6ff" },
   { img: pdScrunchie, name: "Silk Scrunchie", price: "$24", bg: "#ffe8e4" },
 ];
-const traits = [
-  { k: "Tone", v: "Warm & funny", w: 0.82, to: "cta" },
-  { k: "Hook style", v: "POV / storytime", w: 0.68, to: "hook" },
-  { k: "Best topic", v: "Skincare finds", w: 0.9, to: "body" },
-];
+const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
 <section id="how-it-works" class="how-band py-24 sm:py-[120px]" aria-labelledby="how-title">
@@ -72,144 +74,134 @@ const traits = [
       <p class="text-[17px] leading-[1.5] text-ink sm:text-[18px]">The three questions creators ask before they drop their handle.</p>
     </div>
 
-    {rows.map((r, i) => (
-      <div class:list={["flex w-full max-w-[1182px] flex-col items-center gap-8 lg:gap-[72px]", i % 2 ? "lg:flex-row-reverse" : "lg:flex-row"]}>
-        <div class="flex w-full max-w-[470px] shrink-0 flex-col items-start gap-5" data-reveal>
-          <p class="flex items-center gap-2 text-[15px] leading-[18px] font-semibold text-ink"><span class="rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] text-ink">{r.n}</span>{r.tag}</p>
-          <h3 class="q">{r.q}</h3>
-          <p class="text-[17px] leading-[1.55] text-ink">{r.a}</p>
-          <ul class="flex flex-col gap-3">
-            {r.points.map((p) => (
-              <li class="flex items-center gap-2.5 text-[15px] leading-[18px] font-medium text-ink">
-                <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white text-ink"><svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{p}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <div class="pipeline relative grid w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] justify-items-center gap-12 xl:grid-cols-3 xl:gap-[30px]" data-pipeline>
+      <!-- The channel the three steps share: lit behind the cards, bright in the gaps -->
+      <span class="channel" aria-hidden="true"><i></i></span>
 
-        <div class="w-full max-w-[640px] shrink-0" data-fit data-reveal style="--d:120ms">
-          <div class="visual glass relative h-[400px] w-[640px] overflow-hidden rounded-[28px]" data-w="640" aria-hidden="true">
-            {i === 0 && (
-              <div class="plan-stage absolute inset-0" data-plan>
-                <span class="stage-light" aria-hidden="true"></span>
-                <!-- Hero object: her own posts, scanned -->
-                <div class="posts-card lift absolute top-[38px] left-[30px] w-[300px] rounded-[22px] bg-white p-4" data-depth="0.5">
-                  <div class="flex h-[18px] items-center justify-between whitespace-nowrap">
-                    <p class="text-[13px] leading-[18px] font-bold text-ink">@glow.with.maya <span class="font-medium text-muted">· last 30 posts</span></p>
-                    <span class="status rounded-full bg-[#fff1ea] px-2 py-[2px] text-[11px] leading-[14px] font-semibold text-orange-text" data-status>Analyzed</span>
+      {rows.map((r, i) => (
+        <article class="hcard glass relative flex w-full max-w-[380px] min-w-0 flex-col overflow-hidden rounded-[28px] p-0 sm:overflow-visible sm:p-3.5" data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
+          <div data-fit>
+            <div class="stage relative h-[330px] w-[350px] overflow-hidden rounded-none sm:rounded-[20px]" data-w="350" style={`--lx:${["36%", "50%", "50%"][i]};--ly:${["46%", "60%", "52%"][i]}`} aria-hidden="true" data-stage={i}>
+              <span class="stage-light"></span>
+
+              {i === 0 && (
+                <>
+                  <!-- Hero: her own posts, scanned -->
+                  <div class="posts-card lift absolute top-[22px] left-3.5 w-[200px] rounded-[16px] bg-white p-2.5" data-depth="0.5">
+                    <div class="flex h-4 items-center justify-between whitespace-nowrap">
+                      <p class="text-[12px] leading-[16px] font-bold text-ink">@glow.with.maya</p>
+                      <span class="rounded-full bg-[#fff1ea] px-1.5 text-[11px] leading-[16px] font-semibold text-orange-text" data-status>Analyzed</span>
+                    </div>
+                    <div class="relative mt-2 grid grid-cols-3 gap-1.5" data-grid>
+                      {posts.map((p) => (
+                        <div class:list={["post relative h-[84px] overflow-hidden rounded-[8px]", p.top && "is-top"]} data-post={p.top}>
+                          <Image src={p.img} alt="" width={120} class="size-full object-cover" />
+                          <span class="thumb-scrim"></span>
+                          <span class="views absolute bottom-1 left-1 text-[11px] leading-[13px] font-bold text-white">▶ {p.v}</span>
+                        </div>
+                      ))}
+                      <span class="scan" data-scan><i></i></span>
+                    </div>
+                    <p class="mt-2 text-[11px] leading-[15px] font-medium whitespace-nowrap text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text tabular-nums"><span data-pct>82</span>%</b> of views</p>
                   </div>
-                  <div class="relative mt-3 grid grid-cols-3 gap-2" data-grid>
-                    {posts.map((p) => (
-                      <div class:list={["post relative h-[112px] overflow-hidden rounded-[10px]", p.top && "is-top"]} data-post={p.top}>
-                        <Image src={p.img} alt="" width={168} class="size-full object-cover" />
-                        {p.time && <span class="absolute top-1.5 left-1.5 rounded-full bg-black/55 px-1.5 py-px text-[11px] leading-[14px] font-semibold text-white">{p.time}</span>}
-                        <span class="thumb-scrim" aria-hidden="true"></span>
-                        <span class="views absolute bottom-1.5 left-1.5 text-[11px] leading-[14px] font-bold text-white">▶ {p.v}</span>
-                      </div>
+                  <!-- What everyone gets, crossed out -->
+                  <span class="ghost absolute top-[22px] left-[226px] rounded-full px-2.5 py-1 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost data-depth="1.4">“Post daily”<i></i></span>
+                  <!-- Satellites: one insight per top post -->
+                  {insights.map((n, k) => (
+                    <div class="insight lift absolute left-[226px] flex h-[56px] w-[112px] flex-col justify-center rounded-[14px] bg-white px-3" style={`top:${68 + k * 66}px`} data-insight={n.id} data-depth="1">
+                      <span class="node"></span>
+                      <p class="text-[11px] leading-[14px] font-medium text-muted">{n.k}</p>
+                      <p class="mt-0.5 flex items-center gap-1.5 text-[14px] leading-[19px] font-semibold whitespace-nowrap text-ink"><span class="tabular-nums" data-num={n.id === "hook" ? 92 : undefined}>{n.v}</span>{n.tag && <span class="rounded-full bg-[#fff1ea] px-1.5 text-[11px] leading-[15px] font-semibold text-orange-text">{n.tag}</span>}</p>
+                    </div>
+                  ))}
+                </>
+              )}
+
+              {i === 1 && (
+                <>
+                  <!-- Satellites: her Creator DNA, one trait per script block -->
+                  <p class="absolute top-[18px] left-3.5 text-[11px] leading-[14px] font-semibold text-white/80">Your Creator DNA · from 148 posts</p>
+                  <div class="absolute top-[38px] left-3.5 flex gap-2" data-depth="1.2">
+                    {traits.map((t) => (
+                      <span class="trait lift relative inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-2.5 text-[12px] leading-[16px] font-semibold whitespace-nowrap text-ink" data-trait={t.id}><span class="size-1.5 rounded-full bg-orange"></span>{t.v}<span class="tnode"></span></span>
                     ))}
-                    <span class="scan" data-scan aria-hidden="true"><i></i></span>
                   </div>
-                  <p class="mt-3 text-[12px] leading-[16px] font-medium text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text tabular-nums"><span data-pct>82</span>%</b> of your views</p>
-                </div>
-                <!-- What everyone gets, crossed out once her own data is in -->
-                <span class="ghost absolute top-[42px] left-[372px] rounded-full px-3 py-1.5 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost data-depth="1.4">Generic tip: “Post daily”<i aria-hidden="true"></i></span>
-                <!-- Satellites: one insight per top post -->
-                {insights.map((n, k) => (
-                  <div class="insight lift absolute left-[372px] flex h-[64px] w-[236px] items-center gap-3 rounded-[16px] bg-white pr-4 pl-3" style={`top:${98 + k * 84}px`} data-insight={n.id} data-depth="1">
-                    <span class="node" aria-hidden="true"></span>
-                    <Image src={n.img} alt="" width={72} class="h-10 w-[30px] shrink-0 rounded-[7px] object-cover" />
-                    <div class="min-w-0">
-                      <p class="text-[12px] leading-[16px] font-medium text-muted">{n.k}</p>
-                      <p class="mt-0.5 flex items-center gap-2 text-[18px] leading-[24px] font-semibold whitespace-nowrap text-ink"><span class="tabular-nums" data-num={n.n}>{n.v}</span>{n.tag && <span class="rounded-full bg-[#fff1ea] px-2 py-px text-[11px] leading-[15px] font-semibold text-orange-text">{n.tag}</span>}</p>
+                  <!-- Hero: the script, rewritten block by block -->
+                  <div class="script dark absolute top-[84px] left-3.5 w-[324px] rounded-[16px] p-3.5 text-white" data-depth="0.5">
+                    <p class="flex items-center gap-1.5 text-[11px] leading-[15px] font-semibold text-white/70"><img src={sparkle.src} alt="" class="size-3" />New script · <span data-voice>in Maya’s voice</span></p>
+                    <div class="mt-2.5 flex flex-col gap-2">
+                      {blocks.map((b) => (
+                        <div data-block={b.id}>
+                          <p class="text-[11px] leading-[14px] font-bold text-[#ffb08a]" data-label>{b.k}</p>
+                          <div class="relative mt-0.5" style={`height:${b.h}px`}>
+                            <p class="generic absolute top-0 left-0 w-fit text-[12px] leading-[17px] font-medium whitespace-nowrap text-white/45" data-from>{b.from}<i></i></p>
+                            <p class="absolute inset-x-0 top-0 text-[12px] leading-[17px] font-medium text-white" data-to>{b.to}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+                      <p class="text-[11px] leading-[15px] font-medium text-white/55" data-applied>3 traits applied</p>
+                      <span class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white pr-3 pl-1.5 text-[12px] leading-[16px] font-semibold text-ink" data-approve><span class="grid size-[18px] place-items-center rounded-full bg-orange text-white" set:html={check}></span><span data-approve-label>Approved</span></span>
                     </div>
                   </div>
-                ))}
-                <canvas class="plan-fx pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
-              </div>
-            )}
+                </>
+              )}
 
-            {i === 1 && (
-              <div class="stage absolute inset-0" style="--lx:68%;--ly:50%" data-video>
-                <span class="stage-light" aria-hidden="true"></span>
-                <!-- Satellite: her Creator DNA, one trait per script block -->
-                <div class="lift absolute top-[100px] left-7 w-[222px] rounded-[18px] bg-white p-4" data-depth="1">
-                  <div class="flex items-center gap-2.5">
-                    <Image src={dnaAvatar} alt="" width={64} class="size-8" />
-                    <div class="whitespace-nowrap"><p class="text-[14px] leading-[19px] font-bold text-ink">Your Creator DNA</p><p class="text-[11px] leading-[15px] font-medium text-muted">From 148 of your posts</p></div>
-                  </div>
-                  <div class="mt-3.5 flex flex-col gap-3">
-                    {traits.map((t) => (
-                      <div class="relative" data-trait={t.to}>
-                        <p class="flex justify-between text-[12px] leading-[16px] whitespace-nowrap"><span class="font-medium text-muted">{t.k}</span><span class="font-semibold text-ink">{t.v}</span></p>
-                        <span class="mt-1.5 block h-[5px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="trait-fill block h-full rounded-[2.5px] bg-gradient-to-r from-amber to-orange" style={`width:${t.w * 100}%`}></span></span>
-                        <span class="tnode" aria-hidden="true"></span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <!-- Hero object: the script, rewritten block by block -->
-                <div class="script dark absolute top-[38px] left-[282px] w-[330px] rounded-[20px] p-[18px] text-white" data-depth="0.5">
-                  <p class="flex items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-white/70"><img src={sparkle.src} alt="" class="size-[13px]" />New script · <span data-voice>in Maya’s voice</span></p>
-                  <div class="mt-3.5 flex flex-col gap-3">
-                    {blocks.map((bk) => (
-                      <div data-block={bk.id}>
-                        <p class="flex h-[21px] items-center gap-2"><span class="text-[11px] leading-[14px] font-bold">{bk.k}</span><span class="tag inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] leading-[14px] font-semibold text-[#ffb08a]" data-tag><i></i>{bk.trait}</span></p>
-                        <div class="relative mt-1" style={`height:${bk.h}px`}>
-                          <p class="generic absolute top-0 left-0 w-fit whitespace-nowrap text-[12px] leading-[18px] font-medium text-white/45" data-from>{bk.from}<i aria-hidden="true"></i></p>
-                          <p class="absolute inset-x-0 top-0 text-[13px] leading-[18px] font-medium text-white" data-to>{bk.to}</p>
+              {i === 2 && (
+                <>
+                  <!-- Input: her niche -->
+                  <span class="lift absolute top-4 left-3.5 inline-flex h-7 items-center gap-1.5 rounded-full bg-white pr-3 pl-2.5 text-[12px] leading-[16px] whitespace-nowrap" data-niche data-depth="1.2"><span class="size-1.5 rounded-full bg-orange"></span><span class="font-medium text-muted">Your niche</span><b class="font-semibold text-ink">Skincare</b><span class="tnode right"></span></span>
+                  <!-- Hero: the store fills itself -->
+                  <div class="lift absolute top-[56px] left-3.5 w-[324px] rounded-[16px] bg-white p-3" data-depth="0.5">
+                    <div class="flex items-center gap-1"><span class="size-1.5 rounded-full bg-[#ff5f57]"></span><span class="size-1.5 rounded-full bg-[#febc2e]"></span><span class="size-1.5 rounded-full bg-[#28c840]"></span><span class="ml-1.5 rounded-full bg-[#f4f4f7] px-2 text-[11px] leading-[16px] font-medium text-muted">maya.store</span></div>
+                    <p class="mt-2 flex items-baseline gap-2 whitespace-nowrap"><span class="text-[13px] leading-[18px] font-bold text-ink">Maya’s picks</span><span class="text-[11px] leading-[15px] font-semibold text-orange-text" data-match>3 matched to Skincare</span></p>
+                    <div class="mt-2 grid grid-cols-3 gap-2">
+                      {picks.map((pk) => (
+                        <div data-pick>
+                          <div class="slot relative h-[78px] overflow-hidden rounded-[10px]">
+                            <span class="slot-empty absolute inset-0 rounded-[10px]"></span>
+                            <div class="pick-fill absolute inset-0 overflow-hidden rounded-[10px]" style={`background:${pk.bg}`}><Image src={pk.img} alt="" width={180} class="size-full object-cover" /></div>
+                          </div>
+                          <div class="pick-meta mt-1.5"><p class="text-[12px] leading-[15px] font-semibold whitespace-nowrap text-ink">{pk.name}</p><p class="text-[11px] leading-[15px] font-medium text-muted">{pk.price}</p></div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                  <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
-                    <p class="text-[11px] leading-[15px] font-medium text-white/55" data-applied>In Maya’s voice · 3 traits applied</p>
-                    <span class="approve inline-flex h-7 items-center gap-1.5 rounded-full bg-white pr-3 pl-1.5 text-[12px] leading-[16px] font-semibold text-ink" data-approve><span class="grid size-[18px] place-items-center rounded-full bg-orange text-white"><svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-approve-label>Approved</span></span>
+                  <!-- Outputs: the order ships, the customers stay hers -->
+                  <div class="lift absolute top-[246px] left-3.5 flex h-8 w-[324px] items-center gap-2 overflow-hidden rounded-[12px] bg-white pr-1.5 pl-2.5 whitespace-nowrap" data-order data-depth="1">
+                    <p class="text-[12px] leading-[16px]"><b class="font-semibold text-ink">Order #2048</b><span class="font-medium text-muted"> · Partner ships</span></p>
+                    <span class="ml-auto rounded-full bg-[#fff1ea] px-2 text-[11px] leading-[20px] font-semibold text-orange-text" data-ship>In transit</span>
+                    <span class="ship-bar"><i data-ship-bar></i></span>
                   </div>
-                </div>
-                <canvas class="fx pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
-              </div>
-            )}
+                  <div class="csv absolute top-[286px] left-3.5 flex h-8 w-[324px] items-center gap-2 rounded-full pr-1 pl-3 text-white whitespace-nowrap" data-csv data-depth="1.3">
+                    <p class="text-[12px] leading-[16px]"><b class="font-semibold">Customers.csv</b><span class="font-medium text-white/60"> · <span class="tabular-nums" data-rows>1,284</span> rows</span></p>
+                    <span class="export-btn ml-auto inline-flex h-6 items-center rounded-full bg-orange px-2.5 text-[12px] leading-[16px] font-semibold text-ink" data-export>Export ↓</span>
+                  </div>
+                </>
+              )}
 
-            {i === 2 && (
-              <div class="stage absolute inset-0" style="--lx:64%;--ly:38%" data-store>
-                <span class="stage-light" aria-hidden="true"></span>
-                <!-- Satellite: her niche, the input -->
-                <span class="lift absolute top-[134px] left-7 inline-flex h-9 items-center gap-2 rounded-full bg-white pr-4 pl-3 text-[12px] leading-[16px] whitespace-nowrap" data-niche data-depth="1.2"><span class="size-2 rounded-full bg-orange"></span><span class="font-medium text-muted">Your niche</span><b class="font-semibold text-ink">Skincare</b><span class="tnode right" aria-hidden="true"></span></span>
-                <!-- Hero object: the store fills itself -->
-                <div class="lift absolute top-[30px] left-[236px] w-[360px] rounded-[20px] bg-white p-4" data-depth="0.5">
-                  <div class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-[#ff5f57]"></span><span class="size-2 rounded-full bg-[#febc2e]"></span><span class="size-2 rounded-full bg-[#28c840]"></span><span class="ml-2 rounded-full bg-[#f4f4f7] px-2.5 py-0.5 text-[11px] leading-[15px] font-medium text-muted">maya.store</span></div>
-                  <p class="mt-3 flex items-baseline gap-2 whitespace-nowrap"><span class="text-[15px] leading-[20px] font-bold text-ink">Maya’s picks</span><span class="text-[12px] leading-[16px] font-semibold text-orange-text" data-match>3 matched to Skincare</span></p>
-                  <div class="mt-3 grid grid-cols-3 gap-2.5">
-                    {picks.map((pk) => (
-                      <div data-pick>
-                        <div class="slot relative h-[100px] overflow-hidden rounded-[12px]">
-                          <span class="slot-empty absolute inset-0 rounded-[12px]" aria-hidden="true"></span>
-                          <div class="pick-fill absolute inset-0 overflow-hidden rounded-[12px]" style={`background:${pk.bg}`}><Image src={pk.img} alt="" width={200} class="size-full object-cover" /></div>
-                        </div>
-                        <div class="pick-meta mt-2"><p class="text-[12px] leading-[16px] font-semibold text-ink">{pk.name}</p><p class="text-[12px] leading-[16px] font-medium text-muted">{pk.price}</p></div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <!-- Satellites: the order ships, the customers stay hers -->
-                <div class="lift absolute top-[284px] left-[236px] flex h-11 w-[360px] items-center gap-2.5 overflow-hidden rounded-[14px] bg-white pr-2 pl-3 whitespace-nowrap" data-order data-depth="1">
-                  <svg class="size-4 shrink-0 text-ink" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 4h8v6.5h-8zM9.5 6.5h2.8l2.2 2.3v1.7h-5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4.3" cy="11.6" r="1.3" fill="currentColor"/><circle cx="11.8" cy="11.6" r="1.3" fill="currentColor"/></svg>
-                  <p class="text-[12px] leading-[16px]"><b class="font-semibold text-ink">Order #2048</b><span class="font-medium text-muted"> · Glow Serum · Partner ships</span></p>
-                  <span class="ml-auto rounded-full bg-[#fff1ea] px-2.5 py-1 text-[11px] leading-[14px] font-semibold text-orange-text" data-ship>In transit</span>
-                  <span class="ship-bar" aria-hidden="true"><i data-ship-bar></i></span>
-                </div>
-                <div class="csv absolute top-[340px] left-[236px] flex h-10 w-[360px] items-center gap-2.5 rounded-full pr-1.5 pl-4 text-white whitespace-nowrap" data-csv data-depth="1.3">
-                  <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5v3h3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                  <p class="text-[12px] leading-[16px]"><b class="font-semibold">Customers.csv</b><span class="font-medium text-white/60"> · <span class="tabular-nums" data-rows>1,284</span> rows, yours</span></p>
-                  <span class="export-btn ml-auto inline-flex h-7 items-center gap-1 rounded-full bg-orange px-3 text-[12px] leading-[16px] font-semibold text-ink" data-export>Export ↓</span>
-                </div>
-                <canvas class="fx pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
-              </div>
-            )}
+              <canvas class="fx pointer-events-none absolute inset-0 size-full"></canvas>
+            </div>
           </div>
-        </div>
-      </div>
-    ))}
+
+          <div class="flex flex-1 flex-col gap-3 px-5 pt-6 pb-6 sm:px-2 sm:pb-3">
+            <p class="flex items-center gap-2 text-[14px] leading-[18px] font-semibold text-ink"><span class="rounded-full bg-white px-2 py-[3px] text-[12px] leading-[15px] text-ink">{r.n}</span>{r.tag}</p>
+            <h3 class="q">{r.q}</h3>
+            <p class="text-[15px] leading-[1.55] text-ink">{r.a}</p>
+            <ul class="mt-1 flex flex-col gap-2.5">
+              {r.points.map((p) => (
+                <li class="flex items-center gap-2.5 text-[14px] leading-[18px] font-medium text-ink">
+                  <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white text-ink" set:html={check}></span>{p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+
+      <canvas class="pipe-fx pointer-events-none absolute inset-0 z-10 hidden size-full xl:block" aria-hidden="true"></canvas>
+    </div>
   </div>
 </section>
 
@@ -225,19 +217,15 @@ const traits = [
   }
   .q {
     font-family: var(--font-display);
-    font-size: 26px;
-    line-height: 1.18;
+    font-size: 24px;
+    line-height: 1.2;
     font-weight: 600;
     letter-spacing: -0.015em;
     color: #fff;
+    text-wrap: balance;
   }
   @media (min-width: 640px) {
     .how-title { font-size: 48px; }
-    .q { font-size: 32px; }
-  }
-  /* Figma sets the questions in a 470px box; let them borrow 12px of the 72px gap so font rendering never wraps one early */
-  @media (min-width: 1024px) {
-    .q { margin-right: -12px; }
   }
   /* Orange band (Figma "How it works", Swap-style): darker rim top and bottom, a lit corner, a deep corner */
   .how-band {
@@ -247,84 +235,116 @@ const traits = [
       radial-gradient(ellipse 70% 45% at 18% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)),
       linear-gradient(180deg, #e9531a 0%, #f2611f 50%, #ff7128 100%);
   }
-  .lift {
-    box-shadow: inset 0 1px 0 #fff, var(--shadow-glow);
-  }
+  .lift { box-shadow: inset 0 1px 0 #fff, var(--shadow-glow); }
   .dark {
     background: linear-gradient(180deg, #17181f 0%, #0b0c10 62%, #0a0a0d 100%);
     box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px #1214244d;
   }
-  /* ---------- Row 01: the plan is built from her posts ---------- */
-  /* Warm stage: a deeper rust floor, a lit spot behind the posts, faint dot grain */
-  .plan-stage, .stage {
+
+  /* ---------- The pipeline ---------- */
+  .hcard { z-index: 1; }
+  /* The shared channel: a warm tube through the middle of the three stages, brightest in the gaps */
+  .channel { display: none; }
+  @media (min-width: 1280px) {
+    .channel {
+      display: block;
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      top: 180px; /* border 1 + card padding 14 + half the 330 stage */
+      height: 10px;
+      margin-top: -5px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, transparent, rgba(255, 214, 150, 0.85) 6%, rgba(255, 236, 200, 0.95) 50%, rgba(255, 214, 150, 0.85) 94%, transparent);
+      box-shadow: 0 0 24px 6px rgba(255, 190, 110, 0.55), 0 0 60px 14px rgba(255, 150, 60, 0.3);
+      overflow: hidden;
+      z-index: 0;
+    }
+    /* light moving down the channel, 01 → 03 */
+    .channel i {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.95) 6%, transparent 12%) 0 0 / 50% 100% repeat-x;
+      opacity: 0;
+    }
+    .pipeline.is-live .channel i { opacity: 1; animation: channel-run 2.6s linear infinite; }
+  }
+  @keyframes channel-run { to { background-position: 100% 0; } }
+  /* Stacked (below 1280): a short lit link between cards instead of the channel */
+  @media (max-width: 1279px) {
+    .hcard:not(:last-of-type)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -40px;
+      width: 2px;
+      height: 32px;
+      margin-left: -1px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(255, 236, 200, 0.95), rgba(255, 190, 110, 0.3));
+      box-shadow: 0 0 10px 2px rgba(255, 190, 110, 0.55);
+    }
+  }
+
+  /* ---------- Stage: rust floor, warm spotlight behind the hero object, faint dot grain ---------- */
+  .stage {
     background:
-      radial-gradient(120% 90% at 30% 50%, transparent 45%, rgba(70, 14, 0, 0.32) 100%),
-      linear-gradient(160deg, rgba(110, 28, 4, 0.3), rgba(70, 14, 0, 0.14));
+      radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(70, 14, 0, 0.32) 100%),
+      linear-gradient(160deg, rgba(110, 28, 4, 0.34), rgba(70, 14, 0, 0.18));
+    transition: opacity 0.6s ease, filter 0.6s ease;
   }
   .stage-light {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(52% 70% at var(--lx, 28%) var(--ly, 52%), rgba(255, 220, 160, 0.9), rgba(255, 170, 80, 0.3) 50%, transparent 76%),
-      radial-gradient(30% 50% at calc(100% - var(--lx, 28%)) 55%, rgba(255, 200, 140, 0.35), transparent 70%),
+      radial-gradient(55% 60% at var(--lx, 50%) var(--ly, 50%), rgba(255, 220, 160, 0.85), rgba(255, 170, 80, 0.28) 50%, transparent 76%),
       radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.3px) 0 0 / 14px 14px;
     -webkit-mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
     mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
   }
-  /* The lit card glows warm at its rim, as if the spotlight is behind it */
-  .posts-card { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 24px 60px -18px rgba(90, 20, 0, 0.55), 0 0 70px -10px rgba(255, 190, 110, 0.75); }
-  .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); transition: none; }
+  /* A stage waits, dim, until the step before it hands over */
+  .stage.is-off { opacity: 0.5; filter: saturate(0.5); }
+  [data-depth] { translate: calc(var(--px, 0) * 1px) calc(var(--py, 0) * 1px); }
+
+  /* 01 */
+  .posts-card { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 20px 50px -18px rgba(90, 20, 0, 0.55), 0 0 60px -10px rgba(255, 190, 110, 0.7); }
+  .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); }
+  .post.is-top { box-shadow: 0 0 0 2px #ff5a1f, 0 5px 14px -4px rgba(255, 90, 31, 0.55); }
   .thumb-scrim { position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; }
-  .post.is-top { box-shadow: 0 0 0 2.5px #ff5a1f, 0 6px 18px -4px rgba(255, 90, 31, 0.55); }
   .views { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
   .scan {
     position: absolute;
-    left: -6px;
-    right: -6px;
+    left: -5px;
+    right: -5px;
     top: 0;
     height: 2px;
     border-radius: 2px;
     background: linear-gradient(90deg, transparent, #ffb020 15%, #ff5a1f 50%, #ffb020 85%, transparent);
-    box-shadow: 0 0 12px 2px rgba(255, 140, 50, 0.7);
+    box-shadow: 0 0 10px 2px rgba(255, 140, 50, 0.7);
     opacity: 0;
     pointer-events: none;
   }
-  /* Read area just above the line: a soft wash that trails the scan */
-  .scan i {
+  .scan i { position: absolute; left: 5px; right: 5px; bottom: 2px; height: 40px; background: linear-gradient(to top, rgba(255, 140, 50, 0.3), transparent); }
+  .ghost { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); opacity: 0.6; }
+  .ghost i, .generic i {
     position: absolute;
-    left: 6px;
-    right: 6px;
-    bottom: 2px;
-    height: 46px;
-    background: linear-gradient(to top, rgba(255, 140, 50, 0.32), transparent);
-  }
-  .ghost {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    opacity: 0.6;
-  }
-  .ghost i {
-    position: absolute;
-    left: 10px;
-    right: 10px;
+    left: 8px;
+    right: 8px;
     top: 50%;
     height: 1.5px;
     background: #fff;
     transform-origin: 0 50%;
   }
-  .insight .node {
+  .node, .tnode {
     position: absolute;
-    left: -4px;
-    top: 50%;
     width: 8px;
     height: 8px;
-    margin-top: -4px;
     border-radius: 50%;
     background: #ff5a1f;
     box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(255, 90, 31, 0.6);
   }
-  /* Ring that leaves a node when a stream lands on it */
-  .insight .node::after {
+  .node { left: -4px; top: 50%; margin-top: -4px; }
+  .node::after {
     content: "";
     position: absolute;
     inset: -3px;
@@ -332,48 +352,27 @@ const traits = [
     border: 2px solid #ff5a1f;
     opacity: 0;
   }
-  .insight.is-hit .node::after { animation: node-hit 0.7s ease-out; }
+  .is-hit .node::after { animation: node-hit 0.7s ease-out; }
   @keyframes node-hit {
     from { opacity: 0.9; transform: scale(1); }
     to { opacity: 0; transform: scale(3.2); }
   }
-  /* ---------- Row 02: DNA rewrites the script ---------- */
-  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 24px 60px -18px rgba(40, 8, 0, 0.7), 0 0 70px -12px rgba(255, 190, 110, 0.6); }
-  .tag { background: rgba(255, 90, 31, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 140, 80, 0.45); }
-  .tag i { width: 6px; height: 6px; border-radius: 50%; background: #ff5a1f; }
-  .generic i, .ghost i { pointer-events: none; }
-  .generic i {
-    position: absolute;
-    left: 0;
-    top: 9px;
-    height: 1.5px;
-    width: var(--w, 100%);
-    background: rgba(255, 255, 255, 0.7);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-  }
+
+  /* 02 */
+  .tnode { left: 50%; bottom: -4px; margin-left: -4px; }
+  .tnode.right { left: auto; right: -4px; bottom: auto; top: 50%; margin: -4px 0 0; }
+  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 20px 50px -18px rgba(40, 8, 0, 0.7), 0 0 60px -12px rgba(255, 190, 110, 0.55); }
   .generic { opacity: 0; }
-  .tnode {
-    position: absolute;
-    right: -20px;
-    top: 3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ff5a1f;
-    box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(255, 90, 31, 0.6);
-  }
-  .tnode.right { right: -4px; top: 50%; margin-top: -4px; }
-  /* ---------- Row 03: the store builds itself ---------- */
+  .generic i { left: 0; right: 0; background: rgba(255, 255, 255, 0.7); transform: scaleX(0); }
+
+  /* 03 */
   .slot-empty { border: 1.5px dashed rgba(11, 11, 15, 0.14); background: #f7f7f9; }
   .ship-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 90, 31, 0.12); }
   .ship-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, #ffb020, #ff5a1f); transform-origin: 0 50%; }
-  .csv { background: linear-gradient(180deg, #17181f, #0b0c10); box-shadow: inset 0 1px 0 #ffffff29, 0 14px 30px -8px rgba(40, 8, 0, 0.6); }
-  .export-btn { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6); }
-  /* Pointer depth uses the translate property, so it never fights the entrance tweens on transform */
-  [data-depth] { translate: calc(var(--px, 0) * 1px) calc(var(--py, 0) * 1px); }
-  .export {
-    box-shadow: inset 0 1.6px 0 #fff, 0 6.4px 16px #00000066;
+  .csv { background: linear-gradient(180deg, #17181f, #0b0c10); box-shadow: inset 0 1px 0 #ffffff29, 0 12px 26px -8px rgba(40, 8, 0, 0.6); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage { transition: none; }
   }
 </style>
 
@@ -381,218 +380,198 @@ const traits = [
   import { gsap } from "gsap";
   import { createSparkFlow, anchor } from "../scripts/spark-flow";
 
-  // Row 01 story (about 3.8s): scan her posts → three top posts light up → each flies into the insight it proves
-  // → the generic tip is crossed out. Plays when the visual comes into view, again after it leaves and returns.
+  // Each card is a short story; on wide screens they run as one pipeline (01 → spark → 02 → spark → 03),
+  // stacked they each play when they come into view. Reduced motion keeps the static end state.
+  const pipe = document.querySelector<HTMLElement>("[data-pipeline]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const EASE = "cubic-bezier(0.2,0.8,0.2,1)";
-
-  // Each row's story: show its start state at once, play when 40% is on screen, replay after it leaves and returns.
-  // Layers drift a few px with the pointer (near layers more), like a lit set seen through a lens.
-  function play(host: HTMLElement, tl: gsap.core.Timeline, fx: { clear(): void }) {
-    tl.progress(1, true).progress(0, true);
-    let seen = false;
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && e.intersectionRatio >= 0.4) {
-        if (!seen) { seen = true; tl.restart(); }
-      } else if (!e.isIntersecting) {
-        seen = false; tl.pause(); fx.clear();
-      }
-    }, { threshold: [0, 0.4] }).observe(host);
-
-    const movers = [...host.querySelectorAll<HTMLElement>("[data-depth]")].map((el) => ({
-      x: gsap.quickTo(el, "--px", { duration: 0.8, ease: "power3.out" }),
-      y: gsap.quickTo(el, "--py", { duration: 0.8, ease: "power3.out" }),
-      d: Number(el.dataset.depth),
-    }));
-    const panel = host.parentElement!;
-    panel.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = panel.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      movers.forEach((m) => { m.x(nx * 8 * m.d); m.y(ny * 6 * m.d); });
-    });
-    panel.addEventListener("pointerleave", () => movers.forEach((m) => { m.x(0); m.y(0); }));
-  }
-
-  // ---------- Row 01 ----------
-  const stage = document.querySelector<HTMLElement>("[data-plan]");
-  if (stage && !reduce) {
-    const q = <T extends Element = HTMLElement>(sel: string) => [...stage.querySelectorAll<T>(sel)];
-    const grid = stage.querySelector<HTMLElement>("[data-grid]")!;
-    const scan = stage.querySelector<HTMLElement>("[data-scan]")!;
-    const status = stage.querySelector<HTMLElement>("[data-status]")!;
-    const ghost = stage.querySelector<HTMLElement>("[data-ghost]")!;
-    const strike = ghost.querySelector("i")!;
-    const foot = stage.querySelector<HTMLElement>("[data-foot]")!;
-    const pct = stage.querySelector<HTMLElement>("[data-pct]")!;
-    const hookNum = stage.querySelector<HTMLElement>("[data-num]")!;
-    const posts = q("[data-post]");
-    const rows = [posts.slice(0, 3), posts.slice(3)];
-    const tops = ["seller", "hook", "peak"].map((id) => stage.querySelector<HTMLElement>(`[data-post="${id}"]`)!);
-    const cards = ["seller", "hook", "peak"].map((id) => stage.querySelector<HTMLElement>(`[data-insight="${id}"]`)!);
-    const fx = createSparkFlow(stage.querySelector<HTMLCanvasElement>(".plan-fx")!, stage);
-    const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
-    // Start: posts dim and unread, no insights yet, the generic tip is all there is
-    tl.set(posts, { opacity: 0.5, filter: "saturate(0.6)", boxShadow: "inset 0 0 0 1px rgba(11,11,15,0.06)" }, 0);
-    tl.set(cards, { opacity: 0, x: 14, scale: 0.96 }, 0);
-    tl.set(ghost, { opacity: 1, filter: "blur(0px)", scale: 1 }, 0);
-    tl.set(strike, { scaleX: 0 }, 0);
-    tl.set(foot, { opacity: 0, y: 6 }, 0);
-    tl.call(() => { status.textContent = "Analyzing…"; }, [], 0);
-
-    // 0.3–1.5  the scan line reads each row; a row wakes up as it passes
-    tl.fromTo(scan, { y: -4, opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.3);
-    tl.to(scan, { y: grid.offsetHeight + 2, duration: 1.2, ease: "none" }, 0.3);
-    tl.to(rows[0], { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 0.5);
-    tl.to(rows[1], { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 1.1);
-    tl.to(scan, { opacity: 0, duration: 0.2 }, 1.45);
-
-    // 1.55  the three posts that carry her account light up; the rest step back
-    tl.to(posts.filter((p) => !p.dataset.post), { opacity: 0.45, duration: 0.35 }, 1.55);
-    tl.fromTo(tops, { boxShadow: "0 0 0 0px #ff5a1f, 0 6px 18px -4px rgba(255,90,31,0)", scale: 1.06 },
-      { boxShadow: "0 0 0 2.5px #ff5a1f, 0 6px 18px -4px rgba(255,90,31,0.55)", scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(2)" }, 1.55);
-    tl.call(() => { status.textContent = "Analyzed"; }, [], 1.95);
-
-    // 2.0–3.2  each top post flies into the insight it proves
-    tops.forEach((post, k) => {
-      const at = 2.0 + k * 0.28;
-      const f = fx.flight(anchor(post, stage, 1, 0.5), anchor(cards[k], stage, 0, 0.5), k === 2 ? 10 : 34);
-      tl.fromTo(f, { p: 0 }, {
-        p: 1, duration: 0.6, ease: "power2.inOut",
-        onStart: () => { if (!tl.paused()) fx.start(f); },
-        onComplete: () => {
-          fx.land(f);
-          cards[k].classList.remove("is-hit");
-          void cards[k].offsetWidth; // restart the ring
-          cards[k].classList.add("is-hit");
-        },
-      }, at);
-      tl.to(cards[k], { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, at + 0.52);
-    });
-    // The score counts up as its card lands
-    const score = { v: 0 };
-    tl.fromTo(score, { v: 0 }, { v: 92, duration: 0.7, ease: "power2.out", onUpdate: () => (hookNum.textContent = String(Math.round(score.v))) }, 2.8);
-
-    // 3.1–3.6  the generic tip is crossed out and fades back; the takeaway appears
-    tl.to(strike, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 3.1);
-    tl.to(ghost, { opacity: 0.35, filter: "blur(1.5px)", scale: 0.97, duration: 0.5 }, 3.35);
-    tl.to(foot, { opacity: 1, y: 0, duration: 0.4 }, 3.3);
-    const share = { v: 0 };
-    tl.fromTo(share, { v: 0 }, { v: 82, duration: 0.8, ease: "power2.out", onUpdate: () => (pct.textContent = String(Math.round(share.v))) }, 3.3);
-
-    // Depth: layers drift a few px with the pointer (near layers more), like a lit set seen through a lens
-    const layers = q("[data-depth]");
-    const movers = layers.map((el) => ({
-      x: gsap.quickTo(el, "--px", { duration: 0.8, ease: "power3.out" }),
-      y: gsap.quickTo(el, "--py", { duration: 0.8, ease: "power3.out" }),
-      d: Number(el.dataset.depth),
-    }));
-    const panel = stage.parentElement!;
-    panel.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = panel.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      movers.forEach((m) => { m.x(nx * 8 * m.d); m.y(ny * 6 * m.d); });
-    });
-    panel.addEventListener("pointerleave", () => movers.forEach((m) => { m.x(0); m.y(0); }));
-
-    play(stage, tl, fx);
-  }
-
-  // ---------- Row 02: Creator DNA rewrites a generic script, one trait per block, then it's approved ----------
-  const video = document.querySelector<HTMLElement>("[data-video]");
-  if (video && !reduce) {
-    const fx = createSparkFlow(video.querySelector<HTMLCanvasElement>(".fx")!, video);
-    const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
-    const voice = video.querySelector<HTMLElement>("[data-voice]")!;
-    const applied = video.querySelector<HTMLElement>("[data-applied]")!;
-    const approve = video.querySelector<HTMLElement>("[data-approve]")!;
-    const approveLabel = video.querySelector<HTMLElement>("[data-approve-label]")!;
-    const fills = [...video.querySelectorAll<HTMLElement>(".trait-fill")];
-    tl.set(fills, { scaleX: 0, transformOrigin: "0 50%" }, 0);
-    tl.set(video.querySelectorAll("[data-from]"), { opacity: 1, filter: "blur(0px)" }, 0);
-    tl.set(video.querySelectorAll("[data-from] i"), { scaleX: 0 }, 0);
-    tl.set(video.querySelectorAll("[data-to]"), { opacity: 0, y: 6, filter: "blur(4px)" }, 0);
-    tl.set(video.querySelectorAll("[data-tag]"), { opacity: 0, scale: 0.8 }, 0);
-    tl.set(applied, { opacity: 0 }, 0);
-    tl.set(approve, { opacity: 0.4, backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff" }, 0);
-    tl.call(() => { voice.textContent = "generic draft"; approveLabel.textContent = "Approve"; }, [], 0);
-
-    // 0.3–1.2  her DNA reads in
-    tl.to(fills, { scaleX: 1, duration: 0.7, stagger: 0.15, ease: "power2.out" }, 0.3);
-
-    // 1.3–2.9  each trait flies into its block: tag lands, the generic line is struck and her line resolves
-    ["hook", "body", "cta"].forEach((id, k) => {
-      const at = 1.3 + k * 0.5;
-      const trait = video.querySelector<HTMLElement>(`[data-trait="${id}"] .tnode`)!;
-      const block = video.querySelector<HTMLElement>(`[data-block="${id}"]`)!;
-      const tag = block.querySelector<HTMLElement>("[data-tag]")!;
-      const from = block.querySelector<HTMLElement>("[data-from]")!;
-      const f = fx.flight(anchor(trait, video), anchor(tag, video, 0.06, 0.5), 30);
+  if (pipe && !reduce) {
+    const EASE = "cubic-bezier(0.2,0.8,0.2,1)";
+    const stages = [...pipe.querySelectorAll<HTMLElement>("[data-stage]")];
+    const fxs = stages.map((s) => createSparkFlow(s.querySelector<HTMLCanvasElement>(".fx")!, s));
+    const $ = (s: HTMLElement, sel: string) => s.querySelector<HTMLElement>(sel)!;
+    const $$ = (s: HTMLElement, sel: string) => [...s.querySelectorAll<HTMLElement>(sel)];
+    const ring = (el: HTMLElement) => { el.classList.remove("is-hit"); void el.offsetWidth; el.classList.add("is-hit"); };
+    // A flight inside one stage, timed on tl
+    const fly = (tl: gsap.core.Timeline, n: number, a: number[], b: number[], at: number, lift = 30, onLand?: () => void) => {
+      const fx = fxs[n], f = fx.flight(a, b, lift);
       tl.fromTo(f, { p: 0 }, { p: 1, duration: 0.55, ease: "power2.inOut",
-        onStart: () => { if (!tl.paused()) fx.start(f); }, onComplete: () => fx.land(f) }, at);
-      tl.to(tag, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at + 0.5);
-      tl.to(from.querySelector("i"), { scaleX: 1, duration: 0.25, ease: "power2.out" }, at + 0.55);
-      tl.to(from, { opacity: 0, filter: "blur(3px)", duration: 0.3 }, at + 0.8);
-      tl.to(block.querySelector("[data-to]"), { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4 }, at + 0.85);
+        onStart: () => { if (!tl.paused() && !tl.parent?.paused()) fx.start(f); },
+        onComplete: () => { fx.land(f); onLand?.(); } }, at);
+    };
+
+    // ---------- 01 Plan: scan her posts → top three light up → each proves one insight → the generic tip is crossed out
+    const story1 = () => {
+      const s = stages[0], tl = gsap.timeline({ defaults: { ease: EASE } });
+      const posts = $$(s, "[data-post]"), grid = $(s, "[data-grid]"), scan = $(s, "[data-scan]");
+      const status = $(s, "[data-status]"), ghost = $(s, "[data-ghost]"), foot = $(s, "[data-foot]"), pct = $(s, "[data-pct]");
+      const tops = ["seller", "hook", "peak"].map((id) => $(s, `[data-post="${id}"]`));
+      const cards = ["seller", "hook", "peak"].map((id) => $(s, `[data-insight="${id}"]`));
+      const num = $(s, "[data-num]");
+      tl.fromTo(scan, { y: -4, opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.2);
+      tl.to(scan, { y: grid.offsetHeight + 2, duration: 1.1, ease: "none" }, 0.2);
+      tl.to(posts.slice(0, 3), { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 0.4);
+      tl.to(posts.slice(3), { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 0.9);
+      tl.to(scan, { opacity: 0, duration: 0.2 }, 1.25);
+      tl.to(posts.filter((p) => !p.dataset.post), { opacity: 0.45, duration: 0.35 }, 1.35);
+      tl.fromTo(tops, { boxShadow: "0 0 0 0px #ff5a1f, 0 5px 14px -4px rgba(255,90,31,0)", scale: 1.06 },
+        { boxShadow: "0 0 0 2px #ff5a1f, 0 5px 14px -4px rgba(255,90,31,0.55)", scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(2)" }, 1.35);
+      tl.call(() => { status.textContent = "Analyzed"; }, [], 1.7);
+      tops.forEach((post, k) => {
+        const at = 1.75 + k * 0.26;
+        fly(tl, 0, anchor(post, s, 1, 0.5), anchor(cards[k], s, 0, 0.5), at, k === 2 ? 8 : 26, () => ring(cards[k]));
+        tl.to(cards[k], { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, at + 0.48);
+      });
+      const score = { v: 0 };
+      tl.fromTo(score, { v: 0 }, { v: 92, duration: 0.6, ease: "power2.out", onUpdate: () => (num.textContent = String(Math.round(score.v))) }, 2.5);
+      tl.to(ghost.querySelector("i"), { scaleX: 1, duration: 0.25, ease: "power2.out" }, 2.75);
+      tl.to(ghost, { opacity: 0.35, filter: "blur(1.5px)", scale: 0.97, duration: 0.45 }, 2.95);
+      tl.to(foot, { opacity: 1, duration: 0.35 }, 2.9);
+      const share = { v: 0 };
+      tl.fromTo(share, { v: 0 }, { v: 82, duration: 0.7, ease: "power2.out", onUpdate: () => (pct.textContent = String(Math.round(share.v))) }, 2.9);
+      // starting state: applied right away (so a waiting card shows it) and again each time the story restarts
+      const init = () => {
+        gsap.set(posts, { opacity: 0.5, filter: "saturate(0.6)", boxShadow: "inset 0 0 0 1px rgba(11,11,15,0.06)" });
+        gsap.set(cards, { opacity: 0, x: 10, scale: 0.96 });
+        gsap.set(ghost, { opacity: 1, filter: "blur(0px)", scale: 1 });
+        gsap.set(ghost.querySelector("i"), { scaleX: 0 });
+        gsap.set(foot, { opacity: 0 });
+        status.textContent = "Analyzing…";
+      };
+      init();
+      tl.call(init, [], 0);
+      return tl;
+    };
+
+    // ---------- 02 Video: each DNA trait drops into its block, the generic line is struck and hers resolves, then approved
+    const story2 = () => {
+      const s = stages[1], tl = gsap.timeline({ defaults: { ease: EASE } });
+      const voice = $(s, "[data-voice]"), applied = $(s, "[data-applied]"), approve = $(s, "[data-approve]"), label = $(s, "[data-approve-label]");
+      ["hook", "body", "cta"].forEach((id, k) => {
+        const at = 0.3 + k * 0.5;
+        const trait = $(s, `[data-trait="${id}"]`), block = $(s, `[data-block="${id}"]`), from = $(block, "[data-from]");
+        tl.to(trait, { opacity: 1, scale: 1.05, duration: 0.18, yoyo: true, repeat: 1 }, at - 0.05);
+        fly(tl, 1, anchor($(trait, ".tnode"), s), anchor($(block, "[data-label]"), s, 0.2, 0.5), at, 18);
+        tl.to(from.querySelector("i"), { scaleX: 1, duration: 0.25, ease: "power2.out" }, at + 0.55);
+        tl.to(from, { opacity: 0, filter: "blur(3px)", duration: 0.3 }, at + 0.8);
+        tl.to($(block, "[data-to]"), { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4 }, at + 0.85);
+      });
+      tl.call(() => { voice.textContent = "in Maya’s voice"; }, [], 2.0);
+      tl.to(applied, { opacity: 1, duration: 0.3 }, 2.0);
+      tl.to(approve, { opacity: 1, duration: 0.2 }, 2.1);
+      tl.to(approve, { scale: 0.93, duration: 0.1, ease: "power2.in" }, 2.35);
+      tl.call(() => { label.textContent = "Approved"; }, [], 2.45);
+      tl.to(approve, { scale: 1, backgroundColor: "#ffffff", color: "#0b0b0f", duration: 0.35, ease: "back.out(2.5)" }, 2.45);
+      // starting state: applied right away (so a waiting card shows it) and again each time the story restarts
+      const init = () => {
+        gsap.set($$(s, "[data-from]"), { opacity: 1, filter: "blur(0px)" });
+        gsap.set($$(s, "[data-from] i"), { scaleX: 0 });
+        gsap.set($$(s, "[data-to]"), { opacity: 0, y: 5, filter: "blur(4px)" });
+        gsap.set($$(s, "[data-trait]"), { opacity: 0.55 });
+        gsap.set(applied, { opacity: 0 });
+        gsap.set(approve, { opacity: 0.4, backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff" });
+        voice.textContent = "generic draft"; label.textContent = "Approve";
+      };
+      init();
+      tl.call(init, [], 0);
+      return tl;
+    };
+
+    // ---------- 03 Store: her niche fills each slot, an order ships through a partner, the customer list is hers
+    const story3 = () => {
+      const s = stages[2], tl = gsap.timeline({ defaults: { ease: EASE } });
+      const niche = $(s, "[data-niche]"), match = $(s, "[data-match]"), picks = $$(s, "[data-pick]");
+      const order = $(s, "[data-order]"), ship = $(s, "[data-ship]"), bar = $(s, "[data-ship-bar]");
+      const csv = $(s, "[data-csv]"), rowsEl = $(s, "[data-rows]"), exportBtn = $(s, "[data-export]");
+      tl.fromTo(niche, { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 0.15);
+      picks.forEach((pick, k) => {
+        const at = 0.4 + k * 0.26;
+        fly(tl, 2, anchor($(niche, ".tnode"), s), anchor($(pick, ".slot"), s, 0.5, 0.3), at, 22 + k * 14);
+        tl.to($(pick, ".pick-fill"), { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, at + 0.5);
+        tl.to($(pick, ".pick-meta"), { opacity: 1, y: 0, duration: 0.3 }, at + 0.6);
+      });
+      tl.call(() => { match.textContent = "3 matched to Skincare"; }, [], 1.5);
+      tl.to(order, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.6);
+      tl.to(bar, { scaleX: 0.5, duration: 0.45, ease: "power1.inOut" }, 1.9);
+      tl.call(() => { ship.textContent = "Packed"; }, [], 2.15);
+      tl.to(bar, { scaleX: 1, duration: 0.45, ease: "power1.inOut" }, 2.35);
+      tl.call(() => { ship.textContent = "In transit"; }, [], 2.6);
+      tl.to(csv, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 2.7);
+      const rows = { v: 0 };
+      tl.fromTo(rows, { v: 0 }, { v: 1284, duration: 0.8, ease: "power2.out", onUpdate: () => (rowsEl.textContent = Math.round(rows.v).toLocaleString("en-US")) }, 2.8);
+      tl.fromTo(exportBtn, { boxShadow: "0 0 0 0 rgba(255,90,31,0.6)" }, { boxShadow: "0 0 0 10px rgba(255,90,31,0)", duration: 0.8, ease: "power2.out" }, 3.5);
+      // starting state: applied right away (so a waiting card shows it) and again each time the story restarts
+      const init = () => {
+        gsap.set(picks.map((p) => $(p, ".pick-fill")), { opacity: 0, scale: 0.85 });
+        gsap.set(picks.map((p) => $(p, ".pick-meta")), { opacity: 0, y: 4 });
+        gsap.set([order, csv], { opacity: 0, y: 10 });
+        gsap.set(bar, { scaleX: 0 });
+        match.textContent = "Matching…"; ship.textContent = "Paid"; rowsEl.textContent = "0";
+      };
+      init();
+      tl.call(init, [], 0);
+      return tl;
+    };
+
+    // Pointer depth inside each stage
+    stages.forEach((s) => {
+      const movers = $$(s, "[data-depth]").map((el) => ({
+        x: gsap.quickTo(el, "--px", { duration: 0.8, ease: "power3.out" }),
+        y: gsap.quickTo(el, "--py", { duration: 0.8, ease: "power3.out" }),
+        d: Number(el.dataset.depth),
+      }));
+      const card = s.closest<HTMLElement>("[data-hcard]")!;
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = s.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        movers.forEach((m) => { m.x(nx * 6 * m.d); m.y(ny * 5 * m.d); });
+      });
+      card.addEventListener("pointerleave", () => movers.forEach((m) => { m.x(0); m.y(0); }));
     });
 
-    // 3.0–3.6  it's hers now, and nothing goes live until she approves
-    tl.call(() => { voice.textContent = "in Maya’s voice"; }, [], 3.0);
-    tl.to(applied, { opacity: 1, duration: 0.3 }, 3.0);
-    tl.to(approve, { opacity: 1, duration: 0.2 }, 3.1);
-    tl.to(approve, { scale: 0.93, duration: 0.1, ease: "power2.in" }, 3.35);
-    tl.call(() => { approveLabel.textContent = "Approved"; }, [], 3.45);
-    tl.to(approve, { scale: 1, backgroundColor: "#ffffff", color: "#0b0b0f", duration: 0.35, ease: "back.out(2.5)" }, 3.45);
-    play(video, tl, fx);
-  }
+    const clearAll = () => fxs.forEach((f) => f.clear());
 
-  // ---------- Row 03: her niche fills the store, an order ships through a partner, the customers stay hers ----------
-  const store = document.querySelector<HTMLElement>("[data-store]");
-  if (store && !reduce) {
-    const fx = createSparkFlow(store.querySelector<HTMLCanvasElement>(".fx")!, store);
-    const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
-    const niche = store.querySelector<HTMLElement>("[data-niche]")!;
-    const match = store.querySelector<HTMLElement>("[data-match]")!;
-    const picks = [...store.querySelectorAll<HTMLElement>("[data-pick]")];
-    const order = store.querySelector<HTMLElement>("[data-order]")!;
-    const ship = store.querySelector<HTMLElement>("[data-ship]")!;
-    const shipBar = store.querySelector<HTMLElement>("[data-ship-bar]")!;
-    const csv = store.querySelector<HTMLElement>("[data-csv]")!;
-    const rowsEl = store.querySelector<HTMLElement>("[data-rows]")!;
-    const exportBtn = store.querySelector<HTMLElement>("[data-export]")!;
-    tl.set(picks.map((p) => p.querySelector(".pick-fill")), { opacity: 0, scale: 0.85 }, 0);
-    tl.set(picks.map((p) => p.querySelector(".pick-meta")), { opacity: 0, y: 4 }, 0);
-    tl.set([order, csv], { opacity: 0, y: 12 }, 0);
-    tl.set(shipBar, { scaleX: 0 }, 0);
-    tl.call(() => { match.textContent = "Matching to Skincare…"; ship.textContent = "Paid"; rowsEl.textContent = "0"; }, [], 0);
-
-    // 0.3  the niche lights up, then fills each empty slot
-    tl.fromTo(niche, { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 0.3);
-    picks.forEach((pick, k) => {
-      const at = 0.6 + k * 0.28;
-      const slot = pick.querySelector<HTMLElement>(".slot")!;
-      // Farther slots arc higher, so each stream clears the tiles before it and drops in from above
-      const f = fx.flight(anchor(niche.querySelector(".tnode")!, store), anchor(slot, store, 0.5, 0.3), 40 + k * 26);
-      tl.fromTo(f, { p: 0 }, { p: 1, duration: 0.55, ease: "power2.inOut",
-        onStart: () => { if (!tl.paused()) fx.start(f); }, onComplete: () => fx.land(f) }, at);
-      tl.to(pick.querySelector(".pick-fill"), { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, at + 0.5);
-      tl.to(pick.querySelector(".pick-meta"), { opacity: 1, y: 0, duration: 0.3 }, at + 0.6);
-    });
-    tl.call(() => { match.textContent = "3 matched to Skincare"; }, [], 1.75);
-
-    // 1.9–3.0  an order comes in and a partner ships it
-    tl.to(order, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 1.9);
-    tl.to(shipBar, { scaleX: 0.5, duration: 0.5, ease: "power1.inOut" }, 2.25);
-    tl.call(() => { ship.textContent = "Packed"; }, [], 2.5);
-    tl.to(shipBar, { scaleX: 1, duration: 0.5, ease: "power1.inOut" }, 2.75);
-    tl.call(() => { ship.textContent = "In transit"; }, [], 3.0);
-
-    // 3.1–3.9  the customer list is hers: rows count up, Export glows
-    tl.to(csv, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 3.1);
-    const rows = { v: 0 };
-    tl.fromTo(rows, { v: 0 }, { v: 1284, duration: 0.8, ease: "power2.out", onUpdate: () => (rowsEl.textContent = Math.round(rows.v).toLocaleString("en-US")) }, 3.2);
-    tl.fromTo(exportBtn, { boxShadow: "0 0 0 0 rgba(255,90,31,0.6)" }, { boxShadow: "0 0 0 10px rgba(255,90,31,0)", duration: 0.8, ease: "power2.out" }, 3.9);
-    play(store, tl, fx);
+    if (matchMedia("(min-width: 1280px)").matches) {
+      // One pipeline: 01 plays, its hook flies down the line into 02, 02 plays, the approved video flies into 03, 03 plays.
+      const pfx = createSparkFlow(pipe.querySelector<HTMLCanvasElement>(".pipe-fx")!, pipe);
+      const master = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+      const hand = (from: HTMLElement, to: HTMLElement, wake: HTMLElement, at: number) => {
+        const f = pfx.flight(anchor(from, pipe, 1, 0.5), anchor(to, pipe, 0, 0.5), 90);
+        master.fromTo(f, { p: 0 }, { p: 1, duration: 0.9, ease: "power2.inOut",
+          onStart: () => { if (!master.paused()) pfx.start(f); }, onComplete: () => pfx.land(f) }, at);
+        master.call(() => wake.classList.remove("is-off"), [], at + 0.65);
+        master.call(() => wake.classList.add("is-off"), [], at + 0.649); // seeking back re-dims it
+      };
+      master.call(() => { stages[1].classList.add("is-off"); stages[2].classList.add("is-off"); }, [], 0);
+      master.add(story1(), 0);
+      hand($(stages[0], '[data-insight="hook"]'), $(stages[1], ".script"), stages[1], 3.5);
+      master.add(story2(), 4.2);
+      hand($(stages[1], "[data-approve]"), $(stages[2], '[data-pick]'), stages[2], 6.9);
+      master.add(story3(), 7.6);
+      master.progress(1, true).progress(0, true);
+      let seen = false;
+      new IntersectionObserver(([e]) => {
+        pipe.classList.toggle("is-live", e.isIntersecting);
+        if (e.isIntersecting && e.intersectionRatio >= 0.35) {
+          if (!seen) { seen = true; master.restart(); }
+        } else if (!e.isIntersecting) {
+          seen = false; master.pause(); clearAll(); pfx.clear();
+        }
+      }, { threshold: [0, 0.35] }).observe(pipe);
+    } else {
+      // Stacked: each card plays when it is on screen
+      [story1, story2, story3].forEach((make, n) => {
+        const tl = make().pause();
+        tl.progress(1, true).progress(0, true);
+        let seen = false;
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+            if (!seen) { seen = true; tl.restart(); }
+          } else if (!e.isIntersecting) {
+            seen = false; tl.pause(); fxs[n].clear();
+          }
+        }, { threshold: [0, 0.5] }).observe(stages[n]);
+      });
+    }
   }
 </script>
