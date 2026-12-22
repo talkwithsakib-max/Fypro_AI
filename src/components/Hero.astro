@@ -72,7 +72,6 @@ const labels = [
       <>
         {i > 0 && (
           <li class="step-arrow relative grid size-7 shrink-0 place-items-center text-white lg:mt-[144px]" aria-hidden="true" data-arrow={i}>
-            <span class="rail-streak" aria-hidden="true"><span></span></span>
             <span class="rail-arrow"><Arrow class="size-[18px] rotate-90 lg:rotate-0" /></span>
           </li>
         )}
@@ -139,6 +138,7 @@ const labels = [
       </>
     ))}
   </ol>
+  <canvas class="flow-fx" aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -219,34 +219,24 @@ const labels = [
     outline-offset: 4px;
   }
   [data-card] { will-change: transform, opacity; }
+  /* Particle flow that carries one step into the next (drawn only while it runs) */
+  .flow-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
   .step-video { opacity: 0; transition: opacity 0.4s ease; }
   .step-video.is-playing { opacity: 1; }
-  /* Light that travels along the rail between two steps */
-  .rail-streak {
-    position: absolute;
-    top: 50%;
-    left: -14px;
-    width: 56px;
-    height: 2px;
-    margin-top: -1px;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .rail-streak > span {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 24px;
-    opacity: 0;
-    background: linear-gradient(90deg, #fff0, #fff, #fff0);
-    box-shadow: 0 0 8px #ffb08a;
-  }
-  @media (max-width: 1023px) {
-    .rail-streak { display: none; }
-  }
   /* Before the story plays: cards hidden, rail dim (only when it will animate) */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero [data-card] { opacity: 0; }
-    :global(.js) .hero .rail-arrow { opacity: 0.35; }
+    /* Step labels (01 Plan…) and arrows arrive with their own step, not before */
+    :global(.js) .hero .steps .rail-btn,
+    :global(.js) .hero .step-arrow { opacity: 0; visibility: hidden; }
+    :global(.js) .hero .m-rail-btn { --in: 0; visibility: hidden; }
   }
   /* Mobile: one card slot, the rail above it shows the active step */
   @media (max-width: 767px) {
@@ -259,8 +249,8 @@ const labels = [
     .steps > .step-arrow,
     .steps > .step > .rail-btn { display: none; }
     .steps { touch-action: pan-y; }
-    .m-rail-btn { opacity: 0.6; transition: opacity 0.25s ease; }
-    .m-rail-btn.is-active { opacity: 1; }
+    .m-rail-btn { opacity: calc(var(--in, 1) * 0.6); transition: opacity 0.25s ease; }
+    .m-rail-btn.is-active { opacity: var(--in, 1); }
     /* Without the timeline (reduced motion / no JS) the slot shows the last step */
     .steps [data-card="0"],
     .steps [data-card="1"] { opacity: 0; }
@@ -335,7 +325,12 @@ const labels = [
       const amount = { v: 0 };
 
       // Starting state for the story
+      const railBtns = $(".steps .rail-btn");
+      const arrows = $(".step-arrow");
       gsap.set([card(0), card(1), card(2)], { opacity: 0, y: 16 });
+      gsap.set(railBtns, { autoAlpha: 0, y: 10 });
+      gsap.set(arrows, { autoAlpha: 0, x: -6 });
+      gsap.set(mRail, { "--in": 0 });
       gsap.set($(".tick"), { scale: 0.6, opacity: 0 });
       gsap.set($(".task-text").slice(0, 2), { color: "#0b0b0f" });
       gsap.set(fill, { scaleX: 0, transformOrigin: "0 50%" });
@@ -347,6 +342,116 @@ const labels = [
       setActive(0);
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+
+      // ---- Flow: a stream of light particles leaves the finished step and lands where the next one appears ----
+      const fx = hero.querySelector<HTMLCanvasElement>(".flow-fx")!;
+      const ctx = fx.getContext("2d")!;
+      type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number; r: number; c: string };
+      const COLORS = ["#ffffff", "#ffffff", "#ffd2b8", "#ff9a5c", "#ff5a1f"];
+      let sparks: Spark[] = [];
+      let dpr = 1;
+      const fit = () => {
+        dpr = Math.min(2, devicePixelRatio || 1);
+        fx.width = Math.round(hero.offsetWidth * dpr);
+        fx.height = Math.round(hero.offsetHeight * dpr);
+      };
+      fit();
+      addEventListener("resize", fit);
+      const box = (el: Element) => {
+        const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect();
+        return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
+      };
+      // Quadratic curve [x0, y0, cx, cy, x1, y1]: from what step n-1 produced to where step n shows up
+      let curve = [0, 0, 0, 0, 0, 0];
+      const route = (n: number) => {
+        if (mobileQ.matches) {
+          const a = box(mRail[n - 1].querySelector(".rail-chip")!), b = box(mRail[n].querySelector(".rail-chip")!);
+          const ax = a.x + a.w / 2, bx = b.x + b.w / 2, y = a.y + a.h / 2;
+          return [ax, y, (ax + bx) / 2, y - 26, bx, y];
+        }
+        // Step 01 sends from the end of the finished progress bar; step 02 from the video's edge, level with its pill
+        const from = n === 1 ? box(fill) : box(pill);
+        const to = box(card(n));
+        const x0 = n === 1 ? from.x + from.w : box(card(1)).x + box(card(1)).w - 6, y0 = from.y + from.h / 2;
+        const x1 = n === 1 ? to.x + to.w * 0.42 : to.x + 52, y1 = n === 1 ? to.y + to.h * 0.4 : to.y + 110;
+        return to.x > x0 // side by side: arc over the gap; stacked: swing out to the side
+          ? [x0, y0, (x0 + x1) / 2, Math.min(y0, y1) - 70, x1, y1]
+          : [x0, y0, Math.max(x0, x1) + 90, (y0 + y1) / 2, x1, y1];
+      };
+      const at = (t: number) => {
+        const u = 1 - t, [x0, y0, cx, cy, x1, y1] = curve;
+        return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1];
+      };
+      const emit = (x: number, y: number, count: number, spread: number, speed: number, life = 0.5) => {
+        for (let k = 0; k < count; k++) {
+          const ang = Math.random() * Math.PI * 2, v = speed * (0.25 + Math.random() * 0.75);
+          sparks.push({
+            x: x + (Math.random() - 0.5) * spread, y: y + (Math.random() - 0.5) * spread,
+            vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 6,
+            life: 0, max: life + Math.random() * 0.45, r: 0.7 + Math.random() * 1.7,
+            c: COLORS[(Math.random() * COLORS.length) | 0],
+          });
+        }
+      };
+      const flow = { p: 0, on: false };
+      let prev: number[] | null = null;
+      let ticking = false;
+      const draw = (_t: number, dtMs: number) => {
+        const dt = Math.min(0.05, dtMs / 1000);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, fx.width, fx.height);
+        if (flow.on) {
+          const [hx, hy] = at(flow.p);
+          // Seed sparks along the stretch the head covered this frame, so the trail stays dense at speed
+          if (prev) {
+            const n = Math.max(1, Math.ceil(Math.hypot(hx - prev[0], hy - prev[1]) / 3));
+            for (let k = 1; k <= n; k++) emit(prev[0] + ((hx - prev[0]) * k) / n, prev[1] + ((hy - prev[1]) * k) / n, 2, 7, 22);
+          }
+          prev = [hx, hy];
+          // Bright tail just behind the head
+          for (let k = 0; k < 16; k++) {
+            const t = flow.p - k * 0.011;
+            if (t < 0) break;
+            const [x, y] = at(t), f = 1 - k / 16;
+            ctx.globalAlpha = f * 0.7;
+            ctx.fillStyle = k < 3 ? "#ffffff" : "#ffb08a";
+            ctx.beginPath(); ctx.arc(x, y, 0.6 + 2.4 * f, 0, 7); ctx.fill();
+          }
+          const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 18);
+          g.addColorStop(0, "rgba(255,255,255,1)");
+          g.addColorStop(0.3, "rgba(255,190,150,.7)");
+          g.addColorStop(1, "rgba(255,90,31,0)");
+          ctx.globalAlpha = 1; ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(hx, hy, 18, 0, 7); ctx.fill();
+        }
+        sparks = sparks.filter((s) => (s.life += dt) < s.max);
+        for (const s of sparks) {
+          s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.95; s.vy *= 0.95;
+          const f = 1 - s.life / s.max;
+          ctx.globalAlpha = f;
+          ctx.fillStyle = s.c;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (0.5 + 0.5 * f), 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!flow.on && !sparks.length) { gsap.ticker.remove(draw); ticking = false; }
+      };
+      const wake = () => { if (!ticking) { ticking = true; gsap.ticker.add(draw); } };
+      const live = () => !tl.paused(); // seeking from the rail must not fire the effect
+      const flowTo = (n: number, start: number) => {
+        tl.fromTo(flow, { p: 0 }, {
+          p: 1, duration: 0.75, ease: "power2.inOut",
+          onStart: () => { if (!live()) return; curve = route(n); prev = null; flow.on = true; emit(curve[0], curve[1], 14, 4, 60); wake(); },
+          onComplete: () => { if (!flow.on) return; flow.on = false; emit(curve[4], curve[5], 26, 6, 120, 0.4); },
+        }, start);
+      };
+      const stopFlow = () => { flow.on = false; sparks = []; };
+
+      // A step label (01 Plan…) arrives right before its card, never ahead of the story
+      const railTweens: gsap.core.Tween[] = [];
+      const showRail = (n: number, t: number) => {
+        railTweens.push(tl.to(railBtns[n], { autoAlpha: 1, y: 0, duration: 0.4 }, t));
+        railTweens.push(tl.to(mRail[n], { "--in": 1, duration: 0.4, onStart: () => { mRail[n].style.visibility = "visible"; } }, t));
+      };
 
       // 0.0–0.8  type the handle into the placeholder, then press the button
       const caret = { n: 0 };
@@ -364,44 +469,47 @@ const labels = [
         onComplete: () => { button.style.transition = ""; gsap.set(button, { clearProps: "transform" }); },
       }, 0.66);
 
-      // 0.8–2.2  step 01: plan card, ticks one by one, progress to 2/4
+      // 0.8–2.35  step 01: label, plan card, ticks one by one, progress to 2/4
       tl.addLabel("s1", 0.8);
-      tl.to(chips(0), { backgroundColor: "#ff5a1f", duration: 0.25 }, "s1");
-      tl.call(() => setActive(0), [], "s1");
-      tl.to(card(0), { opacity: 1, y: 0, duration: 0.5 }, "s1");
+      showRail(0, 0.8);
+      tl.to(chips(0), { backgroundColor: "#ff5a1f", duration: 0.25 }, 0.9);
+      tl.call(() => setActive(0), [], 0.9);
+      tl.to(card(0), { opacity: 1, y: 0, duration: 0.5 }, 0.95);
       doneRows.forEach((row, k) => {
-        const at = 1.35 + k * 0.22;
+        const at = 1.5 + k * 0.22;
         tl.to(row.querySelector(".tick"), { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.2)" }, at);
         tl.to(row.querySelector(".tick-ring"), { opacity: 0, duration: 0.16 }, at);
         tl.to(row.querySelector(".task-text"), { color: "#5f6068", duration: 0.25 }, at);
         tl.call(() => (doneCount.textContent = String(k + 1)), [], at);
         tl.call(() => (doneCount.textContent = String(k)), [], at - 0.001); // keeps the count right when seeking back
       });
-      tl.to(fill, { scaleX: 1, duration: 0.5 }, 1.35);
-      tl.addLabel("s1End", 2.2);
+      tl.to(fill, { scaleX: 1, duration: 0.5 }, 1.5);
+      tl.addLabel("s1End", 2.35);
 
-      // 2.2–3.8  light runs 01→02, step 02: video card, clip plays, pill rises
-      tl.fromTo('[data-arrow="1"] .rail-streak > span', { x: 0, opacity: 1 }, { x: 32, opacity: 0, duration: 0.6, ease: "power1.inOut" }, "s1End");
-      tl.to('[data-arrow="1"] .rail-arrow', { opacity: 1, duration: 0.3 }, 2.5);
-      if (mobile) tl.to(card(0), { opacity: 0, y: -8, duration: 0.4 }, 2.6);
-      tl.to(chips(1), { backgroundColor: "#ff5a1f", duration: 0.25 }, 2.8);
-      tl.call(() => setActive(1), [], 2.8);
-      tl.to(card(1), { opacity: 1, y: 0, duration: 0.5 }, 2.8);
-      tl.call(playVideo, [], 3.0);
-      tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.25);
-      tl.addLabel("s2End", 3.8);
+      // 2.35–4.0  the plan flows into step 02: arrow, label, video card lands where the stream ends, clip plays
+      flowTo(1, 2.35);
+      railTweens.push(tl.to(arrows[0], { autoAlpha: 1, x: 0, duration: 0.35 }, 2.5));
+      if (mobile) tl.to(card(0), { opacity: 0, y: -8, duration: 0.4 }, 2.7);
+      showRail(1, 2.8);
+      tl.to(chips(1), { backgroundColor: "#ff5a1f", duration: 0.25 }, 2.9);
+      tl.call(() => setActive(1), [], 2.9);
+      tl.fromTo(card(1), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 2.98);
+      tl.call(playVideo, [], 3.15);
+      tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.4);
+      tl.addLabel("s2End", 4.0);
 
-      // 3.8–5.7  light runs 02→03, step 03: store, products drop in, the order lands and counts up
-      tl.fromTo('[data-arrow="2"] .rail-streak > span', { x: 0, opacity: 1 }, { x: 32, opacity: 0, duration: 0.6, ease: "power1.inOut" }, "s2End");
-      tl.to('[data-arrow="2"] .rail-arrow', { opacity: 1, duration: 0.3 }, 4.1);
-      if (mobile) tl.to(card(1), { opacity: 0, y: -8, duration: 0.4 }, 4.2);
-      tl.to(chips(2), { backgroundColor: "#ff5a1f", duration: 0.25 }, 4.4);
-      tl.call(() => setActive(2), [], 4.4);
-      tl.to(card(2), { opacity: 1, y: 0, duration: 0.5 }, 4.4);
-      tl.to(products, { y: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 4.6);
-      tl.to(toast, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 5.1);
-      tl.fromTo(amount, { v: 0 }, { v: 48, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v)) }, 5.1);
-      tl.addLabel("s3End", 5.8);
+      // 4.0–6.0  the video flows into step 03: arrow, label, store lands, products drop in, the order counts up
+      flowTo(2, 4.0);
+      railTweens.push(tl.to(arrows[1], { autoAlpha: 1, x: 0, duration: 0.35 }, 4.15));
+      if (mobile) tl.to(card(1), { opacity: 0, y: -8, duration: 0.4 }, 4.35);
+      showRail(2, 4.45);
+      tl.to(chips(2), { backgroundColor: "#ff5a1f", duration: 0.25 }, 4.55);
+      tl.call(() => setActive(2), [], 4.55);
+      tl.fromTo(card(2), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 4.63);
+      tl.to(products, { y: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 4.85);
+      tl.to(toast, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 5.3);
+      tl.fromTo(amount, { v: 0 }, { v: 48, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v)) }, 5.3);
+      tl.addLabel("s3End", 6.0);
       tl.to({}, { duration: 1.2 }); // hold to ~7s
 
       // After the story: keep the cards, swap the toast to a new order every 2.5s
@@ -429,11 +537,12 @@ const labels = [
         if (running()) {
           if (tl.progress() < 1) tl.play();
           else swap.play();
-          if (tl.time() >= 3.0) playVideo();
+          if (tl.time() >= 3.15) playVideo();
         } else {
           tl.pause();
           swap.pause();
           pauseVideo();
+          stopFlow();
         }
       };
       // Start 400ms after the load intro has finished (~4 items × 80ms + 500ms)
@@ -449,6 +558,11 @@ const labels = [
         swap.pause();
         orderEl.textContent = "Glow Serum";
         tl.pause();
+        stopFlow();
+        // Once the visitor uses the rail, every label and arrow stays put (seeking back must not hide them)
+        railTweens.splice(0).forEach((t) => t.kill());
+        gsap.set([...railBtns, ...arrows], { autoAlpha: 1, y: 0, x: 0 });
+        gsap.set(mRail, { "--in": 1, visibility: "visible" });
         tl.seek(labels[n], false); // run callbacks on the way so counters and the rail stay in sync
         setActive(n);
         if (n === 0) { pauseVideo(); videoEl.classList.remove("is-playing"); }
@@ -470,7 +584,7 @@ const labels = [
 
       // Mobile: swipe the card slot left / right to move between steps
       let x0: number | null = null;
-      let current = () => (tl.time() < 2.6 ? 0 : tl.time() < 4.2 ? 1 : 2);
+      let current = () => (tl.time() < 2.7 ? 0 : tl.time() < 4.35 ? 1 : 2);
       steps.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
       steps.addEventListener("touchend", (e) => {
         if (x0 === null || !mobileQ.matches) return;
