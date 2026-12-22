@@ -201,6 +201,20 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
 
       <canvas class="pipe-fx pointer-events-none absolute inset-0 z-10 hidden size-full xl:block" aria-hidden="true"></canvas>
     </div>
+
+    <!-- Below 1280 the cards are a swipe row that turns by itself; one bar per card fills while it is up, like Stories -->
+    <div class="turns -mt-9 w-full max-w-[342px] items-center gap-3" data-turns>
+      <div class="flex flex-1 gap-1.5" role="group" aria-label="Steps">
+        {rows.map((r, i) => (
+          <button type="button" class="bar flex h-9 flex-1 items-center" aria-label={`Show step ${i + 1} of ${rows.length}: ${r.tag}`} aria-current={i === 0 ? "true" : undefined}><span class="block h-1 w-full overflow-hidden rounded-full bg-white/25"><i class="block h-full w-full rounded-full bg-white"></i></span></button>
+        ))}
+      </div>
+      <button type="button" class="turn-btn grid size-9 shrink-0 place-items-center rounded-full bg-white/12 text-white" data-state="pause" aria-label="Pause" data-turn-btn>
+        <svg class="i-pause size-3.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx="0.8"/><rect x="7.1" y="2" width="2.4" height="8" rx="0.8"/></svg>
+        <svg class="i-play size-3.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3.5 2v8L10 6z"/></svg>
+        <svg class="i-replay size-3.5" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6a3.8 3.8 0 1 0 1.2-2.8M3.4 1.2v2.2h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -273,19 +287,35 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
     }
     .port.is-hit::after { animation: node-hit 0.8s ease-out; }
   }
-  /* Stacked (below 1280): a short lit link between cards instead of the arrow nodes */
+  /* Below 1280: a swipe row (a slice of the next card shows), cards share one height */
+  .turns { display: none; }
+  .turns .bar i { transform-origin: 0 50%; transform: scaleX(0); }
+  .turns .bar[aria-current="true"] i { transform: scaleX(1); } /* the script takes over; without motion it just marks the card */
+  .turn-btn svg { display: none; }
+  .turn-btn[data-state="pause"] .i-pause, .turn-btn[data-state="play"] .i-play, .turn-btn[data-state="replay"] .i-replay { display: block; }
   @media (max-width: 1279px) {
-    .hcard:not(:last-of-type)::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -40px;
-      width: 2px;
-      height: 32px;
-      margin-left: -1px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, rgba(255, 236, 200, 0.95), rgba(255, 190, 110, 0.3));
-      box-shadow: 0 0 10px 2px rgba(255, 190, 110, 0.55);
+    .how-band { overflow-x: clip; }
+    :global(.js) .turns { display: flex; }
+    .pipeline {
+      display: flex;
+      gap: 12px;
+      width: 100vw;
+      max-width: none;
+      margin-inline: calc(50% - 50vw);
+      padding-inline: max(16px, calc(50vw - 588px));
+      scroll-padding-inline: max(16px, calc(50vw - 588px));
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .pipeline::-webkit-scrollbar { display: none; }
+    .hcard {
+      flex: 0 0 min(calc(100vw - 48px), 380px);
+      scroll-snap-align: start;
+      opacity: 1 !important; /* no reveal fade while the row turns */
+      translate: none !important;
+      transform: none !important;
     }
   }
 
@@ -297,6 +327,12 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   @media (max-width: 639px) {
     .stage-wrap { background: linear-gradient(160deg, #f8f5f1, #efe9e2); }
     .stage { background: none; }
+    /* Real size on phones: the 350px stage is trimmed a few px at its empty sides instead of shrinking its type */
+    .stage-wrap { display: flex; justify-content: center; overflow: hidden; }
+    .stage { flex-shrink: 0; zoom: 1 !important; }
+  }
+  @media (max-width: 379px) {
+    .stage { zoom: 0.92 !important; }
   }
   .stage-light {
     position: absolute;
@@ -538,19 +574,90 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
         }
       }, { threshold: [0, 0.35] }).observe(pipe);
     } else {
-      // Stacked: each card plays when it is on screen
-      [story1, story2, story3].forEach((make, n) => {
-        const tl = make().pause();
-        tl.progress(1, true).progress(0, true);
-        let seen = false;
-        new IntersectionObserver(([e]) => {
-          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-            if (!seen) { seen = true; tl.restart(); }
-          } else if (!e.isIntersecting) {
-            seen = false; tl.pause(); fxs[n].clear();
-          }
-        }, { threshold: [0, 0.5] }).observe(stages[n]);
+      // Swipe row: a card slides in, plays its story and stays long enough to read while its bar fills; then the next one.
+      // Stops after the last card. A swipe or a tap on a bar moves the turn there; touching a card holds it.
+      const READ = 7; // seconds per card
+      const cards = $$(pipe, "[data-hcard]");
+      const turns = document.querySelector<HTMLElement>("[data-turns]")!;
+      const bars = $$(turns, ".bar"), fills = bars.map((b) => $(b, "i")), btn = $(turns, "[data-turn-btn]");
+      const tls = [story1, story2, story3].map((make) => { const tl = make().pause(); tl.progress(1, true).progress(0, true); return tl.delay(0.5); });
+      let idx = 0, started = false, inView = false, held = false, touching = false, byHand = false, stopped = false, done = false;
+      let bar: gsap.core.Tween | undefined;
+
+      const inset = () => parseFloat(getComputedStyle(pipe).paddingLeft);
+      const offset = (c: HTMLElement) => c.getBoundingClientRect().left - pipe.getBoundingClientRect().left - inset();
+      const nearest = () => pipe.scrollLeft + pipe.clientWidth >= pipe.scrollWidth - 4
+        ? cards.length - 1
+        : cards.reduce((best, c, i) => (Math.abs(offset(c)) < Math.abs(offset(cards[best])) ? i : best), 0);
+
+      const sync = () => {
+        const run = inView && !held && !stopped && !done;
+        const tl = tls[idx];
+        if (run) { bar?.play(); if (tl.progress() < 1) tl.play(); }
+        else { bar?.pause(); if (!done) tl.pause(); }
+        const state = done ? "replay" : stopped ? "play" : "pause";
+        btn.dataset.state = state;
+        btn.setAttribute("aria-label", state === "replay" ? "Play again" : state === "play" ? "Play" : "Pause");
+      };
+      const go = (i: number, slide: boolean) => {
+        const before = tls[idx];
+        if (i !== idx && before.progress() > 0) { before.progress(1); fxs[idx].clear(); } // leave it on its finished picture
+        idx = i;
+        done = false;
+        bar?.kill();
+        fills.forEach((f, k) => gsap.set(f, { scaleX: k < i ? 1 : 0 }));
+        bars.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+        if (slide) pipe.scrollBy({ left: offset(cards[i]), behavior: "smooth" });
+        tls[i].restart(true);
+        bar = gsap.fromTo(fills[i], { scaleX: 0 }, {
+          scaleX: 1, duration: READ, ease: "none",
+          onComplete: () => { if (i < cards.length - 1) go(i + 1, true); else { done = true; sync(); } },
+        });
+        sync();
+      };
+
+      // By hand: hold while a finger is down, then carry on from wherever the row settles
+      let settle: number | undefined;
+      const settled = () => {
+        if (touching) return;
+        held = false;
+        const n = nearest();
+        if (byHand && started && n !== idx) go(n, false);
+        else if (started) sync();
+        byHand = false;
+      };
+      const later = () => { clearTimeout(settle); settle = window.setTimeout(settled, 180); };
+      pipe.addEventListener("touchstart", () => { touching = held = byHand = true; if (started) sync(); }, { passive: true });
+      ["touchend", "touchcancel"].forEach((t) => pipe.addEventListener(t, () => { touching = false; later(); }, { passive: true }));
+      pipe.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) byHand = true; }, { passive: true });
+      pipe.addEventListener("scroll", () => { if (byHand) later(); }, { passive: true });
+      bars.forEach((b, i) => b.addEventListener("click", () => { stopped = false; started = true; go(i, true); }));
+      btn.addEventListener("click", () => {
+        if (done) return go(0, true);
+        stopped = !stopped;
+        sync();
       });
+
+      gsap.set(fills, { scaleX: 0 });
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting && e.intersectionRatio >= 0.35;
+        if (inView && !started) { started = true; go(nearest(), false); }
+        else if (started) { sync(); if (!e.isIntersecting) fxs[idx].clear(); }
+      }, { threshold: [0, 0.35] }).observe(pipe);
     }
+  }
+
+  // Reduced motion: nothing turns by itself; the bars mark and jump to a card
+  if (pipe && reduce) {
+    const cards = [...pipe.querySelectorAll<HTMLElement>("[data-hcard]")];
+    const bars = [...document.querySelectorAll<HTMLElement>("[data-turns] .bar")];
+    document.querySelector<HTMLElement>("[data-turn-btn]")!.style.display = "none";
+    const left = (c: HTMLElement) => c.getBoundingClientRect().left - pipe.getBoundingClientRect().left - parseFloat(getComputedStyle(pipe).paddingLeft);
+    bars.forEach((b, i) => b.addEventListener("click", () => pipe.scrollBy({ left: left(cards[i]) })));
+    pipe.addEventListener("scroll", () => {
+      const end = pipe.scrollLeft + pipe.clientWidth >= pipe.scrollWidth - 4;
+      const n = end ? cards.length - 1 : cards.reduce((m, c, i) => (Math.abs(left(c)) < Math.abs(left(cards[m])) ? i : m), 0);
+      bars.forEach((b, k) => (k === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+    }, { passive: true });
   }
 </script>
