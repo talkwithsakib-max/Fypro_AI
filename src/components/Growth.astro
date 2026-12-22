@@ -66,11 +66,11 @@ const picks = [
 const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
-<section id="how-it-works" class="how-band py-24 sm:py-[120px]" aria-labelledby="how-title">
+<section id="how-it-works" class="how-band relative isolate overflow-hidden py-24 sm:py-[120px]" aria-labelledby="how-title">
   <div class="container-x flex flex-col items-center gap-14 lg:gap-[72px]">
     <div class="flex flex-col items-center gap-4 text-center" data-reveal>
       <h2 id="how-title" class="how-title">Built from your account.<br /> Approved by you.</h2>
-      <p class="text-[17px] leading-[1.5] text-white sm:text-[18px]">The three questions creators ask before they drop their handle.</p>
+      <p class="text-[17px] leading-[1.5] text-white/70 sm:text-[18px]">The three questions creators ask before they drop their handle.</p>
     </div>
 
     <div class="pipeline relative grid w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] justify-items-center gap-12 xl:grid-cols-3 xl:gap-[30px]" data-pipeline>
@@ -226,13 +226,25 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   @media (min-width: 640px) {
     .how-title { font-size: 48px; }
   }
-  /* Orange band (Figma "How it works", Swap-style): darker rim top and bottom, a lit corner, a deep corner */
+  /* Dark stage, orange light (the way Createable lights its cards): a warm near-black floor, the brand orange as
+     one glow rising behind the three cards, a soft rim of light at the top, and a faint grid that fades out at the edges */
   .how-band {
     background:
-      linear-gradient(180deg, rgba(122, 36, 8, 0.18) 0%, rgba(122, 36, 8, 0) 12%, rgba(122, 36, 8, 0) 88%, rgba(122, 36, 8, 0.15) 100%),
-      radial-gradient(ellipse 75% 55% at 92% 100%, rgba(168, 52, 10, 0.35), rgba(168, 52, 10, 0)),
-      radial-gradient(ellipse 70% 45% at 18% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)),
-      linear-gradient(180deg, #c23a0c 0%, #d0440f 50%, #dc5014 100%);
+      radial-gradient(60% 48% at 50% 64%, rgba(255, 90, 31, 0.42), rgba(255, 90, 31, 0.12) 55%, transparent 78%),
+      radial-gradient(70% 30% at 50% 0%, rgba(255, 150, 70, 0.14), transparent 70%),
+      #0d0907;
+  }
+  .how-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 50% 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 50% 0 / 64px 64px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
+    mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
+    pointer-events: none;
   }
   .lift { box-shadow: inset 0 1px 0 #fff, var(--shadow-glow); }
   .dark {
@@ -241,12 +253,12 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   }
 
   /* ---------- The pipeline ---------- */
-  /* Smoky glass: a shade darker than the band (not lighter), so white type reads on it */
+  /* Glass card on the dark stage: a faint warm lift, a hairline, a lit top edge */
   .hcard {
     z-index: 1;
-    background: linear-gradient(180deg, rgba(80, 16, 0, 0.2), rgba(80, 16, 0, 0.3));
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 60px -30px rgba(60, 10, 0, 0.6);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 70px -30px rgba(0, 0, 0, 0.8);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
   }
