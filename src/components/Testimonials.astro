@@ -49,7 +49,7 @@ const ring = all.map((it, i) => ({ ...it, i }));
 
     <!-- Stage: 1400×680 (Figma origin y=292): lighting + rotating 3D drum of video cards -->
     <div class="relative mt-8 lg:absolute lg:inset-x-0 lg:top-[292px] lg:mt-0" data-fit>
-      <div class="relative h-[680px] w-[1400px]" data-w="1400">
+      <div class="scene relative h-[680px] w-[1400px]" data-w="1400">
 
         <!-- Floor reflection of the centre card: a flipped copy, 12% and masked so it has no top edge -->
         <div class="t-reflection pointer-events-none absolute top-[596px] left-1/2 h-[520px] w-[280px] -translate-x-1/2" aria-hidden="true">
@@ -86,7 +86,7 @@ const ring = all.map((it, i) => ({ ...it, i }));
       <button class="t-arrow t-prev grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition hover:bg-white/90" aria-label="Previous testimonial"><Arrow dir="left" /></button>
       <div class="selector glass flex items-center gap-1.5 rounded-full p-[5px]" role="tablist" aria-label="Choose a creator">
         {all.map((it, i) => (
-          <button class="t-tab flex items-center gap-[9px] rounded-full py-[5px] pr-3 pl-[5px] text-left transition-colors" role="tab" aria-selected={i === 0 ? "true" : "false"} data-i={i}>
+          <button class="t-tab flex items-center gap-[9px] rounded-full py-[5px] pr-3 pl-[5px] text-left transition-colors" role="tab" aria-label={it.name} aria-selected={i === 0 ? "true" : "false"} data-i={i}>
             {it.avatar ? <Image src={it.avatar} alt="" width={60} class="t-av size-[30px] rounded-full" /> : <span class="t-av ph-av size-[30px] text-[11px]">{initials(it.name)}</span>}
             <span class="t-off text-[13px] leading-normal font-semibold whitespace-nowrap text-white/80">{it.short}</span>
             <span class="t-on hidden flex-col leading-normal whitespace-nowrap">
@@ -129,6 +129,12 @@ const ring = all.map((it, i) => ({ ...it, i }));
   }
   .t-av {
     box-shadow: 0 0 0 1.5px #fff;
+  }
+  /* Phones and tablets: the drum keeps its real size (readable quotes) and the panel crops the side cards */
+  @media (max-width: 1023px) {
+    .scene { zoom: 1 !important; width: 100%; height: 590px; }
+    .scene .drum-stage { top: 20px; }
+    .scene .t-reflection { top: 546px; }
   }
   /* 3D drum: 6 cards around a cylinder; the drum turns 60° per step (like the reference recording) */
   .drum-stage {
@@ -181,13 +187,13 @@ const ring = all.map((it, i) => ({ ...it, i }));
   .t-tab[aria-selected="true"] .t-on {
     display: flex;
   }
-  @media (max-width: 480px) {
-    .t-tab:not([aria-selected="true"]) .t-off {
-      display: none;
-    }
-    .t-tab:not([aria-selected="true"]) {
-      padding-right: 5px;
-    }
+  /* Phones: faces only (the name is on the card); the chosen one gets a white ring */
+  @media (max-width: 639px) {
+    .t-tab, .t-tab[aria-selected="true"] { flex-shrink: 0; padding: 3px; }
+    .t-tab .t-off, .t-tab[aria-selected="true"] .t-on { display: none; }
+    .t-tab .t-av { opacity: 0.6; }
+    .t-tab[aria-selected="true"] .t-av { opacity: 1; box-shadow: none; }
+    .selector { gap: 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .drum {

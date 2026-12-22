@@ -59,4 +59,16 @@ const { dark = false, onDark = false, large = false, glow = false, id, class: cl
       if (!v) input.focus();
     });
   });
+
+  // "Get started" links lead to the handle field: scroll to it and put the cursor in
+  document.querySelectorAll<HTMLAnchorElement>("[data-to-handle]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      const field = document.querySelector<HTMLInputElement>("#hero-handle");
+      if (!field) return;
+      e.preventDefault();
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      field.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+      field.focus({ preventScroll: true });
+    }),
+  );
 </script>

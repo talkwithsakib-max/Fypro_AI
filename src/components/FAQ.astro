@@ -33,7 +33,7 @@ const faqs = [
         <span class="faq-panel absolute inset-0 rounded-[22px]" aria-hidden="true"></span>
         {faqs.map((f, i) => (
           <div class="faq-item relative" data-open={f.open ? "true" : "false"} style={`--tilt:${f.tilt}deg`}>
-            <img src={paperclip.src} alt="" class="clip absolute top-[-26px] right-[40px] z-10 h-[82px] w-[35px] max-w-none" aria-hidden="true" />
+            <img src={paperclip.src} alt="" class="clip absolute top-[-26px] right-[18px] z-10 h-[82px] w-[35px] max-w-none" aria-hidden="true" />
             <h3>
               <button
                 class="faq-btn flex min-h-[150px] w-full flex-col gap-3 rounded-[20px] px-7 pt-7 pb-6 text-left sm:min-h-[244px] lg:h-[244px]"
@@ -41,7 +41,7 @@ const faqs = [
                 aria-controls={`faq-a-${i}`}
                 id={`faq-q-${i}`}
               >
-                <span class="title-md text-ink">{f.q}</span>
+                <span class="title-md pr-7 text-ink">{f.q}</span>
                 <span id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} class="faq-a text-[14px] leading-[22px] text-muted">{f.a}</span>
                 <span class="mt-auto flex items-center gap-2 text-[14px] leading-normal font-semibold text-ink">
                   <span class="faq-ico grid size-[26px] place-items-center rounded-[13px]">
