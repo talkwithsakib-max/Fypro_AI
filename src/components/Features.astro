@@ -45,6 +45,8 @@ const week = [
       lead="Create, publish and optimize every video with AI that understands your content."
     />
 
+    <!-- Phones: the seven cards become one swipeable row (the grids inside dissolve) -->
+    <div class="feat-rail" data-rail tabindex="-1" role="group" aria-label="Features">
     <div class="mt-14 grid gap-5 lg:grid-cols-[780fr_400fr]">
       <!-- Script -->
       <article class="feat-card clip" data-reveal>
@@ -53,7 +55,7 @@ const week = [
             <span class="bd-peach absolute top-2.5 left-2.5 h-[296px] w-[760px] rounded-[18px]" aria-hidden="true"></span>
             <!-- Someone else's viral TikTok, broken into its structure -->
             <div class="float absolute top-[42px] left-10 flex w-[318px] gap-3.5 rounded-[20px] bg-white p-3.5" data-decode>
-              <div class="relative h-[200px] w-[112px] shrink-0 overflow-hidden rounded-[12px]">
+              <div class="thumb relative h-[200px] w-[112px] shrink-0 overflow-hidden rounded-[12px]">
                 <Image src={viral} alt="" width={224} class="size-full object-cover" />
                 <span class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent"></span>
                 <span class="absolute bottom-2 left-2 flex items-center gap-1 text-[11px] leading-[14px] font-bold text-white"><img src={play.src} alt="" class="size-[11px]" />3.2M</span>
@@ -142,7 +144,7 @@ const week = [
         <div data-fit>
           <div class="relative h-[320px] w-[387px]" data-w="387">
             <span class="bd-peach absolute top-2.5 left-2.5 h-[296px] w-[367px] rounded-[18px]" aria-hidden="true"></span>
-            <span class="mchip absolute top-5 left-5 z-10"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M5 7a2.1 2.1 0 0 0 3 0l1.6-1.6a2.1 2.1 0 0 0-3-3L5.9 3.1M7 5a2.1 2.1 0 0 0-3 0L2.4 6.6a2.1 2.1 0 0 0 3 3l.7-.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></i><span class="text-muted">Product link</span><b>→ Video</b></span>
+            <span class="pl-chip mchip absolute top-5 left-5 z-10"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M5 7a2.1 2.1 0 0 0 3 0l1.6-1.6a2.1 2.1 0 0 0-3-3L5.9 3.1M7 5a2.1 2.1 0 0 0-3 0L2.4 6.6a2.1 2.1 0 0 0 3 3l.7-.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></i><span class="text-muted">Product link</span><b>→ Video</b></span>
             <!-- Preview switches with the active scenario chip: same Glow Serum, different video format -->
             <div class="float absolute top-[34px] left-[133.5px] h-[150px] w-[120px] overflow-hidden rounded-[20px] bg-[#fbefb6]" data-scn-preview>
               <!-- each format gets its own visual language, same Glow Serum -->
@@ -308,7 +310,7 @@ const week = [
       <!-- Publish -->
       <article class="feat-card clip" data-reveal style="--d:100ms">
         <div data-fit>
-          <div class="relative h-[320px] w-[400px]" data-w="400">
+          <div class="plan-scene relative h-[320px] w-[400px]" data-w="400">
             <span class="bd-peach absolute top-2.5 left-2.5 h-[296px] w-[380px] rounded-[18px]" aria-hidden="true"></span>
             <div class="float absolute top-10 left-[39px] flex flex-col gap-2.5 rounded-[20px] bg-white p-4">
               <p class="text-[13px] leading-normal font-bold whitespace-nowrap text-ink">Planner · This week</p>
@@ -331,6 +333,12 @@ const week = [
           <p class="body max-w-[336px]">Connect securely through TikTok’s official API and schedule every post in Planner.</p>
         </div>
       </article>
+    </div>
+    </div>
+    <div class="rail-dots mt-1 flex justify-center md:hidden" data-rail-dots>
+      {["Script", "Ideas", "Video", "Remix", "Avatar", "Optimize", "Publish"].map((n, i) => (
+        <button type="button" class="grid h-8 w-7 place-items-center" aria-label={`Show ${n}`} aria-current={i === 0 ? "true" : undefined}><i></i></button>
+      ))}
     </div>
   </div>
 </section>
@@ -445,8 +453,54 @@ const week = [
     .wide-opt > .opt-panel { position: relative; inset: auto; width: 100%; max-width: 420px; padding: 16px; }
     .wide-opt > .opt-clip { display: none; } /* the same frames are already in the timeline */
     .wide-opt > .opt-chip { position: relative; inset: auto; margin-bottom: 12px; }
-    /* The 400px cards shrink to about 0.9 on a phone: their smallest type goes up so it still renders at 11px+ */
-    .feat-card [class*="text-[11px]"], .feat-card [class*="text-[11.5px]"], .feat-card [class*="text-[12px]"], .feat-card .mchip { font-size: 12.5px; }
+
+    /* The swipe row: each card leaves a slice of the next one showing; all cards share one height */
+    .feat-rail {
+      display: flex;
+      gap: 12px;
+      margin: 36px calc(50% - 50vw) 0;
+      padding: 4px 16px 28px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      scrollbar-width: none;
+    }
+    .feat-rail::-webkit-scrollbar { display: none; }
+    .feat-rail > div { display: contents; }
+    .feat-card {
+      flex: 0 0 min(calc(100vw - 48px), 380px);
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      opacity: 1 !important; /* no reveal fade while swiping */
+      translate: none !important;
+      transform: none !important;
+      box-shadow: 0 0 0 1px rgba(11, 11, 15, 0.06), 0 10px 24px -14px rgba(18, 20, 36, 0.2) !important;
+    }
+    /* The coloured panel stretches with the card and the visual sits in its middle */
+    .feat-card > [data-fit] { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .feat-card > [data-fit]::before { content: ""; position: absolute; inset: 10px 10px 0; border-radius: 18px; background: linear-gradient(90deg, #fff5ee, #ffe6d8); }
+    .feat-card:has(.bd-stone) > [data-fit]::before { background: linear-gradient(90deg, #f8f5f1, #efe9e2); }
+    /* Visuals keep their real size (readable type) and the card trims the empty margins at their sides */
+    .feat-card > [data-fit] { align-items: center; overflow: hidden; }
+    .feat-card > [data-fit] > div { position: relative; flex-shrink: 0; zoom: 1 !important; }
+    .feat-card .pl-chip { left: 44px; }
+    .feat-card .scn-row { left: 32px; width: 322px; padding-inline: 12px; }
+    .feat-card > [data-fit] > .plan-scene { zoom: 0.92 !important; }
+    .plan-scene [class*="text-[11px]"], .plan-scene .mchip, .plan-scene [class*="text-[12px]"] { font-size: 12.5px; }
+    .feat-card .av-stage { left: 32px; width: 322px; }
+    .feat-card .av-inputs { right: 42px; }
+    .feat-card .bd-peach, .feat-card .bd-stone { display: none; }
+    .feat-text { padding: 14px 22px 24px; }
+    .wide { padding: 26px 18px 18px; }
+    .wide-script > .dark-float { padding: 14px; gap: 10px; }
+    .wide-script .thumb { width: 84px; height: 126px; }
+    @media (max-width: 379px) {
+      .feat-card > [data-fit] > div:not(.wide) { zoom: 0.88 !important; }
+    }
+    .rail-dots i { width: 6px; height: 6px; border-radius: 6px; background: rgba(11, 11, 15, 0.2); transition: width 0.25s ease, background 0.25s ease; }
+    .rail-dots [aria-current="true"] i { width: 18px; background: var(--color-orange); }
   }
   /* ---- Script: a viral video's structure, rewritten in her voice ---- */
   .seg { display: block; height: 100%; }
@@ -715,6 +769,29 @@ const week = [
         if (on) { t0 = performance.now(); part = -2; raf = requestAnimationFrame(frame); }
         else light(-1);
       }, { threshold: 0.3 }).observe(decode);
+    }
+  }
+
+  // Phone swipe row: dots follow the scroll and jump to a card
+  {
+    const rail = document.querySelector<HTMLElement>("[data-rail]");
+    const dots = [...document.querySelectorAll<HTMLButtonElement>("[data-rail-dots] button")];
+    const cards = rail ? [...rail.querySelectorAll<HTMLElement>(".feat-card")] : [];
+    if (rail && cards.length === dots.length) {
+      const pos = (c: HTMLElement) => c.getBoundingClientRect().left - rail.getBoundingClientRect().left - 16;
+      const sync = () => {
+        const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+        const at = end ? cards.length - 1 : cards.reduce((best, c, i) => (Math.abs(pos(c)) < Math.abs(pos(cards[best])) ? i : best), 0);
+        dots.forEach((d, i) => (i === at ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      };
+      let queued = false;
+      rail.addEventListener("scroll", () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; sync(); });
+      }, { passive: true });
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      dots.forEach((d, i) => d.addEventListener("click", () => rail.scrollBy({ left: pos(cards[i]), behavior: still ? "auto" : "smooth" })));
     }
   }
 

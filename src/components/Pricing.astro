@@ -31,11 +31,20 @@ const plans = [
       lead="Start free. Upgrade when your content starts turning into income."
     />
 
-    <div class="mx-auto mt-14 grid max-w-[440px] gap-5 md:max-w-none md:grid-cols-3">
+    <!-- Phones: pick a plan, see one card at a time -->
+    <div class="plan-switch mx-auto mt-10 max-w-[440px] grid-cols-3 rounded-full p-1" role="group" aria-label="Choose a plan" data-plan-switch>
+      {plans.map((p) => (
+        <button type="button" class="h-11 rounded-full text-[15px] font-semibold" data-plan-pick={p.name} aria-pressed={p.featured ? "true" : "false"}>{p.name}</button>
+      ))}
+    </div>
+
+    <div class="plans mx-auto mt-14 grid max-w-[440px] gap-5 md:max-w-none md:grid-cols-3" data-plans>
       {plans.map((p, i) => (
         <article
           class:list={["plan relative flex flex-col gap-6 rounded-[28px] p-8 lg:h-[850px]", p.featured ? "pro text-white" : "plan-light bg-white"]}
           style={`--d:${i * 100}ms`}
+          data-plan={p.name}
+          data-shown={p.featured ? "true" : "false"}
           data-reveal
         >
           <div class="flex items-start justify-between">
@@ -111,6 +120,14 @@ const plans = [
       var(--color-ink);
     box-shadow: 0 28px 56px -16px #7a240847;
   }
+  .plan-switch { display: none; }
+  @media (max-width: 767px) {
+    :global(.js) .plan-switch { display: grid; background: #f4f4f7; }
+    .plan-switch button { color: var(--color-muted); transition: background 0.2s ease, color 0.2s ease; }
+    .plan-switch button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+    :global(.js) .plans { margin-top: 16px; }
+    :global(.js) .plan[data-shown="false"] { display: none; }
+  }
   .badge {
     background: #ffffff24;
     border: 1px solid #ffffff52;
@@ -118,3 +135,18 @@ const plans = [
     backdrop-filter: blur(8px);
   }
 </style>
+
+<script>
+  const picks = [...document.querySelectorAll<HTMLButtonElement>("[data-plan-pick]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-plans] [data-plan]")];
+  picks.forEach((b) =>
+    b.addEventListener("click", () => {
+      picks.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      cards.forEach((c) => {
+        const on = c.dataset.plan === b.dataset.planPick;
+        c.dataset.shown = String(on);
+        if (on) c.classList.add("is-in"); // no scroll reveal for a card the visitor asked for
+      });
+    }),
+  );
+</script>
