@@ -22,8 +22,8 @@ import lock from "../assets/figma/how/lock.svg";
 const tasks = [
   { t: "Post at 7:00 PM, your peak", done: true },
   { t: "Hook: “POV: you found the serum…”", done: true },
+  { t: "Make the serum video", done: true }, // ticks when the video lands (step 02)
   { t: "Add Glow Serum to your store", done: true }, // ticks when the store lands (step 03)
-  { t: "Run a pre-post check" },
 ];
 const products = [pSerum, pLash, pTumbler, pScrunchie];
 // Poster for the lazy step-02 clip (same frame as the still above it)
@@ -97,8 +97,8 @@ const labels = [
                 </div>
               ))}
               <div class="flex items-center gap-2.5">
-                <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-[142px] rounded-[2.5px] bg-ink"></span></span>
-                <span class="text-[11px] leading-[17px] font-semibold text-muted tabular-nums"><span data-done>3</span> / 4</span>
+                <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-full rounded-[2.5px] bg-ink"></span></span>
+                <span class="text-[11px] leading-[17px] font-semibold text-muted tabular-nums"><span data-done>4</span> / 4</span>
               </div>
             </div>
           )}
@@ -339,7 +339,7 @@ const labels = [
       gsap.set(arrows, { autoAlpha: 0, x: -6 });
       gsap.set(mRail, { "--in": 0 });
       gsap.set($(".tick"), { scale: 0.6, opacity: 0 });
-      gsap.set($(".task-text").slice(0, 3), { color: "#0b0b0f" });
+      gsap.set($(".task-text"), { color: "#0b0b0f" });
       gsap.set(fill, { scaleX: 0, transformOrigin: "0 50%" });
       doneCount.textContent = "0";
       gsap.set(pill, { y: 12, opacity: 0 });
@@ -495,7 +495,7 @@ const labels = [
       };
       tickRow(doneRows[0], 0, 1.5);
       tickRow(doneRows[1], 1, 1.72);
-      tl.to(fill, { scaleX: 2 / 3, duration: 0.5 }, 1.5); // 2 of 4 (the bar is drawn at 3 of 4)
+      tl.to(fill, { scaleX: 0.5, duration: 0.5 }, 1.5); // 2 of 4
       tl.addLabel("s1End", 2.05);
 
       // 2.1–4.0  the hook lights up and flows into step 02: arrow, label, video card lands where the stream ends
@@ -512,6 +512,9 @@ const labels = [
       tl.fromTo(card(1), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 2.98);
       tl.call(playVideo, [], 3.15);
       tl.to(caption, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 3.2); // the hook, now on screen
+      // The video is made, so the plan ticks it off: 3 / 4
+      tickRow(doneRows[2], 2, 3.25);
+      tl.to(fill, { scaleX: 0.75, duration: 0.45 }, 3.25);
       tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.4);
       tl.addLabel("s2End", 3.85);
 
@@ -526,8 +529,8 @@ const labels = [
       tl.call(() => setActive(2), [], 4.55);
       tl.fromTo(card(2), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 4.63);
       tl.to(products, { y: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 4.85);
-      // The serum is in the store, so the plan ticks it off: 3 / 4
-      tickRow(doneRows[2], 2, 4.95);
+      // The serum is in the store, so the plan is complete: 4 / 4
+      tickRow(doneRows[3], 3, 4.95);
       tl.to(fill, { scaleX: 1, duration: 0.45 }, 4.95);
       tl.to(toast, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 5.3);
       tl.fromTo(amount, { v: 0 }, { v: 48, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v)) }, 5.3);
