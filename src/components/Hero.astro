@@ -21,9 +21,9 @@ import lock from "../assets/figma/how/lock.svg";
 // Rebrand A hero (Figma 2432:8423): the three things a handle turns into, Plan → Video → Store.
 const tasks = [
   { t: "Post at 7:00 PM, your peak", done: true },
-  { t: "Hook: “POV: the serum that sold…”", done: true },
-  { t: "Add Glow Serum to your store" },
-  { t: "Reply to 12 buyer comments" },
+  { t: "Hook: “POV: you found the serum…”", done: true },
+  { t: "Add Glow Serum to your store", done: true }, // ticks when the store lands (step 03)
+  { t: "Run a pre-post check" },
 ];
 const products = [pSerum, pLash, pTumbler, pScrunchie];
 // Poster for the lazy step-02 clip (same frame as the still above it)
@@ -97,8 +97,8 @@ const labels = [
                 </div>
               ))}
               <div class="flex items-center gap-2.5">
-                <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-[95px] rounded-[2.5px] bg-ink"></span></span>
-                <span class="text-[11px] leading-[17px] font-semibold text-muted tabular-nums"><span data-done>2</span> / 4</span>
+                <span class="relative h-[5px] w-[190px] overflow-hidden rounded-[2.5px] bg-[#ededf0]"><span class="plan-fill absolute inset-y-0 left-0 w-[142px] rounded-[2.5px] bg-ink"></span></span>
+                <span class="text-[11px] leading-[17px] font-semibold text-muted tabular-nums"><span data-done>3</span> / 4</span>
               </div>
             </div>
           )}
@@ -107,7 +107,9 @@ const labels = [
             <div class="relative h-[420px] w-[300px] max-w-full overflow-hidden rounded-[20px]" style="box-shadow: var(--shadow-video)" data-card="1">
               <Image src={video} alt="A product video of the Glow Serum dropper bottle" widths={[300, 600]} sizes="300px" class="size-full object-cover" loading="eager" />
               <video class="step-video absolute inset-0 size-full object-cover" data-src={clip} poster={poster} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
-              <span data-pill class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI, in your voice</span>
+              <span class="pointer-events-none absolute inset-x-0 top-0 h-[120px] bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true"></span>
+              <p data-caption class="video-caption absolute top-[26px] left-1/2 w-[244px] -translate-x-1/2 text-center text-[16px] leading-[21px] font-bold text-white">POV: you found the serum that sold out in 48 hrs</p>
+              <span data-pill class="absolute bottom-[19px] left-1/2 -translate-x-1/2 rounded-full bg-white px-3 py-[7px] text-[13px] leading-[16px] font-semibold whitespace-nowrap text-ink">Made by AI from your hook</span>
             </div>
           )}
 
@@ -219,6 +221,10 @@ const labels = [
     outline-offset: 4px;
   }
   [data-card] { will-change: transform, opacity; }
+  /* TikTok-style on-screen hook: the plan's hook, now on the video */
+  .video-caption {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35);
+  }
   /* Particle flow that carries one step into the next (drawn only while it runs) */
   .flow-fx {
     position: absolute;
@@ -286,6 +292,7 @@ const labels = [
     const fill = hero.querySelector<HTMLElement>(".plan-fill")!;
     const videoEl = hero.querySelector<HTMLVideoElement>(".step-video")!;
     const pill = hero.querySelector<HTMLElement>("[data-pill]")!;
+    const caption = hero.querySelector<HTMLElement>("[data-caption]")!;
     const products = $("[data-product]");
     const toast = hero.querySelector<HTMLElement>("[data-toast]")!;
     const amountEl = hero.querySelector<HTMLElement>("[data-amount]")!;
@@ -332,10 +339,11 @@ const labels = [
       gsap.set(arrows, { autoAlpha: 0, x: -6 });
       gsap.set(mRail, { "--in": 0 });
       gsap.set($(".tick"), { scale: 0.6, opacity: 0 });
-      gsap.set($(".task-text").slice(0, 2), { color: "#0b0b0f" });
+      gsap.set($(".task-text").slice(0, 3), { color: "#0b0b0f" });
       gsap.set(fill, { scaleX: 0, transformOrigin: "0 50%" });
       doneCount.textContent = "0";
       gsap.set(pill, { y: 12, opacity: 0 });
+      gsap.set(caption, { y: 8, opacity: 0, scale: 0.96 });
       gsap.set(products, { y: -8, opacity: 0 });
       gsap.set(toast, { y: 12, opacity: 0 });
       amountEl.textContent = money(0);
@@ -478,15 +486,16 @@ const labels = [
       tl.to(chips(0), { backgroundColor: "#ff5a1f", duration: 0.25 }, 0.9);
       tl.call(() => setActive(0), [], 0.9);
       tl.to(card(0), { opacity: 1, y: 0, duration: 0.5 }, 0.95);
-      doneRows.forEach((row, k) => {
-        const at = 1.5 + k * 0.22;
+      const tickRow = (row: HTMLElement, k: number, at: number) => {
         tl.to(row.querySelector(".tick"), { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.2)" }, at);
         tl.to(row.querySelector(".tick-ring"), { opacity: 0, duration: 0.16 }, at);
         tl.to(row.querySelector(".task-text"), { color: "#5f6068", duration: 0.25 }, at);
         tl.call(() => (doneCount.textContent = String(k + 1)), [], at);
         tl.call(() => (doneCount.textContent = String(k)), [], at - 0.001); // keeps the count right when seeking back
-      });
-      tl.to(fill, { scaleX: 1, duration: 0.5 }, 1.5);
+      };
+      tickRow(doneRows[0], 0, 1.5);
+      tickRow(doneRows[1], 1, 1.72);
+      tl.to(fill, { scaleX: 2 / 3, duration: 0.5 }, 1.5); // 2 of 4 (the bar is drawn at 3 of 4)
       tl.addLabel("s1End", 2.05);
 
       // 2.1–4.0  the hook lights up and flows into step 02: arrow, label, video card lands where the stream ends
@@ -502,6 +511,7 @@ const labels = [
       tl.call(() => setActive(1), [], 2.9);
       tl.fromTo(card(1), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 2.98);
       tl.call(playVideo, [], 3.15);
+      tl.to(caption, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 3.2); // the hook, now on screen
       tl.to(pill, { y: 0, opacity: 1, duration: 0.4 }, 3.4);
       tl.addLabel("s2End", 3.85);
 
@@ -516,6 +526,9 @@ const labels = [
       tl.call(() => setActive(2), [], 4.55);
       tl.fromTo(card(2), { opacity: 0, y: 16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 4.63);
       tl.to(products, { y: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 4.85);
+      // The serum is in the store, so the plan ticks it off: 3 / 4
+      tickRow(doneRows[2], 2, 4.95);
+      tl.to(fill, { scaleX: 1, duration: 0.45 }, 4.95);
       tl.to(toast, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 5.3);
       tl.fromTo(amount, { v: 0 }, { v: 48, duration: 0.7, ease: "power1.out", onUpdate: () => (amountEl.textContent = money(amount.v)) }, 5.3);
       tl.addLabel("s3End", 6.0);
