@@ -1,6 +1,6 @@
 ---
 interface Props {
-  eyebrow: string;
+  eyebrow?: string; // no longer shown: the site drops eyebrows
   title: string;
   muted?: string;
   lead?: string;
@@ -8,11 +8,10 @@ interface Props {
   class?: string;
   leadClass?: string;
 }
-const { eyebrow, title, muted, lead, id, class: cls = "", leadClass = "max-w-[680px]" } = Astro.props;
+const { title, muted, lead, id, class: cls = "", leadClass = "max-w-[680px]" } = Astro.props;
 ---
 <div class={`mx-auto w-fit max-w-full text-center ${cls}`} data-reveal>
-  <p class="eyebrow">{eyebrow}</p>
-  <h2 id={id} class="h2 mt-[18px]">
+  <h2 id={id} class="h2">
     {title}
     {muted && (<><br class="hidden sm:block" /> <span class="text-orange-text-lg">{muted}</span></>)}
   </h2>
