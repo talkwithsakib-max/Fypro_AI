@@ -79,10 +79,9 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
       <span class="port" style="left:calc((100% - 60px) / 3 * 2 + 45px)" data-port="1" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 
       {rows.map((r, i) => (
-        <article class="hcard relative flex w-full max-w-[380px] min-w-0 flex-col overflow-hidden rounded-[28px] p-0 sm:overflow-visible sm:p-3.5" data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
-          <div data-fit>
-            <div class="stage relative h-[330px] w-[350px] overflow-hidden rounded-none sm:rounded-[20px]" data-w="350" style={`--lx:${["36%", "50%", "50%"][i]};--ly:${["46%", "60%", "52%"][i]}`} aria-hidden="true" data-stage={i}>
-              <span class="stage-light"></span>
+        <article class:list={["hcard relative flex w-full max-w-[380px] min-w-0 flex-col rounded-[30px]", i === 1 ? "is-white" : "is-line"]} data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
+          <div data-fit class="flex justify-center">
+            <div class="stage relative h-[330px] w-[350px]" data-w="350" aria-hidden="true" data-stage={i}>
 
               {i === 0 && (
                 <>
@@ -105,7 +104,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
                     <p class="mt-2 text-[11px] leading-[15px] font-medium whitespace-nowrap text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text tabular-nums"><span data-pct>82</span>%</b> of views</p>
                   </div>
                   <!-- What everyone gets, crossed out -->
-                  <span class="ghost absolute top-[22px] left-[226px] rounded-full px-2.5 py-1 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost>“Post daily”<i></i></span>
+                  <span class="ghost absolute -top-[14px] left-[226px] rounded-full px-2.5 py-1 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost>“Post daily”<i></i></span>
                   <!-- Satellites: one insight per top post -->
                   {insights.map((n, k) => (
                     <div class="insight lift absolute left-[226px] flex h-[56px] w-[112px] flex-col justify-center rounded-[14px] bg-white px-3" style={`top:${68 + k * 66}px`} data-insight={n.id}>
@@ -120,12 +119,12 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
               {i === 1 && (
                 <>
                   <!-- Satellites: her Creator DNA, one trait per script block -->
-                  <p class="absolute top-[18px] left-3.5 text-[11px] leading-[14px] font-semibold text-white/80">Your Creator DNA · from 148 posts</p>
-                  <div class="absolute top-[38px] left-3.5 flex gap-2">
+                  <div class="absolute -top-[14px] left-3.5 flex gap-2">
                     {traits.map((t) => (
-                      <span class="trait lift relative inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-2.5 text-[12px] leading-[16px] font-semibold whitespace-nowrap text-ink" data-trait={t.id}><span class="size-1.5 rounded-full bg-orange"></span>{t.v}<span class="tnode"></span></span>
+                      <span class="trait relative inline-flex h-7 items-center gap-1.5 rounded-full bg-[#fff1ea] px-2.5 text-[12px] leading-[16px] font-semibold whitespace-nowrap text-ink" data-trait={t.id}><span class="size-1.5 rounded-full bg-orange"></span>{t.v}<span class="tnode"></span></span>
                     ))}
                   </div>
+                  <p class="absolute top-[28px] left-3.5 text-[12px] leading-[16px] font-semibold text-[#8a6a5c]">Your Creator DNA · from 148 posts</p>
                   <!-- Hero: the script, rewritten block by block -->
                   <div class="script dark absolute top-[84px] left-3.5 w-[324px] rounded-[16px] p-3.5 text-white">
                     <p class="flex items-center gap-1.5 text-[11px] leading-[15px] font-semibold text-white/70"><img src={sparkle.src} alt="" class="size-3" />New script · <span data-voice>in Maya’s voice</span></p>
@@ -151,7 +150,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
               {i === 2 && (
                 <>
                   <!-- Input: her niche -->
-                  <span class="lift absolute top-4 left-3.5 inline-flex h-7 items-center gap-1.5 rounded-full bg-white pr-3 pl-2.5 text-[12px] leading-[16px] whitespace-nowrap" data-niche><span class="size-1.5 rounded-full bg-orange"></span><span class="font-medium text-muted">Your niche</span><b class="font-semibold text-ink">Skincare</b><span class="tnode right"></span></span>
+                  <span class="lift absolute -top-[14px] left-3.5 inline-flex h-7 items-center gap-1.5 rounded-full bg-white pr-3 pl-2.5 text-[12px] leading-[16px] whitespace-nowrap" data-niche><span class="size-1.5 rounded-full bg-orange"></span><span class="font-medium text-muted">Your niche</span><b class="font-semibold text-ink">Skincare</b><span class="tnode right"></span></span>
                   <!-- Hero: the store fills itself -->
                   <div class="lift absolute top-[56px] left-3.5 w-[324px] rounded-[16px] bg-white p-3">
                     <div class="flex items-center gap-1"><span class="size-1.5 rounded-full bg-[#ff5f57]"></span><span class="size-1.5 rounded-full bg-[#febc2e]"></span><span class="size-1.5 rounded-full bg-[#28c840]"></span><span class="ml-1.5 rounded-full bg-[#f4f4f7] px-2 text-[11px] leading-[16px] font-medium text-muted">maya.store</span></div>
@@ -185,13 +184,13 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
             </div>
           </div>
 
-          <div class="flex flex-1 flex-col gap-3 px-5 pt-6 pb-6 sm:px-2 sm:pb-3">
+          <div class="flex flex-1 flex-col gap-3 px-7 pt-1 pb-8">
             <h3 class="q">{r.q}</h3>
-            <p class="text-[15px] leading-[1.55] text-white/90">{r.a}</p>
+            <p class="ans text-[16px] leading-[1.55]">{r.a}</p>
             <ul class="mt-1 flex flex-col gap-2.5">
               {r.points.map((p) => (
-                <li class="flex items-center gap-2.5 text-[14px] leading-[18px] font-medium text-white">
-                  <span class="grid size-4 shrink-0 place-items-center rounded-full bg-white text-ink" set:html={check}></span>{p}
+                <li class="pt flex items-center gap-2.5 text-[14px] leading-[18px] font-medium">
+                  <span class="ck grid size-4 shrink-0 place-items-center rounded-full" set:html={check}></span>{p}
                 </li>
               ))}
             </ul>
@@ -216,11 +215,10 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   }
   .q {
     font-family: var(--font-display);
-    font-size: 24px;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: #fff;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   @media (min-width: 640px) {
@@ -241,15 +239,17 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   }
 
   /* ---------- The pipeline ---------- */
-  /* Glass card on the band (Swap's translucent card): a faint lift, a hairline, a lit top edge */
-  .hcard {
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 70px -30px rgba(0, 0, 0, 0.8);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
+  /* Swap's two card types, flat (no shadow, no blur): an outlined card in a muted tint of the band, and one solid
+     white card in the middle for contrast. Type takes shades of our orange, not black and white. */
+  .hcard { z-index: 1; }
+  .hcard.is-line { border: 2px solid #c06642; }
+  .hcard.is-white { background: #fff; }
+  .is-line .q, .is-line .pt { color: #fff; }
+  .is-line .ans { color: #ffd6c2; }
+  .is-line .ck { background: #fff; color: #3a1204; }
+  .is-white .q, .is-white .pt { color: #3a1204; }
+  .is-white .ans { color: #6e5a52; }
+  .is-white .ck { background: #3a1204; color: #fff; }
   /* Hand-off node in each gap, level with the middle of the stages */
   .port { display: none; }
   @media (min-width: 1280px) {
@@ -257,7 +257,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
       display: grid;
       place-items: center;
       position: absolute;
-      top: 180px; /* border 1 + card padding 14 + half the 330 stage */
+      top: 167px; /* card border 2 + half the 330 stage */
       width: 26px;
       height: 26px;
       margin: -13px 0 0 -13px;
@@ -294,26 +294,13 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
     }
   }
 
-  /* ---------- Stage: rust floor, warm spotlight behind the hero object ---------- */
-  .stage {
-    background:
-      radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(70, 14, 0, 0.32) 100%),
-      linear-gradient(160deg, rgba(110, 28, 4, 0.34), rgba(70, 14, 0, 0.18));
-    transition: opacity 0.6s ease, filter 0.6s ease;
-  }
-  .stage-light {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(55% 60% at var(--lx, 50%) var(--ly, 50%), rgba(255, 220, 160, 0.85), rgba(255, 170, 80, 0.28) 50%, transparent 76%);
-    -webkit-mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
-    mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
-  }
+  /* ---------- Stage: the card's open top area; the UI floats on it ---------- */
+  .stage { transition: opacity 0.6s ease, filter 0.6s ease; }
   /* A stage waits, dim, until the step before it hands over */
   .stage.is-off { opacity: 0.5; filter: saturate(0.5); }
 
   /* 01 */
-  .posts-card { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 20px 50px -18px rgba(90, 20, 0, 0.55), 0 0 60px -10px rgba(255, 190, 110, 0.7); }
+  .posts-card { box-shadow: 0 14px 30px -14px rgba(20, 4, 0, 0.55); }
   .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); }
   .post.is-top { box-shadow: 0 0 0 2px #ff5a1f, 0 5px 14px -4px rgba(255, 90, 31, 0.55); }
   .thumb-scrim { position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; }
@@ -367,7 +354,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   /* 02 */
   .tnode { left: 50%; bottom: -4px; margin-left: -4px; }
   .tnode.right { left: auto; right: -4px; bottom: auto; top: 50%; margin: -4px 0 0; }
-  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 20px 50px -18px rgba(40, 8, 0, 0.7), 0 0 60px -12px rgba(255, 190, 110, 0.55); }
+  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 14px 30px -14px rgba(40, 8, 0, 0.45); }
   .generic { opacity: 0; }
   .generic i { left: 0; right: 0; background: rgba(255, 255, 255, 0.7); transform: scaleX(0); }
 
