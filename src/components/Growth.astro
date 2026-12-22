@@ -80,8 +80,8 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
 
       {rows.map((r, i) => (
         <article class="hcard relative flex w-full max-w-[380px] min-w-0 flex-col overflow-hidden rounded-[28px] p-0 sm:overflow-visible sm:p-3.5" data-hcard={i} data-reveal style={`--d:${i * 120}ms`}>
-          <div data-fit>
-            <div class="stage relative h-[330px] w-[350px] overflow-hidden rounded-none sm:rounded-[20px]" data-w="350" style={`--lx:${["36%", "50%", "50%"][i]};--ly:${["46%", "60%", "52%"][i]}`} aria-hidden="true" data-stage={i}>
+          <div class="stage-wrap" data-fit>
+            <div class="stage relative mx-auto h-[330px] w-[350px] overflow-hidden rounded-none sm:rounded-[20px]" data-w="350" style={`--lx:${["36%", "50%", "50%"][i]};--ly:${["46%", "60%", "52%"][i]}`} aria-hidden="true" data-stage={i}>
               <span class="stage-light"></span>
 
               {i === 0 && (
@@ -105,7 +105,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
                     <p class="mt-2 text-[11px] leading-[15px] font-medium whitespace-nowrap text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text tabular-nums"><span data-pct>82</span>%</b> of views</p>
                   </div>
                   <!-- What everyone gets, crossed out -->
-                  <span class="ghost absolute top-[22px] left-[226px] rounded-full px-2.5 py-1 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost>“Post daily”<i></i></span>
+                  <span class="ghost absolute top-[22px] left-[226px] rounded-full px-2.5 py-1 text-[12px] leading-[16px] font-medium whitespace-nowrap" data-ghost>“Post daily”<i></i></span>
                   <!-- Satellites: one insight per top post -->
                   {insights.map((n, k) => (
                     <div class="insight lift absolute left-[226px] flex h-[56px] w-[112px] flex-col justify-center rounded-[14px] bg-white px-3" style={`top:${68 + k * 66}px`} data-insight={n.id}>
@@ -120,7 +120,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
               {i === 1 && (
                 <>
                   <!-- Satellites: her Creator DNA, one trait per script block -->
-                  <p class="absolute top-[18px] left-3.5 text-[11px] leading-[14px] font-semibold text-white/80">Your Creator DNA · from 148 posts</p>
+                  <p class="absolute top-[18px] left-3.5 text-[11px] leading-[14px] font-semibold text-[#6e5a52]">Your Creator DNA · from 148 posts</p>
                   <div class="absolute top-[38px] left-3.5 flex gap-2">
                     {traits.map((t) => (
                       <span class="trait lift relative inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-2.5 text-[12px] leading-[16px] font-semibold whitespace-nowrap text-ink" data-trait={t.id}><span class="size-1.5 rounded-full bg-orange"></span>{t.v}<span class="tnode"></span></span>
@@ -289,27 +289,26 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
     }
   }
 
-  /* ---------- Stage: rust floor, warm spotlight behind the hero object ---------- */
+  /* ---------- Stage: a warm neutral (the same stone as the Features cards) with a soft white light behind the UI ---------- */
   .stage {
-    /* solid now (it sits on a white card): the same rust it had over the band, darker at the top, warmer at the foot */
-    background:
-      radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(40, 8, 0, 0.3) 100%),
-      linear-gradient(180deg, #642410 0%, #7b2a0b 100%);
+    background: linear-gradient(160deg, #f8f5f1, #efe9e2);
     transition: opacity 0.6s ease, filter 0.6s ease;
+  }
+  /* Phones: the frame runs to the card's edges, so the wrapper carries the colour (the 350px stage is a little narrower) */
+  @media (max-width: 639px) {
+    .stage-wrap { background: linear-gradient(160deg, #f8f5f1, #efe9e2); }
+    .stage { background: none; }
   }
   .stage-light {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(55% 60% at var(--lx, 50%) var(--ly, 50%), rgba(255, 220, 160, 0.85), rgba(255, 170, 80, 0.28) 50%, transparent 76%);
-    -webkit-mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
-    mask-image: radial-gradient(90% 95% at 50% 50%, #000 40%, transparent 88%);
+    background: radial-gradient(55% 60% at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, 0.9), transparent 76%);
   }
+  .stage .lift, .stage .posts-card { box-shadow: 0 0 0 1px rgba(58, 18, 4, 0.06), 0 10px 24px -12px rgba(58, 18, 4, 0.22); }
   /* A stage waits, dim, until the step before it hands over */
   .stage.is-off { opacity: 0.5; filter: saturate(0.5); }
 
   /* 01 */
-  .posts-card { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 20px 50px -18px rgba(90, 20, 0, 0.55), 0 0 60px -10px rgba(255, 190, 110, 0.7); }
   .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); }
   .post.is-top { box-shadow: 0 0 0 2px #ff5a1f, 0 5px 14px -4px rgba(255, 90, 31, 0.55); }
   .thumb-scrim { position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; }
@@ -327,14 +326,14 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
     pointer-events: none;
   }
   .scan i { position: absolute; left: 5px; right: 5px; bottom: 2px; height: 40px; background: linear-gradient(to top, rgba(255, 140, 50, 0.3), transparent); }
-  .ghost { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); opacity: 0.6; }
+  .ghost { background: #fff; border: 1px solid rgba(58, 18, 4, 0.12); color: #6e5a52; }
   .ghost i, .generic i {
     position: absolute;
     left: 8px;
     right: 8px;
     top: 50%;
     height: 1.5px;
-    background: #fff;
+    background: #6e5a52;
     transform-origin: 0 50%;
   }
   .node, .tnode {
@@ -363,7 +362,7 @@ const check = `<svg class="size-[10px]" viewBox="0 0 12 12" fill="none" aria-hid
   /* 02 */
   .tnode { left: 50%; bottom: -4px; margin-left: -4px; }
   .tnode.right { left: auto; right: -4px; bottom: auto; top: 50%; margin: -4px 0 0; }
-  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 20px 50px -18px rgba(40, 8, 0, 0.7), 0 0 60px -12px rgba(255, 190, 110, 0.55); }
+  .script { box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px -14px rgba(58, 18, 4, 0.45); }
   .generic { opacity: 0; }
   .generic i { left: 0; right: 0; background: rgba(255, 255, 255, 0.7); transform: scaleX(0); }
 
