@@ -4,8 +4,10 @@ import wordmarkMask from "../assets/figma/footer/wordmark-mask.svg";
 
 const cols = [
   { title: "Features", links: ["Growth Plan", "Ideation", "Script", "AI Product Video", "UGC Video", "Creator Store"] },
-  { title: "Resources", links: ["Pricing", "Blog", "Help center", "About", "Fypro vs ChatGPT"] },
+  { title: "Resources", links: ["Pricing", "Blog", "Help center", "About", "Fypro vs ChatGPT", "Download App"] },
   { title: "Legal", links: ["Terms of Service", "Privacy Policy", "Privacy Choices"] },
+  // No community URLs exist in the codebase yet: these link to "#" until they do
+  { title: "Community", links: ["Discord", "YouTube", "LinkedIn", "Facebook"] },
 ];
 ---
 
@@ -16,7 +18,8 @@ const cols = [
       <div class="max-w-[340px]">
         <Logo dark class="h-[36px] w-auto" />
         <p class="mt-6 text-[15px] leading-[1.55] text-white/60">The AI growth engine for creators. A personalized plan and end-to-end execution, from audience to monetization.</p>
-        <div class="mt-7 flex gap-2.5">
+        <a href="mailto:support@fypro.ai" class="mt-3.5 inline-block text-[15px] leading-[1.55] text-white/85 transition-colors hover:text-white">support@fypro.ai</a>
+        <div class="mt-[22px] flex gap-2.5">
           <a href="#" aria-label="Fypro on TikTok" class="grid size-10 place-items-center rounded-full bg-white/[0.07] ring-1 ring-white/10 transition hover:bg-white/15">
             <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>
           </a>
@@ -29,7 +32,7 @@ const cols = [
         </div>
       </div>
 
-      <nav class="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-20" aria-label="Footer">
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-4 sm:gap-x-12 lg:gap-x-14" aria-label="Footer">
         {cols.map((c) => (
           <div>
             <p class="font-mono text-[11.5px] text-white/50">{c.title}</p>

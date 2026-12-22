@@ -90,22 +90,25 @@ const week = [
         <div data-fit>
           <div class="relative h-[320px] w-[400px]" data-w="400">
             <span class="bd-stone absolute top-2.5 left-2.5 h-[296px] w-[380px] rounded-[18px]" aria-hidden="true"></span>
-            <!-- Deck shuffle (same motion as How it works · card 02): right → front, front → left, left round the back -->
-            <div class="absolute inset-0 z-0" data-fdeck>
-              {[{ img: lashes, v: "2.4M" }, { img: headphones, v: "1.8M" }, { img: park, v: "3.1M" }].map((d, i) => (
-                <div class="fdeck-card video absolute overflow-hidden rounded-[14px]" data-pos={["c", "r", "l"][i]} style="left:130px;top:30px;width:140px;height:250px">
-                  <Image src={d.img} alt="" width={280} class="size-full object-cover" />
-                  <span class="views absolute top-3 left-2.5 flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-[11px] leading-normal font-bold text-white shadow-[inset_0_1px_0_#ffffff29,0_4px_10px_-2px_#12142440]"><img src={play.src} alt="" class="size-[11px]" />{d.v}</span>
+            <!-- Three clips: the centre one in front, the side ones turned towards it (Figma "Clips") -->
+            <div class="clips absolute inset-0" aria-hidden="true">
+              {[{ img: park, side: "l", x: 51, y: 67, w: 120, h: 176 }, { img: headphones, side: "r", x: 229, y: 67, w: 120, h: 176 }, { img: lashes, side: "c", x: 125, y: 44, w: 150, h: 222 }].map((c) => (
+                <div class="clip-3d absolute overflow-hidden rounded-[16px]" data-side={c.side} style={`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`}>
+                  <Image src={c.img} alt="" width={c.w * 2} class="size-full object-cover" />
+                  {c.side === "c" && (
+                    <span class="views absolute top-[30px] left-2.5 flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-[11px] leading-normal font-bold text-white shadow-[inset_0_1px_0_#ffffff29,0_4px_10px_-2px_#12142440]"><img src={play.src} alt="" class="size-[11px]" />2.4M</span>
+                  )}
                 </div>
               ))}
             </div>
-            <span class="chip-xs absolute top-[258px] left-[121.5px] flex items-center gap-1.5 rounded-full bg-white px-3 py-[7px]"><img src={fire.src} alt="" class="size-[13px]" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-ink">Trending in Skincare</span></span>
+            <span class="chip-xs absolute top-[28px] left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-[7px]"><img src={fire.src} alt="" class="size-[13px]" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-ink">Paste a link → hook, pacing, drop-off</span></span>
+            <span class="chip-xs absolute top-[276px] left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white px-3 py-[7px]"><img src={fire.src} alt="" class="size-[13px]" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-ink">Trending in Skincare</span></span>
           </div>
         </div>
         <div class="feat-text" style="--tt:326px">
           <span class="tag-dark">Ideas</span>
           <h3>Personalized viral inspiration</h3>
-          <p class="body max-w-[336px]">Trending videos, popular content and proven hooks, filtered for your niche.</p>
+          <p class="body max-w-[336px]">Proven hooks for your niche. Paste any TikTok link to see why it worked.</p>
         </div>
       </article>
     </div>
@@ -116,6 +119,7 @@ const week = [
         <div data-fit>
           <div class="relative h-[320px] w-[387px]" data-w="387">
             <span class="bd-peach absolute top-2.5 left-2.5 h-[296px] w-[367px] rounded-[18px]" aria-hidden="true"></span>
+            <span class="chip-xs absolute top-5 left-5 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-[7px]"><img src={fire.src} alt="" class="size-[13px]" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-ink">Product link → video</span></span>
             <!-- Preview switches with the active scenario chip: same Glow Serum, different video format -->
             <div class="float absolute top-[34px] left-[133.5px] h-[150px] w-[120px] overflow-hidden rounded-[20px] bg-[#fbefb6]" data-scn-preview>
               <!-- each format gets its own visual language, same Glow Serum -->
@@ -161,7 +165,7 @@ const week = [
         <div class="feat-text" style="--tt:326px">
           <span class="tag-dark">Video</span>
           <h3>Shoppable videos, any scenario</h3>
-          <p class="body max-w-[323px]">UGC, showcases, problem-solution, POV, ASMR and proof videos for every product.</p>
+          <p class="body max-w-[323px]">Paste a product link and get a video that sells it: UGC, showcase, POV, ASMR or proof.</p>
         </div>
       </article>
 
@@ -236,6 +240,7 @@ const week = [
         <div data-fit>
           <div class="relative h-[340px] w-[780px]" data-w="780">
             <span class="bd-stone absolute top-2.5 left-2.5 h-[319px] w-[760px] rounded-[18px]" aria-hidden="true"></span>
+            <span class="chip-xs absolute top-3.5 right-10 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-[7px]"><img src={fire.src} alt="" class="size-[13px]" /><span class="text-[12px] leading-normal font-semibold whitespace-nowrap text-ink">Caption + #skincaretok #glowup</span></span>
             <!-- The clip being reviewed -->
             <div class="video absolute top-[34px] left-10 h-[272px] w-[153px] overflow-hidden rounded-[18px]">
               <Image src={optVideo} alt="" width={320} class="size-full object-cover" />
@@ -273,7 +278,7 @@ const week = [
         <div class="feat-text" style="--tt:349px">
           <span class="tag-dark">Optimize</span>
           <h3>AI video optimization</h3>
-          <p class="body max-w-[716px]">Spot issues before you publish, then use real performance data to keep improving every video.</p>
+          <p class="body max-w-[716px] xl:max-w-none xl:whitespace-nowrap">Upload a finished video to see where viewers drop off, and get a caption and hashtags before you post.</p>
         </div>
       </article>
 
@@ -374,13 +379,18 @@ const week = [
     color: #fff;
   }
   /* ---- Ideas deck / Video chips / Remix scan (animate only while the section is visible: .f-live) ---- */
-  .fdeck-card { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s, filter 0.9s; }
-  .fdeck-card[data-pos="c"] { transform: none; z-index: 3; }
-  .fdeck-card[data-pos="l"] { transform: translate(-111.3px, 9.7px) rotate(6deg) scale(0.857); z-index: 1; }
-  .fdeck-card[data-pos="r"] { transform: translate(110.65px, -2.8px) rotate(-6deg) scale(0.857); z-index: 2; }
-  .fdeck-card .views { transition: opacity 0.4s; }
-  .fdeck-card:not([data-pos="c"]) .views { opacity: 0; }
-  .fdeck-card.is-wrapping { opacity: 0.4; filter: blur(2px); z-index: 0; }
+  /* Inspiration clips: side clips turned towards the centre one */
+  .clips { perspective: 900px; transform-style: preserve-3d; }
+  .clip-3d {
+    border: 2px solid #ffffffe6;
+    box-shadow: 0 12px 28px -6px rgba(26, 10, 5, 0.22);
+  }
+  .clip-3d[data-side="l"] { transform: translateZ(-30px) rotateY(24deg); }
+  .clip-3d[data-side="r"] { transform: translateZ(-30px) rotateY(-24deg); }
+  .clip-3d[data-side="c"] { transform: translateZ(20px); z-index: 2; }
+  @media (max-width: 767px) {
+    .clip-3d[data-side] { transform: none; }
+  }
   .scn {
     background: #fff;
     color: var(--color-ink);
@@ -431,7 +441,7 @@ const week = [
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.f-live) .f-scan, :global(.f-live) .f-shimmer::after, :global(.f-live) .f-pulse { animation: none; }
-    .fdeck-card, .scn { transition: none; }
+    .scn { transition: none; }
   }
   .wave {
     animation: wave 1.1s ease-in-out infinite;
@@ -489,18 +499,9 @@ const week = [
   const feat = document.getElementById("features");
   if (feat) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const deck = [...feat.querySelectorAll<HTMLElement>("[data-fdeck] .fdeck-card")];
     const chips = [...feat.querySelectorAll<HTMLElement>("[data-chips] .scn")];
     let k = chips.findIndex((c) => c.classList.contains("on"));
-    let t1: number | undefined, t2: number | undefined;
-    const shuffle = () => {
-      deck.forEach((c) => {
-        const p = c.dataset.pos;
-        c.classList.toggle("is-wrapping", p === "l");
-        c.dataset.pos = p === "r" ? "c" : p === "c" ? "l" : "r";
-      });
-      setTimeout(() => deck.forEach((c) => c.classList.remove("is-wrapping")), 900);
-    };
+    let t2: number | undefined;
     const views = [...feat.querySelectorAll<HTMLElement>("[data-scn-preview] .scn-view")];
     // Keep the active chip on screen: the first chips light up in place, then the row slides left
     // as the active one reaches the edge, and slides back to the start when it loops.
@@ -528,9 +529,8 @@ const week = [
     };
     new IntersectionObserver(([e]) => {
       feat.classList.toggle("f-live", e.isIntersecting && !reduce);
-      clearInterval(t1); clearInterval(t2);
+      clearInterval(t2);
       if (e.isIntersecting && !reduce) {
-        t1 = window.setInterval(shuffle, 2800);
         t2 = window.setInterval(nextChip, 2200);
       }
     }, { threshold: 0.1 }).observe(feat);

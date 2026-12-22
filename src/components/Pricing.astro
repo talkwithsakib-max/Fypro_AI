@@ -2,21 +2,22 @@
 import SectionHeading from "./ui/SectionHeading.astro";
 import Arrow from "./ui/Arrow.astro";
 
+const note480 = "Calculated for 480p, 5-second videos.";
 const plans = [
   {
-    name: "Free", tagline: "Start with your audience", price: "$0", credits: "50 credits", cta: "Start for free",
+    name: "Free", tagline: "Start with your audience", price: "$0", credits: "50 credits to start", note: "Earn more free credits.", cta: "Start for free",
     lead: "Key features", best: "testing your niche before you commit.",
-    features: ["8 viral ideas for your niche", "Watermarked AI videos", "Starter creator site", "Up to 10 dropshipping products", "1 GB storage"],
+    features: ["First video trial 67% OFF", "8 viral ideas for your niche", "Watermarked AI videos", "Starter creator site", "1 GB storage"],
   },
   {
-    name: "Pro", tagline: "Turn content into income", price: "$29", credits: "600 credits · ≈66 videos", cta: "Subscribe to Pro", featured: true,
+    name: "Pro", tagline: "Turn content into income", price: "$29", credits: "600 credits · ≈66 Seedance 2.0 videos", note: note480, cta: "Subscribe to Pro", featured: true,
     lead: "Everything in Free, plus", best: "creators posting every day.",
-    features: ["Advanced TikTok account analysis", "Unlimited viral ideas, breakdowns & scripts", "Seedance 2.0 video generation", "Watermark-free AI videos", "Unlimited dropshipping products", "Accept payments on your creator site", "Card rates from 2.8% + $0.30", "Auto-scheduling to TikTok & Instagram", "300 GB storage"],
+    features: ["First video each day 20% OFF", "Unlimited viral ideas & scripts for your niche", "Deep TikTok analysis (account & target posts)", "1-Click AI video remake engine", "Commercial-grade AI product videos", "Watermark-free AI videos", "Auto-scheduling for TikTok & Instagram", "Shoppable creator site", "Drop Pay card rates from 2.8% + $0.30", "300 GB storage"],
   },
   {
-    name: "Max", tagline: "For high-volume creators", price: "$200", credits: "7,000 credits · ≈720 videos", cta: "Subscribe to Max",
+    name: "Max", tagline: "For high-volume creators", price: "$200", credits: "7,000 credits · ≈720 Seedance 2.0 videos", note: note480, cta: "Subscribe to Max",
     lead: "Everything in Pro, plus", best: "posting several videos a day.",
-    features: ["More credits for high-volume creation", "Access to advanced AI models", "Card rates from 2.6% + $0.30", "2 TB storage"],
+    features: ["First video each day 67% OFF", "Massive credits for high-volume video creation", "Priority fast-track video rendering", "Access to advanced AI models", "Drop Pay card rates from 2.6% + $0.30", "2 TB storage"],
   },
 ];
 ---
@@ -34,7 +35,7 @@ const plans = [
     <div class="mx-auto mt-14 grid max-w-[440px] gap-5 md:max-w-none md:grid-cols-3">
       {plans.map((p, i) => (
         <article
-          class:list={["plan relative flex flex-col gap-6 rounded-[28px] p-8 lg:h-[777px]", p.featured ? "pro text-white" : "plan-light bg-white"]}
+          class:list={["plan relative flex flex-col gap-6 rounded-[28px] p-8 lg:h-[850px]", p.featured ? "pro text-white" : "plan-light bg-white"]}
           style={`--d:${i * 100}ms`}
           data-reveal
         >
@@ -53,7 +54,11 @@ const plans = [
             <span class:list={["text-[15px] leading-[23px]", p.featured ? "text-white/60" : "text-muted"]}>/ month</span>
           </p>
 
-          <p class="flex h-[29px] items-center text-[14px] leading-[21px] font-semibold">{p.credits}</p>
+          <!-- Credits + note (6px apart); every card has both, so the buttons line up -->
+          <div class="flex flex-col gap-1.5">
+            <p class="flex h-[29px] items-center text-[14px] leading-[21px] font-semibold">{p.credits}</p>
+            <p class:list={["text-[12px] leading-[17px]", p.featured ? "text-white/60" : "text-muted"]}>{p.note}</p>
+          </div>
 
           {p.featured ? (
             <a href="#cta" class="btn-primary h-12 w-full justify-between !py-1.5">{p.cta}<span class="btn-chip"><Arrow /></span></a>

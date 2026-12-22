@@ -1,0 +1,52 @@
+---
+// Figma "Fypro — Free tools" (2498:8743): three free tools, styled like the Free / Max pricing cards.
+// No free-tool pages exist in the site yet, so each card links to "#" for now.
+const tools = [
+  { glyph: "#", title: "Hashtag Generator", body: "Hashtags matched to your niche and your video.", href: "#" },
+  { glyph: "Aa", title: "Caption & Hashtag Generator", body: "A caption and hashtags written for your video.", href: "#" },
+  { glyph: "▶", title: "Video Optimizer", body: "See where viewers drop off before you post.", href: "#" },
+];
+---
+
+<section id="free-tools" class="bg-white pb-24 sm:pb-[120px]" aria-labelledby="free-tools-title">
+  <div class="container-x">
+    <div class="text-center" data-reveal>
+      <p class="eyebrow">Free tools</p>
+      <h2 id="free-tools-title" class="h2 mt-3.5 text-ink">Free tools for<br /> <span class="text-orange-text-lg">your next post.</span></h2>
+    </div>
+
+    <ul class="mx-auto mt-12 grid max-w-[440px] gap-5 md:max-w-[1201px] md:grid-cols-3">
+      {tools.map((t, i) => (
+        <li data-reveal style={`--d:${i * 100}ms`}>
+          <a href={t.href} class="tool-card group flex h-full flex-col gap-4 rounded-[24px] bg-white p-7 lg:h-[268px]">
+            <span class="grid size-10 place-items-center rounded-[12px] bg-[#fff1ea] font-display text-[16px] leading-[26px] font-semibold tracking-[-0.4px] text-orange-text-lg" aria-hidden="true">{t.glyph}</span>
+            <h3 class="font-display text-[20px] leading-[26px] font-semibold tracking-[-0.4px] text-ink">{t.title}</h3>
+            <p class="text-[15px] leading-[24px] text-muted">{t.body}</p>
+            <span class="mt-auto font-display text-[15px] leading-[26px] font-semibold tracking-[-0.4px] text-orange-text">Try it free <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Same surface as the Free / Max pricing cards */
+  .tool-card {
+    border: 1px solid rgba(11, 11, 15, 0.08);
+    box-shadow: 0 16px 40px #0a0a0f0d, 0 1px 2px #0a0a0f0a;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px #0a0a0f14, 0 1px 2px #0a0a0f0a;
+  }
+  .tool-card:focus-visible {
+    outline: 2px solid var(--color-orange-text);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-card,
+    .tool-card span { transition: none; }
+  }
+</style>
