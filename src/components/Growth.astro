@@ -1,10 +1,14 @@
 ---
 import { Image } from "astro:assets";
-import maya from "../assets/img/poster-p-serum.jpg";
 import dnaAvatar from "../assets/figma/feat/dna-avatar.png";
-import aiIcon from "../assets/figma/how/ai.svg";
 import sparkle from "../assets/figma/how/sparkle-pink.svg";
 import users from "../assets/figma/how/users.svg";
+import pPark from "../assets/img/creator-park.png";
+import pPov from "../assets/img/creator-pov.png";
+import pHeadphones from "../assets/img/creator-headphones.png";
+import pSerum from "../assets/img/creator-serum.png";
+import pLashes from "../assets/img/creator-lashes.png";
+import pRoller from "../assets/img/creator-roller.png";
 
 // "How it works (objections)" (Figma 2434:22698): the three questions creators ask before they drop their handle,
 // answered in zig-zag rows (text 470 · gap 72 · visual 640). @glow.with.maya / maya.store is a fictional creator.
@@ -25,10 +29,19 @@ const rows = [
     points: ["Products matched to your niche", "Partners handle shipping", "Export your customer list anytime"],
   },
 ];
-const stats = [
-  { k: "Best seller", v: "Glow Serum", w: 160 },
-  { k: "Hook score", v: "92", w: 123 },
-  { k: "Peak time", v: "7 PM", w: 123 },
+// Row 01: Maya's last posts. The three top posts each feed one insight (top = which stat it lights up).
+const posts = [
+  { img: pPark, v: "18K" },
+  { img: pPov, v: "2.4M", top: "hook" },
+  { img: pHeadphones, v: "31K" },
+  { img: pSerum, v: "880K", top: "seller" },
+  { img: pLashes, v: "1.1M", top: "peak", time: "7:04 PM" },
+  { img: pRoller, v: "9K" },
+];
+const insights = [
+  { id: "seller", k: "Best seller", v: "Glow Serum" },
+  { id: "hook", k: "Hook score", v: "92", tag: "POV" },
+  { id: "peak", k: "Peak time", v: "7 PM" },
 ];
 const traits = [
   { k: "Tone", v: "Warm & funny", w: 189 },
@@ -63,24 +76,37 @@ const traits = [
         <div class="w-full max-w-[640px] shrink-0" data-fit data-reveal style="--d:120ms">
           <div class="visual glass relative h-[400px] w-[640px] overflow-hidden rounded-[28px]" data-w="640" aria-hidden="true">
             {i === 0 && (
-              <div class="lift absolute top-[75px] left-[82px] h-[251px] w-[475px] rounded-[27px] bg-white">
-                <div class="absolute top-6 left-6 flex h-[59px] w-[427px] items-center">
-                  <Image src={maya} alt="" width={120} class="size-[59px] rounded-full object-cover" />
-                  <div class="ml-[17px] whitespace-nowrap">
-                    <p class="text-[19px] leading-[28px] font-semibold text-ink">@glow.with.maya</p>
-                    <p class="text-[16px] leading-[23px] font-medium text-muted">Skincare · 48.2K followers</p>
+              <div class="plan-stage absolute inset-0" data-plan>
+                <span class="stage-light" aria-hidden="true"></span>
+                <!-- Hero object: her own posts, scanned -->
+                <div class="lift absolute top-[38px] left-[30px] w-[300px] rounded-[22px] bg-white p-4">
+                  <div class="flex h-[18px] items-center justify-between whitespace-nowrap">
+                    <p class="text-[13px] leading-[18px] font-bold text-ink">@glow.with.maya <span class="font-medium text-muted">· last 30 posts</span></p>
+                    <span class="status rounded-full bg-[#fff1ea] px-2 py-[2px] text-[11px] leading-[14px] font-semibold text-orange-text" data-status>Analyzed</span>
                   </div>
-                  <span class="ml-auto grid h-[33px] place-items-center rounded-[16.5px] bg-[#f4f4f7] px-3.5 text-[15px] leading-[22px] font-semibold text-ink">Analyzed</span>
+                  <div class="relative mt-3 grid grid-cols-3 gap-2" data-grid>
+                    {posts.map((p) => (
+                      <div class:list={["post relative h-[112px] overflow-hidden rounded-[10px]", p.top && "is-top"]} data-post={p.top}>
+                        <Image src={p.img} alt="" width={168} class="size-full object-cover" />
+                        {p.time && <span class="absolute top-1.5 left-1.5 rounded-full bg-black/55 px-1.5 py-px text-[11px] leading-[14px] font-semibold text-white">{p.time}</span>}
+                        <span class="views absolute bottom-1.5 left-1.5 text-[11px] leading-[14px] font-bold text-white">▶ {p.v}</span>
+                      </div>
+                    ))}
+                    <span class="scan" data-scan aria-hidden="true"></span>
+                  </div>
+                  <p class="mt-3 text-[12px] leading-[16px] font-medium text-muted" data-foot>3 posts drive <b class="font-semibold text-orange-text">82%</b> of your views</p>
                 </div>
-                <div class="absolute top-[105px] left-6 flex gap-[10.5px]">
-                  {stats.map((s) => (
-                    <div class="h-[79px] rounded-[16.2px] bg-[#f4f4f7] px-4 pt-[13px] whitespace-nowrap" style={`width:${s.w}px`}>
-                      <p class="text-[15px] leading-[22px] font-medium text-muted">{s.k}</p>
-                      <p class="mt-[3px] text-[18px] leading-[27px] font-semibold text-ink">{s.v}</p>
-                    </div>
-                  ))}
-                </div>
-                <p class="absolute top-[204px] left-6 flex items-center gap-[10.8px] text-[16px] leading-[23px] whitespace-nowrap text-ink"><img src={aiIcon.src} alt="" class="size-[19px]" /><span>POV hooks get <b class="font-semibold">2.3×</b> your average views</span></p>
+                <!-- What everyone gets, crossed out once her own data is in -->
+                <span class="ghost absolute top-[42px] left-[372px] rounded-full px-3 py-1.5 text-[12px] leading-[16px] font-medium whitespace-nowrap text-white" data-ghost>Generic tip: “Post daily”<i aria-hidden="true"></i></span>
+                <!-- Satellites: one insight per top post -->
+                {insights.map((n, k) => (
+                  <div class="insight lift absolute left-[372px] flex h-[64px] w-[236px] flex-col justify-center rounded-[16px] bg-white px-4" style={`top:${98 + k * 84}px`} data-insight={n.id}>
+                    <span class="node" aria-hidden="true"></span>
+                    <p class="text-[12px] leading-[16px] font-medium text-muted">{n.k}</p>
+                    <p class="mt-0.5 flex items-center gap-2 text-[18px] leading-[24px] font-semibold text-ink">{n.v}{n.tag && <span class="rounded-full bg-[#fff1ea] px-2 py-px text-[11px] leading-[15px] font-semibold text-orange-text">{n.tag}</span>}</p>
+                  </div>
+                ))}
+                <canvas class="plan-fx pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
               </div>
             )}
 
@@ -173,7 +199,137 @@ const traits = [
     background: linear-gradient(180deg, #17181f 0%, #0b0c10 62%, #0a0a0d 100%);
     box-shadow: inset 0 1px 0 #ffffff29, 0 14px 28px #1214244d;
   }
+  /* ---------- Row 01: the plan is built from her posts ---------- */
+  /* Warm stage: a deeper rust floor, a lit spot behind the posts, faint dot grain */
+  .plan-stage {
+    background:
+      radial-gradient(120% 90% at 30% 50%, transparent 45%, rgba(70, 14, 0, 0.32) 100%),
+      linear-gradient(160deg, rgba(110, 28, 4, 0.3), rgba(70, 14, 0, 0.14));
+  }
+  .stage-light {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(40% 56% at 28% 50%, rgba(255, 214, 150, 0.85), rgba(255, 160, 70, 0.22) 55%, transparent 74%),
+      radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.3px) 0 0 / 14px 14px;
+    -webkit-mask-image: radial-gradient(80% 90% at 40% 50%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(80% 90% at 40% 50%, #000 40%, transparent 85%);
+  }
+  .post { box-shadow: inset 0 0 0 1px rgba(11, 11, 15, 0.06); transition: none; }
+  .post.is-top { box-shadow: 0 0 0 2.5px #ff5a1f, 0 6px 18px -4px rgba(255, 90, 31, 0.55); }
+  .views { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+  .scan {
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #ffb020 15%, #ff5a1f 50%, #ffb020 85%, transparent);
+    box-shadow: 0 0 12px 2px rgba(255, 140, 50, 0.7);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ghost {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    opacity: 0.6;
+  }
+  .ghost i {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 1.5px;
+    background: #fff;
+    transform-origin: 0 50%;
+  }
+  .insight .node {
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: #ff5a1f;
+    box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(255, 90, 31, 0.6);
+  }
   .export {
     box-shadow: inset 0 1.6px 0 #fff, 0 6.4px 16px #00000066;
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { createSparkFlow, anchor } from "../scripts/spark-flow";
+
+  // Row 01 story (about 3.8s): scan her posts → three top posts light up → each flies into the insight it proves
+  // → the generic tip is crossed out. Plays when the visual comes into view, again after it leaves and returns.
+  const stage = document.querySelector<HTMLElement>("[data-plan]");
+  if (stage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const q = <T extends Element = HTMLElement>(sel: string) => [...stage.querySelectorAll<T>(sel)];
+    const grid = stage.querySelector<HTMLElement>("[data-grid]")!;
+    const scan = stage.querySelector<HTMLElement>("[data-scan]")!;
+    const status = stage.querySelector<HTMLElement>("[data-status]")!;
+    const ghost = stage.querySelector<HTMLElement>("[data-ghost]")!;
+    const strike = ghost.querySelector("i")!;
+    const foot = stage.querySelector<HTMLElement>("[data-foot]")!;
+    const posts = q("[data-post]");
+    const rows = [posts.slice(0, 3), posts.slice(3)];
+    const tops = ["seller", "hook", "peak"].map((id) => stage.querySelector<HTMLElement>(`[data-post="${id}"]`)!);
+    const cards = ["seller", "hook", "peak"].map((id) => stage.querySelector<HTMLElement>(`[data-insight="${id}"]`)!);
+    const fx = createSparkFlow(stage.querySelector<HTMLCanvasElement>(".plan-fx")!, stage);
+    const EASE = "cubic-bezier(0.2,0.8,0.2,1)";
+
+    const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+    // Start: posts dim and unread, no insights yet, the generic tip is all there is
+    tl.set(posts, { opacity: 0.5, filter: "saturate(0.6)", boxShadow: "inset 0 0 0 1px rgba(11,11,15,0.06)" }, 0);
+    tl.set(cards, { opacity: 0, x: 14, scale: 0.96 }, 0);
+    tl.set(ghost, { opacity: 1, filter: "blur(0px)", scale: 1 }, 0);
+    tl.set(strike, { scaleX: 0 }, 0);
+    tl.set(foot, { opacity: 0, y: 6 }, 0);
+    tl.call(() => { status.textContent = "Analyzing…"; }, [], 0);
+
+    // 0.3–1.5  the scan line reads each row; a row wakes up as it passes
+    tl.fromTo(scan, { y: -4, opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.3);
+    tl.to(scan, { y: grid.offsetHeight + 2, duration: 1.2, ease: "none" }, 0.3);
+    tl.to(rows[0], { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 0.5);
+    tl.to(rows[1], { opacity: 1, filter: "saturate(1)", duration: 0.3, stagger: 0.04 }, 1.1);
+    tl.to(scan, { opacity: 0, duration: 0.2 }, 1.45);
+
+    // 1.55  the three posts that carry her account light up; the rest step back
+    tl.to(posts.filter((p) => !p.dataset.post), { opacity: 0.45, duration: 0.35 }, 1.55);
+    tl.fromTo(tops, { boxShadow: "0 0 0 0px #ff5a1f, 0 6px 18px -4px rgba(255,90,31,0)", scale: 1.06 },
+      { boxShadow: "0 0 0 2.5px #ff5a1f, 0 6px 18px -4px rgba(255,90,31,0.55)", scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(2)" }, 1.55);
+    tl.call(() => { status.textContent = "Analyzed"; }, [], 1.95);
+
+    // 2.0–3.2  each top post flies into the insight it proves
+    tops.forEach((post, k) => {
+      const at = 2.0 + k * 0.28;
+      const f = fx.flight(anchor(post, stage, 1, 0.5), anchor(cards[k], stage, 0, 0.5), k === 2 ? 10 : 34);
+      tl.fromTo(f, { p: 0 }, {
+        p: 1, duration: 0.6, ease: "power2.inOut",
+        onStart: () => { if (!tl.paused()) fx.start(f); },
+        onComplete: () => fx.land(f),
+      }, at);
+      tl.to(cards[k], { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, at + 0.52);
+    });
+
+    // 3.1–3.6  the generic tip is crossed out and fades back; the takeaway appears
+    tl.to(strike, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 3.1);
+    tl.to(ghost, { opacity: 0.35, filter: "blur(1.5px)", scale: 0.97, duration: 0.5 }, 3.35);
+    tl.to(foot, { opacity: 1, y: 0, duration: 0.4 }, 3.3);
+
+    tl.progress(1, true).progress(0, true); // show the start state right away, not the end state first
+
+    let seen = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.4) {
+        if (!seen) { seen = true; tl.restart(); }
+      } else if (!e.isIntersecting) {
+        seen = false; tl.pause(); fx.clear(); // replay next time it comes into view
+      }
+    }, { threshold: [0, 0.4] }).observe(stage);
+  }
+</script>
